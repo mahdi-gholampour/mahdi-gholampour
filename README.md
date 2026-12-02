@@ -21,12 +21,12 @@ These research projects are in development. Project summaries are provided here;
 | Project | Focus |
 | --- | --- |
 | **Facial Expression Recognition** | Undergraduate capstone in computer vision and facial expression classification. |
-| **Web Scraping & Sentiment Analysis** | Automated collection of user reviews using Python and Selenium, followed by machine-learning-based sentiment classification. |
-| **Text Classification & Ensemble Learning** | Experiments in text classification, model comparison and hyperparameter optimization. |
-| **Persian AI Translator Bot** | Python-based Telegram translation assistant integrating language models and speech-to-text services. |
-| **Pharmacy E-Commerce System** | Web-based product, user and order management using PHP and MySQL. |
+| **[Web Scraping & Sentiment Analysis](portfolio/sentiment-analysis.md)** | Automated collection of user reviews using Python and Selenium, followed by machine-learning-based sentiment classification. |
+| **[Text Classification & Ensemble Learning](portfolio/text-classification.md)** | Experiments in text classification, model comparison and hyperparameter optimization. |
+| **[Persian AI Translator Bot](portfolio/persian-ai-translator.md)** | Python-based Telegram translation assistant integrating language models and speech-to-text services. |
+| **[Pharmacy E-Commerce System](portfolio/pharmacy-ecommerce.md)** | Web-based product, user and order management using PHP and MySQL. |
 
-Repository links will be added as the projects are reviewed, documented and published. No deployment or benchmark results are claimed here without supporting evidence.
+Linked project summaries describe work reviewed from the original source archives. Standalone source repositories will be linked after code, data, licensing and release checks. No deployment or benchmark results are claimed without supporting evidence.
 
 ## Technical interests & tools
 
