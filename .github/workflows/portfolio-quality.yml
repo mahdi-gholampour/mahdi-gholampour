@@ -43,7 +43,14 @@ jobs:
           python -m pip install -r public-projects/steel-surface-inspection-lab/requirements.txt -r public-projects/quality-operations-hub/requirements.txt
           python -m pip check
       - name: Fresh image to audited incident
-        run: python tools/check_integration.py
+        run: python tools/check_integration.py --report outputs/integration/verification.json
+      - name: Upload integration report
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: inspection-to-incident
+          path: outputs/integration/verification.json
+          if-no-files-found: error
+          retention-days: 30
       - name: Verify evidence and local links
         run: python tools/check_public_evidence.py
   dependency-audit:

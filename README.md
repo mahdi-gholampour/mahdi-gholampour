@@ -2,6 +2,16 @@
 
 I’m a computer engineering graduate from Shahrekord University. I work with Python and computer vision and am interested in how industrial teams turn observations into decisions.
 
+## Industrial digital transformation
+
+[**Start here: from inspection to an auditable quality decision**](docs/inspection-to-incident.md)
+
+A simulated steel frame passes through the inspection CLI. A flagged region becomes a quality incident that an operator can report and an engineer can assign, investigate and close. Follow the generated input, source code, actual dashboard capture and test evidence in one walkthrough.
+
+[Inspection lab](public-projects/steel-surface-inspection-lab/README.md) · [Quality Operations Hub](public-projects/quality-operations-hub/README.md) · [Verification and coverage](docs/portfolio-verification.md)
+
+[![Dashboard capture from the local workflow](public-projects/quality-operations-hub/evidence/dashboard.jpg)](docs/inspection-to-incident.md)
+
 ## Selected work
 
 | Project | What you can inspect |
@@ -10,7 +20,7 @@ I’m a computer engineering graduate from Shahrekord University. I work with Py
 | [Facial expression recognition](portfolio/facial-expression-recognition.md) | My undergraduate capstone explores stable visual labels in video. The case study follows changes in predictions on a single recorded run. |
 | [IMDb review classification](portfolio/sentiment-analysis.md) | From collecting reviews to comparing classifiers. Read how ratings supply proxy labels and why macro F1 matters alongside accuracy. |
 
-[Engineering verification records](docs/portfolio-verification.md)
+[All runnable samples](public-projects/README.md)
 
 ## Background
 
@@ -18,6 +28,6 @@ B.Sc. in Computer Engineering, GPA 17.48/20, top 10% of my entering cohort. My e
 
 ## معرفی کوتاه
 
-فارغ‌التحصیل مهندسی کامپیوتر دانشگاه شهرکرد هستم. تمرکزم روی پایتون و بینایی ماشین است و به کاربرد آن‌ها در تحول دیجیتال صنعتی و سیستم‌های اطلاعاتی علاقه دارم.
+فارغ‌التحصیل مهندسی کامپیوتر دانشگاه شهرکرد هستم. تمرکزم روی پایتون و بینایی ماشین است و به کاربرد آن‌ها در تحول دیجیتال صنعتی و سیستم‌های اطلاعاتی علاقه دارم. [مسیر بازبینی نمونهٔ بازرسی و رسیدگی به رخداد](docs/inspection-to-incident.md)
 
 [LinkedIn](https://www.linkedin.com/in/mohammad-mahdi-gholampour-89443242a/)
