@@ -106,7 +106,7 @@ def run(output):
                 page.goto(url+"/")
                 page.get_by_label("Search").fill("Browser fixture")
                 page.get_by_role("button",name="Apply").click()
-                expect(page.get_by_text("1 matching records",exact=False)).to_be_visible()
+                expect(page.get_by_text("1 matching record",exact=False)).to_be_visible()
                 with page.expect_download() as download:
                     page.get_by_role("link",name="Download CSV").click()
                 csv=Path(download.value.path()).read_text()
@@ -122,6 +122,7 @@ def run(output):
                 page.get_by_role("button",name="Update status").click()
                 dimensions(page)
                 expect(page.get_by_role("heading",name="Audit history")).to_be_visible()
+                page.evaluate("window.scrollTo(0,0)")
                 page.screenshot(path=str(output/"incident.jpg"),type="jpeg",quality=76)
                 checks.append("imported inspection traceability and investigation")
 

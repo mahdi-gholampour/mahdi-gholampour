@@ -42,7 +42,7 @@
 {% if record.status in ('open','investigating') %}
 <section class="panel form-panel"><h2>Responsible team</h2><form method="post" action="{{url_for('assign_team',iid=record.id)}}" class="form-stack">
 <input type="hidden" name="csrf" value="{{csrf_token()}}"><input type="hidden" name="version" value="{{record.version}}">
-<label>Team<select name="team" required><option value="" disabled {% if not record.team %}selected{% endif %}>Choose a team</option>{% for t in teams %}<option value="{{t}}" {% if record.team==t %}selected{% endif %}>{{t|capitalize}}</option>{% endfor %}</select></label>
+<label>Team<select name="team" aria-label="Team" required><option value="" disabled {% if not record.team %}selected{% endif %}>Choose a team</option>{% for t in teams %}<option value="{{t}}" {% if record.team==t %}selected{% endif %}>{{t|capitalize}}</option>{% endfor %}</select></label>
 <label>Assignment reason<textarea name="reason" rows="2" required maxlength="500"></textarea></label><button class="button secondary" type="submit">Assign team</button>
 </form></section>
 {% endif %}
@@ -50,7 +50,7 @@
 <section class="panel form-panel"><h2>Lifecycle action</h2>{% if not record.team %}<p class="notice info">Assign a responsible team before starting investigation.</p>{% else %}
 <form method="post" action="{{url_for('change_status',iid=record.id)}}" class="form-stack">
 <input type="hidden" name="csrf" value="{{csrf_token()}}"><input type="hidden" name="version" value="{{record.version}}">
-<label>Next status<select name="status" required>{% for s in transitions %}<option value="{{s}}">{{s|capitalize}}</option>{% endfor %}</select></label>
+<label>Next status<select name="status" aria-label="Next status" required>{% for s in transitions %}<option value="{{s}}">{{s|capitalize}}</option>{% endfor %}</select></label>
 <label>Action reason<textarea name="reason" rows="3" maxlength="500" required></textarea></label><button class="button primary" type="submit">Update status</button>
 </form>{% endif %}</section>
 {% else %}<div class="notice info">Closed record. Further updates are disabled.</div>{% endif %}
