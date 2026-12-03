@@ -6,13 +6,20 @@
 
 Computer Engineering graduate and research project developer at the Artificial Intelligence Research Institute, Shahrekord University. My interests center on intelligent inspection, document intelligence and software that turns engineering data into useful operational information.
 
-[LinkedIn](https://www.linkedin.com/in/mohammad-mahdi-gholampour-89443242a/) · [Public runnable sample](#public-runnable-engineering-samples) · [Selected work](#featured-research--engineering) · [Research & education](#research--academic-background) · [فارسی](#معرفی-کوتاه)
+[LinkedIn](https://www.linkedin.com/in/mohammad-mahdi-gholampour-89443242a/) · [Public runnable samples](#public-runnable-engineering-samples) · [Selected work](#featured-research--engineering) · [Research & education](#research--academic-background) · [فارسی](#معرفی-کوتاه)
 
 | Academic GPA | Cohort ranking | Academic research |
 | :---: | :---: | :---: |
 | **17.48 / 20** | **Top 10%** | **1 accepted conference paper** |
 
 ## Public runnable engineering samples
+
+**[Steel Surface Inspection Lab](public-projects/steel-surface-inspection-lab/README.md)**  
+A self-contained industrial vision laboratory: grayscale image inspection, anomaly masks and regions, calibrated classical baselines, quality-screen abstention, and traceable JSON/CSV/HTML reports.
+
+[Source code](public-projects/steel-surface-inspection-lab/steel_inspection/detector.py) · [Actual benchmark gallery](public-projects/steel-surface-inspection-lab/evidence/v2-gallery.png) · [Evaluation and limitations](public-projects/steel-surface-inspection-lab/evidence/README.md) · [Verified CI](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/runs/47209127683)
+
+**36 automated tests passed on Python 3.12 and 3.13.** Two synthetic protocols evaluated global, local and robust detrending methods. The V2 detrended baseline achieved 98.80% pooled pixel IoU on 72 standard generated frames and 87.5% frame recall on 16 defective stress frames. This independent AI-assisted laboratory uses generated textures only; it is not the restricted industrial detector or evidence of factory deployment.
 
 **[Retail Observation Analytics](public-projects/retail-observation-analytics/README.md)**  
 A self-contained Python example of the interface between computer vision observations and an information system: input validation, deterministic overlap filtering, per-detection audit and inventory review reports.

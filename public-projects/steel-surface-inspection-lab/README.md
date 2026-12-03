@@ -1,10 +1,40 @@
 # Steel Surface Inspection Lab
 
+[![Steel surface inspection CI](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/workflows/steel-inspection.yml/badge.svg?branch=main)](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/workflows/steel-inspection.yml)
+
 **Public engineering sample · Industrial computer vision · Quality information systems**
 
 A self-contained laboratory for steel-like surface anomaly localization, calibration-separated evaluation and advisory quality records. It implements the full image-to-report workflow, without distributing the original restricted industrial research source, real factory images or model weights.
 
-[Protocol and design decisions](docs/protocol.md) · [Detector](steel_inspection/detector.py) · [Tests](tests) · [Public project index](../README.md)
+[Evaluation evidence](evidence/README.md) · [Protocol](docs/protocol.md) · [Robustness experiment](docs/protocol-v2.md) · [Source](steel_inspection/detector.py) · [Tests](tests) · [Verified CI](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/runs/47209127683)
+
+**36/36 tests passed on Python 3.12 and 3.13 · 336 generated frames across two protocols · 520 evaluation method/frame records per complete CI run**
+
+## Verified evaluation highlights
+
+The first experiment exposed sensitivity to directional texture and weak or blurred anomalies. The subsequent V2 experiment compares three methods on fresh generated frames with a separate calibration set.
+
+| Method | Threshold / area | Pixel IoU | Pixel F1 | Frame recall | Specificity | Frame TP/FP/FN/TN |
+|---|---:|---:|---:|---:|---:|---:|
+| Global median | 28 / 12 | 11.68% | 20.91% | 97.92% | 50.00% | 47/12/1/12 |
+| Local contrast | 28 / 12 | 64.69% | 78.56% | 95.83% | 100.00% | 46/0/2/24 |
+| Robust detrending | 8 / 12 | 98.80% | 99.40% | 100.00% | 100.00% | 48/0/0/24 |
+
+*V2 standard synthetic set: 72 frames (48 defective, 24 clean), all inspectable.*
+
+| Method | Threshold / area | Pixel IoU | Pixel F1 | Frame recall | Specificity | Frame TP/FP/FN/TN |
+|---|---:|---:|---:|---:|---:|---:|
+| Global median | 28 / 12 | 0.00% | 0.00% | 0.00% | 12.50% | 0/7/16/1 |
+| Local contrast | 28 / 12 | 0.00% | 0.00% | 0.00% | 12.50% | 0/7/16/1 |
+| Robust detrending | 8 / 12 | 65.90% | 79.45% | 87.50% | 100.00% | 14/0/2/8 |
+
+*V2 stress set: 32 frames; all methods abstained on eight blank frames. Metrics above cover the 24 inspectable frames. The detrended baseline missed two blurred-scratch frames and is not qualified for real steel surfaces.*
+
+[Full evaluation, failure analysis and reproducibility record](evidence/README.md)
+
+![Actual V2 generated benchmark inputs, ground truth, predicted overlays and pixel error maps](evidence/v2-gallery.png)
+
+*The gallery is an actual program output from the verified runner, with a fixed sample index for each scenario. It does not contain production photographs. Green = true-positive pixels; orange = false-positive pixels; red = false-negative pixels.*
 
 ## Engineering approach
 
@@ -18,7 +48,7 @@ A self-contained laboratory for steel-like surface anomaly localization, calibra
 ```mermaid
 flowchart LR
     A[Authorized PNG or generated frame] --> B[Input and quality screen]
-    B -->|Inspectable| C[Global or local residual]
+    B -->|Inspectable| C[Selected residual method]
     C --> D[Threshold and components]
     D --> E[Advisory inspection record]
     B -->|Uninspectable| E
@@ -67,7 +97,8 @@ Two versioned experiments are retained. The initial V1 benchmark used 48 calibra
 ```text
 steel_inspection/   Simulator, detector, metrics, reporting and CLI
 tests/              Domain, protocol and subprocess checks
-tools/              Full benchmark contract validation
+tools/              Benchmark contract and reference regression checks
+evidence/           Recorded metrics, actual generated gallery and example inspection JSON
 docs/               Protocol, provenance and qualification boundaries
 ```
 

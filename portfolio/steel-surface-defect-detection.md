@@ -18,6 +18,10 @@ Research on image data quality, annotation review, detector evaluation and local
 ## Industrial relevance
 A potential foundation for quality review and process analytics; line integration and production acceptance require separate qualification.
 
+## Public runnable engineering lab
+
+[Steel Surface Inspection Lab](../public-projects/steel-surface-inspection-lab/README.md) is a separately authored, AI-assisted classical vision sample using procedural steel-like textures, generated masks and an independent evaluation protocol. It demonstrates anomaly localization, quality-screen abstention, evaluation, and traceable inspection outputs, with [36 passing tests on Python 3.12 and 3.13](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/runs/47209127683). [Actual generated results and failure analysis](../public-projects/steel-surface-inspection-lab/evidence/README.md) are public. No original research source, factory data, unpublished research measurements or model assets were copied into the lab.
+
 ## Access
 Research source, images, model weights, internal results and implementation details remain restricted. This page provides a high-level research overview only.
 
