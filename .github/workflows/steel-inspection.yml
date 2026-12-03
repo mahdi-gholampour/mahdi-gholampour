@@ -1,0 +1,68 @@
+name: Steel surface inspection lab
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'public-projects/steel-surface-inspection-lab/**'
+      - '.github/workflows/steel-inspection.yml'
+  pull_request:
+    paths:
+      - 'public-projects/steel-surface-inspection-lab/**'
+      - '.github/workflows/steel-inspection.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.12', '3.13']
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: public-projects/steel-surface-inspection-lab
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Compile and test
+        run: |
+          python -m compileall -q steel_inspection tests tools
+          python -m unittest discover -s tests -v
+      - name: Run full benchmark
+        run: |
+          python -m steel_inspection benchmark --output outputs/benchmark
+          python tools/check_benchmark.py outputs/benchmark
+      - name: Verify the single-image workflow
+        run: |
+          python -m steel_inspection inspect outputs/benchmark/example-input.png --config outputs/benchmark/selected-local.json --output outputs/single
+          python -c "import json; from pathlib import Path; from PIL import Image; import numpy as np; p=Path('outputs/single'); r=json.loads((p/'inspection.json').read_text()); assert int((np.asarray(Image.open(p/'mask.png'))>0).sum())==r['flagged_pixels']"
+      - name: Record compact evidence
+        if: matrix.python == '3.12'
+        run: |
+          python - <<'PY'
+          import json,base64,hashlib
+          from pathlib import Path
+          p=Path('outputs/benchmark')
+          r=json.loads((p/'report.json').read_text())
+          compact={'dataset':r['dataset'],'calibration':{k:{'selected':v['selected'],'objective':v['objective']} for k,v in r['calibration'].items()},'results':r['results']}
+          print('PORTFOLIO_METRICS '+json.dumps(compact,separators=(',',':'),allow_nan=False))
+          print('PORTFOLIO_TIMING '+(p/'timing.json').read_text().replace('\n',' '))
+          data=(p/'gallery.png').read_bytes()
+          print('PORTFOLIO_GALLERY_SHA256 '+hashlib.sha256(data).hexdigest())
+          encoded=base64.b64encode(data).decode('ascii')
+          for i in range(0,len(encoded),800):
+              print('PORTFOLIO_GALLERY '+encoded[i:i+800])
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: inspection-evidence-py${{ matrix.python }}
+          path: public-projects/steel-surface-inspection-lab/outputs/
+          retention-days: 30
