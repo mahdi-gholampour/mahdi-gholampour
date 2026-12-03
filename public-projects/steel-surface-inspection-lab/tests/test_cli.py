@@ -13,7 +13,7 @@ from PIL import Image
 
 from steel_inspection.__main__ import load_png, read_settings
 from steel_inspection.simulator import make_sample
-from steel_inspection.reporting import overlay, error_map
+from steel_inspection.reporting import overlay, error_map, save_gallery
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -99,6 +99,20 @@ class CliTests(unittest.TestCase):
             p.write_text('{"method":"local","threshold":20,"threshold":12,"min_area":6}')
             with self.assertRaises(ValueError):
                 read_settings(p)
+
+    def test_gallery_preserves_distinct_error_colors(self):
+        sample = make_sample("test", "scratch", 0)
+        record = {"status": "review_required", "regions": []}
+        mask = sample.truth.copy()
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "gallery.png"
+            save_gallery([(sample, record, mask)], path, "detrended")
+            with Image.open(path) as image:
+                self.assertEqual(image.mode, "RGB")
+                y = image.height - 23
+                self.assertEqual(image.getpixel((13, y+1)), (65,195,141))
+                self.assertEqual(image.getpixel((99, y+1)), (247,158,69))
+                self.assertEqual(image.getpixel((185, y+1)), (230,83,106))
 
     def test_overlay_and_error_map_colors(self):
         frame=np.full((4,4),100,dtype=np.uint8)

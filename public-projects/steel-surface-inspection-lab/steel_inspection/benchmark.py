@@ -1,4 +1,4 @@
-"""Predeclared calibration/test/stress protocol for two classical methods."""
+"""Versioned calibration/test/stress protocols for classical inspection methods."""
 
 from dataclasses import asdict
 from pathlib import Path
@@ -14,7 +14,7 @@ from PIL import Image
 from .detector import METHODS, Settings, anomaly_score, quality_reason, threshold_mask, inspect_frame
 from .metrics import pixel_counts, summarize
 from .reporting import write_json, save_gallery, write_html
-from .simulator import VERSION, SEED, STANDARD, STRESS, samples, scenario_set
+from .simulator import VERSION, SEED, STRESS, samples, scenario_set
 
 THRESHOLDS = (12, 16, 20, 24, 28)
 AREAS = (6, 12)

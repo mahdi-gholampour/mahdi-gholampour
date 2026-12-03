@@ -3,11 +3,19 @@ on:
   push:
     branches: [main]
     paths:
-      - 'public-projects/steel-surface-inspection-lab/**'
+      - 'public-projects/steel-surface-inspection-lab/steel_inspection/**'
+      - 'public-projects/steel-surface-inspection-lab/tests/**'
+      - 'public-projects/steel-surface-inspection-lab/tools/**'
+      - 'public-projects/steel-surface-inspection-lab/requirements.txt'
+      - 'public-projects/steel-surface-inspection-lab/evidence/*-summary.json'
       - '.github/workflows/steel-inspection.yml'
   pull_request:
     paths:
-      - 'public-projects/steel-surface-inspection-lab/**'
+      - 'public-projects/steel-surface-inspection-lab/steel_inspection/**'
+      - 'public-projects/steel-surface-inspection-lab/tests/**'
+      - 'public-projects/steel-surface-inspection-lab/tools/**'
+      - 'public-projects/steel-surface-inspection-lab/requirements.txt'
+      - 'public-projects/steel-surface-inspection-lab/evidence/*-summary.json'
       - '.github/workflows/steel-inspection.yml'
   workflow_dispatch:
 permissions:
@@ -40,8 +48,10 @@ jobs:
         run: |
           python -m steel_inspection benchmark --protocol v1 --output outputs/v1
           python tools/check_benchmark.py outputs/v1
+          python tools/check_reference.py outputs/v1 evidence/v1-summary.json
           python -m steel_inspection benchmark --protocol v2 --output outputs/benchmark
           python tools/check_benchmark.py outputs/benchmark
+          python tools/check_reference.py outputs/benchmark evidence/v2-summary.json
       - name: Verify the single-image workflow
         run: |
           python -m steel_inspection inspect outputs/benchmark/example-input.png --config outputs/benchmark/selected-detrended.json --output outputs/single

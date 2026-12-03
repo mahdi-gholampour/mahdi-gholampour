@@ -60,7 +60,8 @@ def save_gallery(rows: list[tuple], path: Path, method: str = "local") -> None:
         d.rectangle((x,y,x+12,y+12), fill=color)
         d.text((x+18,y), label, fill="#eef5f9")
     d.text((280,y), "All imagery generated locally", fill="#b9c9d4")
-    image.quantize(colors=64).save(path, optimize=True)
+    # Lossless RGB keeps the three error classes and legend visibly distinct.
+    image.save(path, optimize=True)
 
 
 def write_html(report: dict, path: Path) -> None:
