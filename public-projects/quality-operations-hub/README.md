@@ -1,0 +1,70 @@
+# Quality Operations Hub
+
+**Public engineering sample · Industrial information systems · Applied AI · Python / Flask / SQLite**
+
+A local quality-incident management system that connects inspection evidence to a human-reviewed organizational workflow. Register observations, import an actual public steel-lab advisory record, assign responsibility, investigate, resolve and close incidents, then inspect the audit history and export filtered information.
+
+This is a new AI-assisted engineering extension for the portfolio. All accounts, assets and batches are fictional. No original private industrial code, data, weights, images or customer records are included.
+
+## Capabilities
+
+- Role-based local demonstration accounts (operator and engineer); generated credentials and hashed passwords.
+- SQLite relational storage, foreign keys, explicit transactions, append-only event history and optimistic version checks.
+- Strict import contract for the public [steel inspection lab](../steel-surface-inspection-lab/README.md), normalized record digest, idempotent import and context conflict rejection.
+- Human-owned lifecycle; machine-learning routing suggests one of four teams or abstains without assigning responsibility.
+- Responsive, server-rendered dashboard, incident forms, evidence detail, search, filters, pagination, filtered CSV and authenticated JSON.
+- Separate model training/evaluation fixtures; domain, HTTP, CLI and browser verification.
+
+## Quick start
+
+Python 3.12 or 3.13. From this directory:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+mkdir -p outputs
+python -m quality_hub init --db outputs/demo.sqlite3
+python -m quality_hub serve --db outputs/demo.sqlite3
+```
+
+Open **http://127.0.0.1:8000** in a browser. Initialization prints two new random local account passwords. Do not share them. Use the operator account to record an incident or import a file, and the engineer account to assign and move incidents through the lifecycle. Initialization refuses to overwrite an existing database; choose a fresh path for a clean run. Windows users can activate the environment using its Scripts directory.
+
+The development server binds only to loopback. No paid API, cloud model, GPU, external database or network service is needed after dependency installation. Do not expose this demo over the network or enter real operational data.
+
+### Try the integration
+
+The seed database already contains the incident imported from [examples/inspection.json](examples/inspection.json), copied unchanged from the public steel-lab evidence. Import it again with area **inspection**, asset **CAM-03**, batch **DEMO-2609**: the existing record is returned. Different context for the same normalized source is rejected. New valid review reports can be imported for fictional contexts; no-anomaly frames are not registered as incidents.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[Operator / engineer] --> W[Flask UI]
+    B[Public inspection JSON] --> V[Strict contract]
+    W --> V
+    V --> S[Domain service]
+    M[Synthetic text training] --> N[Advisory text classifier]
+    N --> S
+    S --> T[SQLite transaction]
+    T --> I[Incident record]
+    T --> E[Audit event]
+    I --> D[Dashboard / JSON / CSV]
+    E --> D
+```
+
+The AI model never assigns teams, changes statuses, authorizes product release or controls equipment. Only engineers may assign or transition. Operators can create, import and read. All authorized local users can read the entire fictional workspace.
+
+## Verification
+
+```bash
+python -m unittest discover -s tests -v
+python -m quality_hub evaluate-routing --output outputs/routing.json
+python -m pip install -r requirements-browser.txt
+python -m playwright install chromium
+PYTHONPATH=. python tools/browser_check.py outputs/browser
+```
+
+Use new output paths. The browser check starts its own isolated local server and database, drives the actual interface, and captures screenshots. On a fresh Linux environment Playwright may need its documented OS dependencies. Browser checks do not require a separate running server. The fixed, hand-written English notes are a toy evaluation, not validation of routing accuracy on factory or Persian text.
+
+[Design and data model](docs/design.md) · [Validation protocol](docs/verification.md) · [Public project index](../README.md)

@@ -35,7 +35,7 @@ def create_app(database, *, secret_key):
     app=Flask(__name__)
     app.config.update(
         DATABASE=str(Path(database).resolve()), SECRET_KEY=secret_key,
-        MAX_CONTENT_LENGTH=192*1024, MAX_FORM_MEMORY_SIZE=16*1024,
+        MAX_CONTENT_LENGTH=192*1024, MAX_FORM_MEMORY_SIZE=192*1024,
         MAX_FORM_PARTS=20, SESSION_COOKIE_HTTPONLY=True,
         SESSION_COOKIE_SAMESITE="Strict",
         TRUSTED_HOSTS=["127.0.0.1","localhost"],

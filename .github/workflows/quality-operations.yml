@@ -1,0 +1,106 @@
+name: Quality operations hub
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'public-projects/quality-operations-hub/quality_hub/**'
+      - 'public-projects/quality-operations-hub/tests/**'
+      - 'public-projects/quality-operations-hub/tools/**'
+      - 'public-projects/quality-operations-hub/data/**'
+      - 'public-projects/quality-operations-hub/examples/**'
+      - 'public-projects/quality-operations-hub/requirements*.txt'
+      - 'public-projects/quality-operations-hub/evidence/routing-reference.json'
+      - '.github/workflows/quality-operations.yml'
+  pull_request:
+    paths:
+      - 'public-projects/quality-operations-hub/quality_hub/**'
+      - 'public-projects/quality-operations-hub/tests/**'
+      - 'public-projects/quality-operations-hub/tools/**'
+      - 'public-projects/quality-operations-hub/data/**'
+      - 'public-projects/quality-operations-hub/examples/**'
+      - 'public-projects/quality-operations-hub/requirements*.txt'
+      - 'public-projects/quality-operations-hub/evidence/routing-reference.json'
+      - '.github/workflows/quality-operations.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.12', '3.13']
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: public-projects/quality-operations-hub
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install runtime dependencies
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pip check
+      - name: Compile and run tests
+        run: |
+          python -m compileall -q quality_hub tests tools
+          python -m unittest discover -s tests -v
+      - name: Evaluate advisory routing
+        run: |
+          mkdir -p outputs
+          python -m quality_hub evaluate-routing --output outputs/routing.json
+          python -m pip freeze > outputs/dependencies.txt
+          python - <<'PY'
+          import json,platform
+          from pathlib import Path
+          r=json.loads(Path('outputs/routing.json').read_text())
+          print('PORTFOLIO_ROUTING '+json.dumps(r,separators=(',',':'),ensure_ascii=True,allow_nan=False))
+          print('PORTFOLIO_ENV '+json.dumps({'python':platform.python_version(),'dependencies':Path('outputs/dependencies.txt').read_text().splitlines()}))
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: quality-routing-py${{ matrix.python }}
+          path: public-projects/quality-operations-hub/outputs/
+          retention-days: 30
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: public-projects/quality-operations-hub
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install browser test dependencies
+        run: |
+          python -m pip install -r requirements-browser.txt
+          python -m playwright install --with-deps chromium
+      - name: Run real browser workflow
+        run: |
+          PYTHONPATH=. python tools/browser_check.py outputs/browser
+      - name: Record actual screenshot evidence
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import base64,hashlib
+          for p in sorted(Path('outputs/browser').glob('*.jpg')):
+              raw=p.read_bytes()
+              print('SCREENSHOT_SHA256 '+p.name+' '+hashlib.sha256(raw).hexdigest())
+              data=base64.b64encode(raw).decode('ascii')
+              for i in range(0,len(data),1000):
+                  print('SCREENSHOT '+p.name+' '+data[i:i+1000])
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: quality-browser-evidence
+          path: public-projects/quality-operations-hub/outputs/browser/
+          retention-days: 30

@@ -77,7 +77,9 @@ def parse_json(raw):
 
     try:
         return json.loads(raw.decode("utf-8"), object_pairs_hook=unique, parse_constant=reject_constant)
-    except (UnicodeError, json.JSONDecodeError, RecursionError, OverflowError) as exc:
+    except DomainError:
+        raise
+    except (ValueError, UnicodeError, RecursionError, OverflowError) as exc:
         raise DomainError("Invalid UTF-8 inspection JSON.") from exc
 
 
