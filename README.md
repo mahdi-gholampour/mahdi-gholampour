@@ -6,27 +6,25 @@ I am a Computer Engineering graduate from Shahrekord University and a research p
 
 [LinkedIn](https://www.linkedin.com/in/mohammad-mahdi-gholampour-89443242a/)
 
-## Current research & engineering
+## Research & engineering
 
-| Project | Focus |
-| --- | --- |
-| **Steel Surface Defect Detection** | Developing computer vision methods for automatic detection and localization of surface defects in steel products, with attention to dataset quality, accuracy and inference speed. |
-| **[Tinplate Print Quality Inspection](portfolio/tinplate-print-inspection.md)** | Developing automated inspection methods for comparing printed metal surfaces against reference artwork and identifying print inconsistencies. |
-| **Intelligent Document Processing & RAG** | Designing document-processing pipelines for Persian documents, including layout analysis, OCR evaluation, content extraction and preparation for retrieval-augmented generation. |
+| Project | Focus | Portfolio status |
+| --- | --- | --- |
+| [Steel Surface Defect Detection](portfolio/steel-surface-defect-detection.md) | Industrial object detection and dataset quality | Research overview; source not imported |
+| [Tinplate Print Quality Inspection](portfolio/tinplate-print-inspection.md) | Reference-based inspection and color difference analysis | Phase 1 prototype; synthetic validation |
+| [Intelligent Document Processing & RAG](portfolio/document-intelligence-rag.md) | Persian document analysis, OCR and retrieval preparation | Research overview; source not imported |
 
-These research projects are in development. Project summaries are provided here; implementation details and research data will only be shared where publication is permitted.
+## Selected software & AI projects
 
-## Selected projects
+| Project | Focus | Portfolio status |
+| --- | --- | --- |
+| [Real-Time Facial Expression Recognition](portfolio/facial-expression-recognition.md) | Video-based computer vision capstone | Capstone overview; source not imported |
+| [IMDb Sentiment Analysis](portfolio/sentiment-analysis.md) | Web data collection and baseline classification | Refactored evaluation; validation results |
+| [Text Classification & Ensemble Learning](portfolio/text-classification.md) | Stacking and class-aware evaluation | Refactored evaluation; validation results |
+| [Persian AI Translator Bot](portfolio/persian-ai-translator.md) | Asynchronous text and audio translation | Partial refactor; offline checks |
+| [Pharmacy E-Commerce System](portfolio/pharmacy-ecommerce.md) | PHP/MySQL retail workflows and security remediation | Schema and isolated security components |
 
-| Project | Focus |
-| --- | --- |
-| **Facial Expression Recognition** | Undergraduate capstone in computer vision and facial expression classification. |
-| **[Web Scraping & Sentiment Analysis](portfolio/sentiment-analysis.md)** | Automated collection of user reviews using Python and Selenium, followed by machine-learning-based sentiment classification. |
-| **[Text Classification & Ensemble Learning](portfolio/text-classification.md)** | Experiments in text classification, model comparison and hyperparameter optimization. |
-| **[Persian AI Translator Bot](portfolio/persian-ai-translator.md)** | Python-based Telegram translation assistant integrating language models and speech-to-text services. |
-| **[Pharmacy E-Commerce System](portfolio/pharmacy-ecommerce.md)** | Web-based product, user and order management using PHP and MySQL. |
-
-Linked project summaries describe work reviewed from the original source archives. Standalone source repositories will be linked after code, data, licensing and release checks. No deployment or benchmark results are claimed without supporting evidence.
+All eight project summaries are accessible here. Source repositories currently remain private. The two NLP refactors share an evaluation pipeline and recovered dataset, but address different experimental objectives. Synthetic or validation results are distinguished from independent test and industrial deployment evidence. Research code, data and third-party assets are released only after the applicable checks and approvals.
 
 ## Technical interests & tools
 
