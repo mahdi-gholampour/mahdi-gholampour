@@ -20,6 +20,9 @@ An AI-assisted evaluation refactor uses normalized-text deduplication and traini
 
 Labels are derived from ratings; results describe one validation split, not an independent benchmark. The companion ensemble project uses the same corpus and evaluator. No original review texts are published.
 
+## Interpreting the comparison
+The majority baseline already labels 81.06% of validation rows correctly. Macro F1 gives the two labels equal weight when summarizing F1. Read both columns before interpreting the linear SVM result.
+
 ## Relevance
 Data collection, cleaning, feature extraction and experimental evaluation. Source remains private.
 
