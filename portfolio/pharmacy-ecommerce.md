@@ -15,3 +15,7 @@ PHP · MySQL · SQL · HTML · CSS · JavaScript
 Authentication, query handling, sample database contents and template licensing must be reviewed before releasing the source. The application is not presented as a production-ready or security-audited pharmacy platform.
 
 **Status:** Source archive reviewed; public source release pending.
+
+## Current remediation
+
+A sanitized schema and isolated PHP security helpers are maintained in the private repository. Eight offline checks for password hashing and CSRF behavior passed. Database integration and full application security validation remain pending.
