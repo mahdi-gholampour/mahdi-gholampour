@@ -15,3 +15,7 @@ The stored experiments are exploratory. Class imbalance, preprocessing leakage a
 Python · Scikit-learn · Optuna · XGBoost · LightGBM
 
 **Status:** Notebook archive reviewed; reproducibility and public source release pending.
+
+## Refactored validation
+
+A new stacking experiment on the recovered sentiment dataset achieved 87.07% accuracy and 75.74% macro-F1 on 982 validation reviews. The refactor uses five-fold stacking with individual TF-IDF pipelines. This is not a reproduction of the original LightGBM/Optuna experiments. No independent test benchmark is claimed.
