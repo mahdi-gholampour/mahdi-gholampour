@@ -15,3 +15,7 @@ Python · asyncio · Telegram Bot API · AI API integration · Speech-to-text
 Some media handling paths require further testing. Credentials, configuration and third-party dependencies must be reviewed before a public code release. This is a development project, not a claim of a continuously available production service.
 
 **Status:** Source archive reviewed; public source release pending.
+
+## Current refactor
+
+A narrower text and audio translation core, environment-based configuration and offline message-splitting tests are maintained in the private repository. Four message-splitting checks passed. Live service integration and original multimedia features remain pending.
