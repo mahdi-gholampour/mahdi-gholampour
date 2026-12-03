@@ -1,10 +1,22 @@
 # Quality Operations Hub
 
+[![Quality operations CI](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/workflows/quality-operations.yml/badge.svg?branch=main)](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/workflows/quality-operations.yml)
+
 **Public engineering sample · Industrial information systems · Applied AI · Python / Flask / SQLite**
 
 A local quality-incident management system that connects inspection evidence to a human-reviewed organizational workflow. Register observations, import an actual public steel-lab advisory record, assign responsibility, investigate, resolve and close incidents, then inspect the audit history and export filtered information.
 
 This is a new AI-assisted engineering extension for the portfolio. All accounts, assets and batches are fictional. No original private industrial code, data, weights, images or customer records are included.
+
+**63/63 tests on Python 3.12 and 3.13 · 7 real Chromium workflow checks · 3 relational entities · 2 role levels · 2 fixed routing evaluation suites**
+
+[Actual UI evidence](evidence/README.md) · [Verified CI](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/runs/47211941008) · [Design / ERD](docs/design.md) · [Service source](quality_hub/service.py) · [Tests](tests)
+
+![Actual dashboard screenshot captured during the verified browser run](evidence/dashboard.jpg)
+
+*Actual server-rendered UI, with fictional seed records. Dashboard metrics are calculated from SQLite, not hardcoded presentation values.*
+
+[Inspection detail, AI advice and audit history](evidence/incident.jpg) · [Mobile screenshot](evidence/mobile.jpg)
 
 ## Capabilities
 
@@ -55,6 +67,15 @@ flowchart LR
 
 The AI model never assigns teams, changes statuses, authorizes product release or controls equipment. Only engineers may assign or transition. Operators can create, import and read. All authorized local users can read the entire fictional workspace.
 
+## Recorded validation
+
+| Routing suite | Labeled notes | Correct suggestions | Labeled abstained | Expected-abstention notes | Unexpected suggestions |
+|---|---:|---:|---:|---:|---:|
+| Basic | 24 | 24 | 0 | 8 | 0 |
+| Challenge | 16 | 8 | 8 | 4 | 1 |
+
+The challenge suite was introduced after the basic run to expose vocabulary shift; the training and thresholds remained unchanged. Among labeled notes, coverage fell to 50%. All eight suggestions for labeled challenge notes matched their labels, but one ambiguous challenge note also received an unwanted suggestion. This is a toy, hand-authored English experiment, not evidence of factory-language accuracy. [Full evaluation and failure analysis](evidence/README.md).
+
 ## Verification
 
 ```bash
@@ -69,4 +90,4 @@ PYTHONPATH=. python tools/browser_check.py outputs/browser
 
 Use new output paths. The browser check starts its own isolated local server and database, drives the actual interface, and captures screenshots. On a fresh Linux environment Playwright may need its documented OS dependencies. Browser checks do not require a separate running server. The fixed, hand-written English notes are a toy evaluation, not validation of routing accuracy on factory or Persian text.
 
-[Design and data model](docs/design.md) · [Validation protocol](docs/verification.md) · [Public project index](../README.md)
+[Design and data model](docs/design.md) · [Validation protocol](docs/verification.md) · [Recorded results and screenshots](evidence/README.md) · [Public project index](../README.md)

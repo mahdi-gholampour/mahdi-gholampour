@@ -21,6 +21,13 @@ A self-contained industrial vision laboratory: grayscale image inspection, anoma
 
 **36 automated tests passed on Python 3.12 and 3.13.** Two synthetic protocols evaluated global, local and robust detrending methods. The V2 detrended baseline achieved 98.80% pooled pixel IoU on 72 standard generated frames and 87.5% frame recall on 16 defective stress frames. This independent AI-assisted laboratory uses generated textures only; it is not the restricted industrial detector or evidence of factory deployment.
 
+**[Quality Operations Hub](public-projects/quality-operations-hub/README.md)**  
+A local industrial information system connecting inspection evidence to a human-owned incident lifecycle: role-based access, transactional SQLite records, advisory ML routing, audit history, dashboard and filtered export.
+
+[Actual dashboard](public-projects/quality-operations-hub/evidence/dashboard.jpg) · [Source](public-projects/quality-operations-hub/quality_hub/service.py) · [Architecture and data model](public-projects/quality-operations-hub/docs/design.md) · [Verified CI](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/runs/47211941008)
+
+**63 automated tests passed on Python 3.12 and 3.13; seven browser workflow checks passed.** The app imports the preceding steel lab's public JSON output and preserves its provenance. The synthetic text-routing evaluation includes an explicit challenge set and abstention analysis. AI-assisted independent sample; local demo, not an installed factory QMS.
+
 **[Retail Observation Analytics](public-projects/retail-observation-analytics/README.md)**  
 A self-contained Python example of the interface between computer vision observations and an information system: input validation, deterministic overlap filtering, per-detection audit and inventory review reports.
 
