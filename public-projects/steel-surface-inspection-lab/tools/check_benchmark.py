@@ -10,21 +10,27 @@ from PIL import Image
 
 def main(root: Path):
     report=json.loads((root/"report.json").read_text())
-    assert report["dataset"]["calibration"] == 48
+    v2=report["protocol"]=="steel-inspection-benchmark-v2"
+    assert report["protocol"] in ("steel-inspection-benchmark-v1","steel-inspection-benchmark-v2")
+    methods=("global","local","detrended") if v2 else ("global","local")
+    suffix="-v2" if v2 else ""
+    row_count=len(methods)*104
+    assert report["dataset"]["calibration"] == (80 if v2 else 48)
     assert report["dataset"]["test"] == 72
     assert report["dataset"]["stress"] == 32
+    assert set(report["results"])==set(methods)
     with (root/"frames.csv").open(newline="") as stream:
         rows=list(csv.DictReader(stream))
-    assert len(rows)==208
-    assert len({(r["method"],r["sample_id"]) for r in rows})==208
-    assert not any(r["split"]=="calibration" for r in rows)
-    for method in ("global","local"):
+    assert len(rows)==row_count
+    assert len({(r["method"],r["sample_id"]) for r in rows})==row_count
+    assert not any(r["split"].startswith("calibration") for r in rows)
+    for method in methods:
         c=report["calibration"][method]
-        assert len(c["candidates"])==10
+        assert len(c["candidates"])==(24 if v2 else 10)
         assert c["objective"]==max(x["objective"] for x in c["candidates"])
         assert json.loads((root/f"selected-{method}.json").read_text())==c["selected"]
         for split,n in (("test",72),("stress",32)):
-            subset=[r for r in rows if r["method"]==method and r["split"]==split]
+            subset=[r for r in rows if r["method"]==method and r["split"]==split+suffix]
             assert len(subset)==n
             m=report["results"][method][split]["overall"]
             assert m["frames"]==n
@@ -40,7 +46,7 @@ def main(root: Path):
             image.verify()
     assert "Synthetic" in (root/"report.html").read_text()
     assert (root/"timing.json").is_file()
-    print("Benchmark contract PASS: 208 method/frame rows, calibration separation, metrics and images verified.")
+    print(f"Benchmark contract PASS: {row_count} method/frame rows, calibration separation, metrics and images verified.")
 
 
 if __name__=="__main__":

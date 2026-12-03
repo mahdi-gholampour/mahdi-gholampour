@@ -38,11 +38,13 @@ jobs:
           python -m unittest discover -s tests -v
       - name: Run full benchmark
         run: |
-          python -m steel_inspection benchmark --output outputs/benchmark
+          python -m steel_inspection benchmark --protocol v1 --output outputs/v1
+          python tools/check_benchmark.py outputs/v1
+          python -m steel_inspection benchmark --protocol v2 --output outputs/benchmark
           python tools/check_benchmark.py outputs/benchmark
       - name: Verify the single-image workflow
         run: |
-          python -m steel_inspection inspect outputs/benchmark/example-input.png --config outputs/benchmark/selected-local.json --output outputs/single
+          python -m steel_inspection inspect outputs/benchmark/example-input.png --config outputs/benchmark/selected-detrended.json --output outputs/single
           python -c "import json; from pathlib import Path; from PIL import Image; import numpy as np; p=Path('outputs/single'); r=json.loads((p/'inspection.json').read_text()); assert int((np.asarray(Image.open(p/'mask.png'))>0).sum())==r['flagged_pixels']"
       - name: Record compact evidence
         if: matrix.python == '3.12'

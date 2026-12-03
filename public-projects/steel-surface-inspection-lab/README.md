@@ -9,7 +9,7 @@ A self-contained laboratory for steel-like surface anomaly localization, calibra
 ## Engineering approach
 
 - Reproducible, steel-like synthetic textures with generated defect masks.
-- Global intensity-residual baseline versus two-scale local contrast baseline.
+- Global intensity-residual and two-scale local contrast baselines; a third robust row/column detrending method in the second protocol.
 - Quality-screen abstention, deterministic connected components, mask localization and exclusive-coordinate boxes.
 - Calibration-only parameter selection, independent simulator seeds for test, and separate stress scenarios.
 - Pixel IoU, precision/recall/F1, frame confusion, abstention and scenario-level reporting.
@@ -39,8 +39,8 @@ python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
-python -m steel_inspection benchmark --output outputs/benchmark
-python -m steel_inspection inspect outputs/benchmark/example-input.png --config outputs/benchmark/selected-local.json --output outputs/single
+python -m steel_inspection benchmark --protocol v2 --output outputs/benchmark
+python -m steel_inspection inspect outputs/benchmark/example-input.png --config outputs/benchmark/selected-detrended.json --output outputs/single
 ```
 
 Use new output directories for each run. After installation, runtime is local; no API keys, model downloads, GPU, external services or original data are required. On Windows activate the environment using its Scripts directory.
@@ -60,7 +60,7 @@ The single-image command creates `inspection.json`, `mask.png`, `residual.png` a
 
 ## Evaluation design
 
-48 calibration images; 72 separate test images; 32 stress images. Each of the two methods searches a ten-configuration grid only on calibration. Stress includes striped clean surfaces, weak contrast, blurred scratches and blank frames. Metrics and generated visuals are collected from execution, not assumed targets. See the [complete protocol](docs/protocol.md) for formulas, treatment of abstention and limitations.
+Two versioned experiments are retained. The initial V1 benchmark used 48 calibration, 72 test and 32 stress frames; two methods searched a ten-configuration grid. Its stress results motivated V2: 80 fresh calibration frames, 72 fresh standard test frames and 32 fresh stress frames, three methods and a 24-configuration grid per method. Calibration V2 includes challenging scenarios while held-out V2 instances use separate seeds. The simulator family is shared; neither experiment is a real-world benchmark. Run `--protocol v1` to reproduce the original experiment. See [V1 protocol](docs/protocol.md) and [V2 protocol](docs/protocol-v2.md).
 
 ## Structure
 

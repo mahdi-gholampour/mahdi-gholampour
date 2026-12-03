@@ -14,7 +14,14 @@ SEED = 260412
 HEIGHT, WIDTH = 144, 216
 STANDARD = ("clean", "gradient", "scratch", "pits", "patch", "mixed")
 STRESS = ("striped_clean", "low_contrast", "blurred_scratch", "blank")
-SPLITS = {"calibration": 1, "test": 2, "stress": 3}
+SPLITS = {"calibration": 1, "test": 2, "stress": 3,
+          "calibration-v2": 4, "test-v2": 5, "stress-v2": 6}
+
+
+def scenario_set(split):
+    if split == "calibration-v2":
+        return STANDARD + STRESS
+    return STRESS if split in ("stress", "stress-v2") else STANDARD
 
 
 @dataclass(frozen=True)
@@ -53,7 +60,7 @@ def _mask(rng: np.random.Generator, kind: str) -> np.ndarray:
 def make_sample(split: str, scenario: str, index: int) -> Sample:
     if split not in SPLITS:
         raise ValueError("unknown split")
-    scenarios = STRESS if split == "stress" else STANDARD
+    scenarios = scenario_set(split)
     if scenario not in scenarios or type(index) is not int or not 0 <= index < 10_000:
         raise ValueError("invalid scenario or index")
     rng = np.random.default_rng(np.random.SeedSequence(
@@ -94,5 +101,5 @@ def make_sample(split: str, scenario: str, index: int) -> Sample:
 def samples(split: str, per_scenario: int) -> list[Sample]:
     if split not in SPLITS or type(per_scenario) is not int or not 1 <= per_scenario <= 100:
         raise ValueError("invalid split or sample count")
-    scenarios = STRESS if split == "stress" else STANDARD
+    scenarios = scenario_set(split)
     return [make_sample(split, s, i) for s in scenarios for i in range(per_scenario)]

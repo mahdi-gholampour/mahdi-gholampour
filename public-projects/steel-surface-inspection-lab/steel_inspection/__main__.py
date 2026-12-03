@@ -39,7 +39,15 @@ def load_png(path: Path):
 def read_settings(path: Path | None):
     if path is None:
         return Settings()
-    data = json.loads(_read_bounded(path, 4096).decode("utf-8"))
+    def unique_object(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError("duplicate configuration key")
+            result[key] = value
+        return result
+
+    data = json.loads(_read_bounded(path, 4096).decode("utf-8"), object_pairs_hook=unique_object)
     if not isinstance(data, dict) or set(data) != {"method", "threshold", "min_area"}:
         raise ValueError("settings require exactly method, threshold and min_area")
     return Settings(**data)
@@ -63,6 +71,7 @@ def main(argv=None):
     subs = parser.add_subparsers(dest="command", required=True)
     bench = subs.add_parser("benchmark", help="run the fixed synthetic protocol")
     bench.add_argument("--output", type=Path, required=True, help="new directory")
+    bench.add_argument("--protocol", choices=("v1", "v2"), default="v2")
     single = subs.add_parser("inspect", help="analyze one local PNG")
     single.add_argument("image", type=Path)
     single.add_argument("--output", type=Path, required=True, help="new directory")
@@ -70,7 +79,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         if args.command == "benchmark":
-            report = run(args.output)
+            report = run(args.output, args.protocol)
             result = {"dataset": report["dataset"], "results": {
                 m: {s: d["overall"] for s, d in splits.items()}
                 for m, splits in report["results"].items()

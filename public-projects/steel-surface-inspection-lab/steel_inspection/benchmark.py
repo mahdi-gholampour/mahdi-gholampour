@@ -14,10 +14,12 @@ from PIL import Image
 from .detector import METHODS, Settings, anomaly_score, quality_reason, threshold_mask, inspect_frame
 from .metrics import pixel_counts, summarize
 from .reporting import write_json, save_gallery, write_html
-from .simulator import VERSION, SEED, STANDARD, STRESS, samples
+from .simulator import VERSION, SEED, STANDARD, STRESS, samples, scenario_set
 
 THRESHOLDS = (12, 16, 20, 24, 28)
 AREAS = (6, 12)
+ROBUST_THRESHOLDS = (6, 8, 10, 12, 16, 20, 24, 28)
+ROBUST_AREAS = (6, 12, 24)
 CALIBRATION_PER_SCENARIO = 8
 TEST_PER_SCENARIO = 12
 STRESS_PER_SCENARIO = 8
@@ -36,14 +38,19 @@ def _row(sample, method, status, mask, regions=0):
     }
 
 
-def calibrate(calibration, method):
-    """Choose from a fixed grid using calibration frames only."""
-    if not calibration or any(s.split != "calibration" for s in calibration):
-        raise ValueError("calibration accepts calibration split only")
+def calibrate(calibration, method, *, protocol="v1"):
+    """Choose from the declared grid using the protocol's calibration split only."""
+    if protocol not in ("v1", "v2"):
+        raise ValueError("unknown protocol")
+    expected = "calibration-v2" if protocol == "v2" else "calibration"
+    if not calibration or any(s.split != expected for s in calibration):
+        raise ValueError("calibration accepts the declared calibration split only")
+    thresholds = ROBUST_THRESHOLDS if protocol == "v2" else THRESHOLDS
+    areas = ROBUST_AREAS if protocol == "v2" else AREAS
     prepared = [(s, anomaly_score(s.image, method), quality_reason(s.image)) for s in calibration]
     candidates = []
-    for threshold in THRESHOLDS:
-        for area in AREAS:
+    for threshold in thresholds:
+        for area in areas:
             settings = Settings(method, threshold, area)
             rows = []
             for s, score, reason in prepared:
@@ -79,18 +86,25 @@ def _group(rows):
     }
 
 
-def run(output: Path) -> dict:
-    calibration = samples("calibration", CALIBRATION_PER_SCENARIO)
-    test = samples("test", TEST_PER_SCENARIO)
-    stress = samples("stress", STRESS_PER_SCENARIO)
+def run(output: Path, protocol="v1") -> dict:
+    if protocol not in ("v1", "v2"):
+        raise ValueError("unknown protocol")
+    suffix = "-v2" if protocol == "v2" else ""
+    methods = METHODS if protocol == "v2" else ("global", "local")
+    gallery_method = "detrended" if protocol == "v2" else "local"
+    calibration = samples("calibration" + suffix, CALIBRATION_PER_SCENARIO)
+    test = samples("test" + suffix, TEST_PER_SCENARIO)
+    stress = samples("stress" + suffix, STRESS_PER_SCENARIO)
     ids = [s.sample_id for s in calibration + test + stress]
     if len(set(ids)) != len(ids):
         raise ValueError("duplicate simulator sample identity")
     report = {
-        "protocol": "steel-inspection-benchmark-v1",
+        "protocol": "steel-inspection-benchmark-" + protocol,
+        "gallery_method": gallery_method,
         "dataset": {"version": VERSION, "seed": SEED, "calibration": len(calibration),
                     "test": len(test), "stress": len(stress),
-                    "calibration_scenarios": list(STANDARD), "stress_scenarios": list(STRESS)},
+                    "calibration_scenarios": list(scenario_set("calibration" + suffix)),
+                    "stress_scenarios": list(STRESS), "split_suffix": suffix},
         "selection_rule": "0.6 pooled pixel F1 + 0.4 frame balanced accuracy; ties prefer larger threshold and area",
         "calibration": {}, "results": {},
         "evidence_scope": "Synthetic simulator only; no real-line accuracy, class recognition or throughput claim.",
@@ -102,8 +116,8 @@ def run(output: Path) -> dict:
     all_rows = []
     gallery_rows = []
     output.mkdir(parents=True, exist_ok=False)
-    for method in METHODS:
-        calibrated = calibrate(calibration, method)
+    for method in methods:
+        calibrated = calibrate(calibration, method, protocol=protocol)
         report["calibration"][method] = calibrated
         settings = Settings(**calibrated["selected"])
         write_json(output / f"selected-{method}.json", asdict(settings))
@@ -117,7 +131,7 @@ def run(output: Path) -> dict:
                 "frames": len(durations), "median_ms": float(np.median(durations)),
                 "p95_ms": float(np.percentile(durations, 95)),
             }
-            if method == "local":
+            if method == gallery_method:
                 gallery_rows.extend(gallery)
     write_json(output / "report.json", report)
     write_json(output / "timing.json", timing)
@@ -125,7 +139,7 @@ def run(output: Path) -> dict:
         writer = csv.DictWriter(stream, fieldnames=list(all_rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(all_rows)
-    save_gallery(gallery_rows, output / "gallery.png")
+    save_gallery(gallery_rows, output / "gallery.png", gallery_method)
     example = next(s for s in test if s.scenario == "scratch")
     Image.fromarray(example.image).save(output / "example-input.png")
     Image.fromarray(example.truth.astype(np.uint8)*255).save(output / "example-truth.png")

@@ -109,6 +109,24 @@ class DetectorTests(unittest.TestCase):
                 self.assertTrue(0 <= y1 < y2 <= frame.shape[0])
 
 
+    def test_detrended_removes_additive_stripes_and_gradient(self):
+        yy, xx = np.mgrid[:64,:80]
+        frame = np.rint(105 + 24*np.sin(yy/2) + xx*.6).astype(np.uint8)
+        score = anomaly_score(frame,"detrended")
+        self.assertLess(float(score.max()),2)
+        record, mask, _ = inspect_frame(frame, Settings(method="detrended",threshold=8))
+        self.assertEqual(record["status"],"no_anomaly_flagged")
+        self.assertFalse(mask.any())
+
+    def test_detrended_preserves_small_dark_patch(self):
+        yy, xx = np.mgrid[:64,:80]
+        frame = np.rint(105 + 20*np.sin(yy/2) + xx*.5).astype(np.uint8)
+        frame[20:27,30:39] -= 18
+        record, mask, _ = inspect_frame(frame, Settings(method="detrended",threshold=8,min_area=6))
+        self.assertEqual(record["status"],"review_required")
+        self.assertTrue(mask[23,34])
+
+
 class MetricsTests(unittest.TestCase):
     def test_known_pixel_confusion(self):
         a = np.array([[True,True],[False,False]])
@@ -179,6 +197,22 @@ class ProtocolTests(unittest.TestCase):
         self.assertEqual(a,b)
         self.assertEqual(len(a["candidates"]),10)
         self.assertEqual(a["objective"],max(c["objective"] for c in a["candidates"]))
+
+    def test_v2_split_disjoint_and_calibration_covers_stress(self):
+        a,b,c = samples("calibration-v2",1),samples("test-v2",1),samples("stress-v2",1)
+        self.assertEqual((len(a),len(b),len(c)),(10,6,4))
+        self.assertEqual(len({s.sample_id for s in a+b+c}),20)
+        self.assertFalse(np.array_equal(make_sample("test","scratch",0).image,
+                                       make_sample("test-v2","scratch",0).image))
+        with self.assertRaises(ValueError):
+            calibrate(b,"detrended",protocol="v2")
+        with self.assertRaises(ValueError):
+            calibrate(samples("calibration",1),"detrended",protocol="v2")
+
+    def test_v2_calibration_grid(self):
+        report = calibrate(samples("calibration-v2",1),"detrended",protocol="v2")
+        self.assertEqual(len(report["candidates"]),24)
+        self.assertEqual(report["objective"],max(c["objective"] for c in report["candidates"]))
 
     def test_evaluate_counts(self):
         data = samples("test",1)

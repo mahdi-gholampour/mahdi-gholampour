@@ -31,7 +31,7 @@ def error_map(truth: np.ndarray, mask: np.ndarray) -> Image.Image:
     return Image.fromarray(rgb)
 
 
-def save_gallery(rows: list[tuple], path: Path) -> None:
+def save_gallery(rows: list[tuple], path: Path, method: str = "local") -> None:
     """Every thumbnail is produced from actual simulator and detector output."""
     w, h, gap, left = 108, 72, 8, 110
     width = left + 4*(w+gap) + 10
@@ -39,7 +39,7 @@ def save_gallery(rows: list[tuple], path: Path) -> None:
     image = Image.new("RGB", (width, height), "#142638")
     d = ImageDraw.Draw(image)
     d.text((12, 12), "STEEL SURFACE INSPECTION / SYNTHETIC BENCHMARK", fill="#eaf4f8")
-    d.text((12, 28), "Local baseline - fixed sample index 0, not cherry-picked", fill="#a5c4d6")
+    d.text((12, 28), f"{method.capitalize()} baseline - fixed sample index 0, not cherry-picked", fill="#a5c4d6")
     for j, title in enumerate(("Input", "Ground truth", "Predicted overlay", "Pixel errors")):
         d.text((left+j*(w+gap), 49), title, fill="#ecf4f8")
     for i, (sample, record, mask) in enumerate(rows):
@@ -100,11 +100,11 @@ th{background:#203349}td:not(:first-child){font-variant-numeric:tabular-nums}
 </style><main><p class="sub">INDUSTRIAL COMPUTER VISION / PUBLIC ENGINEERING LAB</p>
 <h1>Steel surface inspection</h1><p class="sub">Calibration-separated synthetic anomaly localization benchmark</p>
 <p class="notice">All frames are generated textures. This is a classical contrast baseline, not a trained detector or a production-qualified inspection system. Review flags are advisory.</p>
-<h2>Comparison of two scoring methods</h2><div class="scroll"><table><thead><tr>
+<h2>Comparison of scoring methods</h2><div class="scroll"><table><thead><tr>
 <th>Method</th><th>Split</th><th>Threshold / min area</th><th>Inspectable</th><th>Pixel IoU</th><th>Frame recall</th><th>Specificity</th><th>Abstained</th>
 </tr></thead><tbody>""" + "".join(rows) + """</tbody></table></div>
-<h2>Representative outputs</h2><img src="gallery.png" alt="Generated input, masks, overlays and error maps from local method">
-<p class="sub">Predetermined sample index zero for each scenario. Cyan boxes enclose predicted regions; orange overlays are predicted pixels.</p>
+<h2>Representative outputs</h2><img src="gallery.png" alt="Generated input, masks, overlays and error maps from selected gallery method">
+<p class="sub">Predetermined sample index zero for each scenario; gallery method: """ + escape(report["gallery_method"]) + """. Cyan boxes enclose predicted regions; orange overlays are predicted pixels.</p>
 <h2>Scenario-level evaluation</h2><div class="scroll"><table><thead><tr>
 <th>Method</th><th>Split</th><th>Scenario</th><th>TP</th><th>FP</th><th>FN</th><th>TN</th><th>Abstained</th><th>Pixel IoU</th><th>Pixel FPR</th>
 </tr></thead><tbody>""" + "".join(detail) + """</tbody></table></div>

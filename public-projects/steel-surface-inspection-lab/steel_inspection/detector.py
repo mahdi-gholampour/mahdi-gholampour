@@ -6,7 +6,7 @@ from typing import Any
 import numpy as np
 from scipy import ndimage
 
-METHODS = ("global", "local")
+METHODS = ("global", "local", "detrended")
 MAX_PIXELS = 1_048_576
 
 
@@ -18,7 +18,7 @@ class Settings:
 
     def __post_init__(self):
         if self.method not in METHODS:
-            raise ValueError("method must be global or local")
+            raise ValueError("method must be global, local or detrended")
         if type(self.threshold) not in (int, float) or not 1 <= self.threshold <= 255:
             raise ValueError("threshold must be a finite number in [1,255]")
         if type(self.min_area) is not int or not 1 <= self.min_area <= 10_000:
@@ -48,6 +48,14 @@ def anomaly_score(frame: np.ndarray, method: str) -> np.ndarray:
     f = frame.astype(np.float32)
     if method == "global":
         return np.abs(f - np.median(f))
+    if method == "detrended":
+        # Robust additive row/column background estimate (two median-polish passes).
+        # Removes broad directional texture and illumination without using masks.
+        residual = f.copy()
+        for _ in range(2):
+            residual -= np.median(residual, axis=1, keepdims=True)
+            residual -= np.median(residual, axis=0, keepdims=True)
+        return np.abs(residual)
     if method != "local":
         raise ValueError("unknown scoring method")
     # Two local reference scales capture narrow and wider contrast deviations.

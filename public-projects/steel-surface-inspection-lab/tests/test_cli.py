@@ -93,6 +93,13 @@ class CliTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 read_settings(p)
 
+    def test_duplicate_config_keys(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)/"config.json"
+            p.write_text('{"method":"local","threshold":20,"threshold":12,"min_area":6}')
+            with self.assertRaises(ValueError):
+                read_settings(p)
+
     def test_overlay_and_error_map_colors(self):
         frame=np.full((4,4),100,dtype=np.uint8)
         mask=np.zeros((4,4),dtype=bool)
