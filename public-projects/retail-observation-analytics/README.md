@@ -1,5 +1,7 @@
 # Retail Observation Analytics
 
+[![Retail observation analytics CI](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/workflows/retail-observation-analytics.yml/badge.svg?branch=main)](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/workflows/retail-observation-analytics.yml)
+
 **Public engineering sample · Python · Computer vision post-processing · Information systems**
 
 Turn detection records from a single image into traceable product counts and an actionable review queue. This standalone sample illustrates the boundary between an AI model and the business system that consumes its output.
@@ -59,6 +61,12 @@ Compare overlap policies using `--overlap-mode off` or `--overlap-mode class-agn
 | unlisted-item | 1 | unlisted observed | Yes |
 
 The sample uses fictional records only. Review does not mean physical shortage. A missing detection cannot establish an empty shelf. See [the complete expected output](examples/expected-report.json) for the audit trail.
+
+## Verification evidence
+
+The initial [public GitHub Actions run](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/runs/47206528360) completed successfully on Python 3.11 and 3.12 (29 tests passed in each environment). Both jobs compiled the source, ran the domain and CLI suites and independently compared the command-line JSON and CSV outputs against the committed fixtures.
+
+These checks establish software behavior in the tested environments; they do not establish detector accuracy or real inventory accuracy. See [design decisions](docs/design.md) for the scope.
 
 ## Data contract
 

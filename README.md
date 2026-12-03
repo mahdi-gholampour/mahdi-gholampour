@@ -6,11 +6,20 @@
 
 Computer Engineering graduate and research project developer at the Artificial Intelligence Research Institute, Shahrekord University. My interests center on intelligent inspection, document intelligence and software that turns engineering data into useful operational information.
 
-[LinkedIn](https://www.linkedin.com/in/mohammad-mahdi-gholampour-89443242a/) · [Selected work](#featured-research--engineering) · [Research & education](#research--academic-background) · [فارسی](#معرفی-کوتاه)
+[LinkedIn](https://www.linkedin.com/in/mohammad-mahdi-gholampour-89443242a/) · [Public runnable sample](#public-runnable-engineering-samples) · [Selected work](#featured-research--engineering) · [Research & education](#research--academic-background) · [فارسی](#معرفی-کوتاه)
 
 | Academic GPA | Cohort ranking | Academic research |
 | :---: | :---: | :---: |
 | **17.48 / 20** | **Top 10%** | **1 accepted conference paper** |
+
+## Public runnable engineering samples
+
+**[Retail Observation Analytics](public-projects/retail-observation-analytics/README.md)**  
+A self-contained Python example of the interface between computer vision observations and an information system: input validation, deterministic overlap filtering, per-detection audit and inventory review reports.
+
+[Source code](public-projects/retail-observation-analytics/inventory_analytics/core.py) · [Run locally](public-projects/retail-observation-analytics/README.md#run-the-sample) · [Tests](public-projects/retail-observation-analytics/tests) · [Verified CI run](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/runs/47206528360)
+
+**29 automated tests passed on Python 3.11 and 3.12.** Synthetic inputs; no external runtime dependencies, credentials, or model weights. This is an AI-assisted public engineering extension of the Smart Retail project; the original research assets remain private.
 
 ## Featured research & engineering
 
@@ -32,7 +41,7 @@ Research summaries are public; restricted research code, real data, unpublished 
 
 | Project | Engineering focus | Evidence in case study |
 |---|---|---|
-| [Smart Retail Inventory Intelligence](portfolio/smart-retail-inventory.md) | YOLOv8 · Python · COCO/YOLO data preparation | 6,000 selected images; synthetic analytics |
+| [Smart Retail Inventory Intelligence](portfolio/smart-retail-inventory.md) | YOLOv8 · Python · COCO/YOLO data preparation | 6,000 selected images; [public runnable analytics](public-projects/retail-observation-analytics/README.md) |
 | [Pharmacy E-Commerce System](portfolio/pharmacy-ecommerce.md) | PHP · SQL/MySQL design · Web applications | 42 recorded demo checks |
 | [Persian AI Translator Bot](portfolio/persian-ai-translator.md) | Python · Telegram · AI API integration | 24 recorded offline tests |
 | [Real-Time Facial Expression Recognition](portfolio/facial-expression-recognition.md) | OpenCV · Vision Transformer · Temporal processing | Recorded local video run; 12 tests |
