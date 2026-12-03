@@ -95,7 +95,9 @@ def import_inspection(conn,uid,raw,*,area,asset,batch):
                 ". Verify lighting and acquisition before inspection.")
     else:
         title = "Surface anomaly requires review"
-        note = (f"Surface inspection flagged {p['flagged_pixels']} pixels in {len(p['regions'])} regions. "
+        count = len(p["regions"])
+        region_word = "region" if count == 1 else "regions"
+        note = (f"Surface inspection flagged {p['flagged_pixels']} pixels in {count} {region_word}. "
                 "Review surface defect evidence and quality inspection mask; confirm with operator.")
     return _create(conn,uid,title,note,area,asset,batch,"high","inspection",digest,canonical)
 

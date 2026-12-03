@@ -21,6 +21,7 @@ def main(argv=None):
     serve.add_argument("--port",type=int,default=8000)
     ev=sub.add_parser("evaluate-routing",help="evaluate on fixed synthetic notes")
     ev.add_argument("--output",type=Path)
+    ev.add_argument("--suite",choices=("basic","challenge"),default="basic")
     args=p.parse_args(argv)
     try:
         if args.command=="init":
@@ -36,7 +37,7 @@ def main(argv=None):
             app=create_app(args.db,secret_key=secrets.token_hex(32))
             app.run(host="127.0.0.1",port=args.port,debug=False,use_reloader=False)
         else:
-            result=json.dumps(evaluate(),indent=2,allow_nan=False)+"\n"
+            result=json.dumps(evaluate(args.suite),indent=2,allow_nan=False)+"\n"
             if args.output:
                 with args.output.open("x",encoding="utf-8") as stream:
                     stream.write(result)

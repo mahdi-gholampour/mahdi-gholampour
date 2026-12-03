@@ -54,12 +54,16 @@ jobs:
         run: |
           mkdir -p outputs
           python -m quality_hub evaluate-routing --output outputs/routing.json
+          python tools/check_routing.py outputs/routing.json evidence/routing-reference.json
+          python -m quality_hub evaluate-routing --suite challenge --output outputs/routing-challenge.json
           python -m pip freeze > outputs/dependencies.txt
           python - <<'PY'
           import json,platform
           from pathlib import Path
           r=json.loads(Path('outputs/routing.json').read_text())
           print('PORTFOLIO_ROUTING '+json.dumps(r,separators=(',',':'),ensure_ascii=True,allow_nan=False))
+          challenge=json.loads(Path('outputs/routing-challenge.json').read_text())
+          print('PORTFOLIO_CHALLENGE '+json.dumps(challenge,separators=(',',':'),ensure_ascii=True,allow_nan=False))
           print('PORTFOLIO_ENV '+json.dumps({'python':platform.python_version(),'dependencies':Path('outputs/dependencies.txt').read_text().splitlines()}))
           PY
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

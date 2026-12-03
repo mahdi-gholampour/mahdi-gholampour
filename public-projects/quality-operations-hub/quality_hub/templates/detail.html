@@ -33,7 +33,7 @@
 <section class="panel form-panel advice"><p class="eyebrow">ADVISORY / TEXT ROUTING</p><h2>Suggested responsibility</h2>
 <div class="suggestion">{{(record.suggestion.team or 'No suggestion')|capitalize}}</div>
 <p class="small muted">Model {{record.suggestion.model_version}} · {{record.suggestion.reason|replace('_',' ')}}</p>
-{% if record.suggestion.score is not none %}<p>Top model score <strong>{{'%.1f'|format(record.suggestion.score*100)}}%</strong></p>{% endif %}
+{% if record.suggestion.score is not none %}<p>Normalized model score <strong>{{'%.4f'|format(record.suggestion.score)}}</strong></p>{% endif %}
 <p>Known vocabulary coverage <strong>{{'%.1f'|format(record.suggestion.coverage*100)}}%</strong></p>
 {% if record.suggestion.known_terms %}<div class="terms">{% for term in record.suggestion.known_terms %}<span>{{term}}</span>{% endfor %}</div>{% endif %}
 <p class="small muted">Synthetic English training notes; score is not calibrated confidence. Suggestion never assigns a team.</p>

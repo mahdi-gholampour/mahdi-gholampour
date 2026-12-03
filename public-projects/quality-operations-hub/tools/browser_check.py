@@ -55,7 +55,7 @@ def run(output):
                 dimensions(page)
                 expect(page.get_by_role("region",name="Scrollable incident list")).to_be_visible()
                 expect(page.get_by_text("10 matching records",exact=False)).to_be_visible()
-                page.screenshot(path=str(output/"dashboard.jpg"),type="jpeg",quality=76)
+                page.screenshot(path=str(output/"dashboard.jpg"),type="jpeg",quality=76,full_page=True)
                 checks.append("desktop dashboard and seeded records")
 
                 # Exercise a genuine public-lab import through the operator role.
@@ -123,7 +123,7 @@ def run(output):
                 dimensions(page)
                 expect(page.get_by_role("heading",name="Audit history")).to_be_visible()
                 page.evaluate("window.scrollTo(0,0)")
-                page.screenshot(path=str(output/"incident.jpg"),type="jpeg",quality=76)
+                page.screenshot(path=str(output/"incident.jpg"),type="jpeg",quality=76,full_page=True)
                 checks.append("imported inspection traceability and investigation")
 
                 page.set_viewport_size({"width":390,"height":1100})

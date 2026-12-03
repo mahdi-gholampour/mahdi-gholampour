@@ -70,9 +70,12 @@ def default_router():
     return Router(json.loads((DATA / "routing-train.json").read_text(encoding="utf-8")))
 
 
-def evaluate():
+def evaluate(suite="basic"):
+    fixtures = {"basic": "routing-eval.json", "challenge": "routing-challenge.json"}
+    if suite not in fixtures:
+        raise ValueError("Unknown evaluation suite")
     train = json.loads((DATA / "routing-train.json").read_text(encoding="utf-8"))
-    test = json.loads((DATA / "routing-eval.json").read_text(encoding="utf-8"))
+    test = json.loads((DATA / fixtures[suite]).read_text(encoding="utf-8"))
     if set(x["text"] for x in train) & set(x["text"] for x in test):
         raise ValueError("Identical train/evaluation text")
     router = Router(train)

@@ -60,6 +60,8 @@ The AI model never assigns teams, changes statuses, authorizes product release o
 ```bash
 python -m unittest discover -s tests -v
 python -m quality_hub evaluate-routing --output outputs/routing.json
+python -m quality_hub evaluate-routing --suite challenge --output outputs/routing-challenge.json
+python tools/check_routing.py outputs/routing.json evidence/routing-reference.json
 python -m pip install -r requirements-browser.txt
 python -m playwright install chromium
 PYTHONPATH=. python tools/browser_check.py outputs/browser
