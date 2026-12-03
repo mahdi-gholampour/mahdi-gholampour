@@ -44,5 +44,9 @@ class CliTests(unittest.TestCase):
 
     def test_serve_rejects_missing_database(self):
         with tempfile.TemporaryDirectory() as tmp:
-            r=cli("serve","--db",Path(tmp)/"absent.sqlite3")
+            path=Path(tmp)/"absent.sqlite3"
+            r=cli("serve","--db",path)
             self.assertEqual(r.returncode,2)
+            self.assertFalse(path.exists())
+            self.assertIn("database unavailable",r.stderr)
+            self.assertNotIn("Traceback",r.stderr)

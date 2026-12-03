@@ -9,6 +9,7 @@ from flask import (
     Flask, Response, abort, flash, g, jsonify, redirect, render_template,
     request, session, url_for,
 )
+from werkzeug.exceptions import SecurityError
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from .contracts import AREAS, PRIORITIES, STATUSES, TEAMS, MAX_IMPORT, DomainError
@@ -106,6 +107,9 @@ def create_app(database, *, secret_key):
     @app.errorhandler(404)
     @app.errorhandler(413)
     def http_error(exc):
+        # A rejected Host has no URL adapter; do not invoke url_for or templates.
+        if isinstance(exc, SecurityError):
+            return Response("Invalid request host.\n", status=400, mimetype="text/plain")
         message={400:"Invalid request.",404:"Page not found.",413:"Request exceeds the upload limit."}.get(exc.code,"Request failed.")
         if request.path.startswith("/api/"):
             return jsonify(error=message),exc.code

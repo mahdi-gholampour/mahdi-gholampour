@@ -1,3 +1,4 @@
+from concurrent.futures import ThreadPoolExecutor
 import csv
 import io
 import json
@@ -68,6 +69,21 @@ class ServiceTests(DatabaseCase):
         self.assertEqual(r["inspection"]["image_sha256"],"a"*64)
         self.assertEqual(r["inspection"]["flagged_pixels"],166)
         self.assertEqual(len(r["source_digest"]),64)
+
+    def test_simultaneous_imports_are_idempotent(self):
+        payload=json.loads(EXAMPLE)
+        payload["image_sha256"]="b"*64
+        raw=json.dumps(payload).encode()
+        def run(_):
+            with connection(self.path) as conn:
+                return s.import_inspection(conn,1,raw,area="inspection",
+                                           asset="CAM-RACE",batch="DEMO-RACE")
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            result=list(pool.map(run,range(2)))
+        self.assertEqual(result[0][0],result[1][0])
+        self.assertEqual(sorted(r[1] for r in result),[False,True])
+        self.assertEqual(self.count(),11)
+        self.assertEqual(len(s.history(self.conn,result[0][0])),1)
 
     def test_bad_import_no_write(self):
         with self.assertRaises(DomainError):

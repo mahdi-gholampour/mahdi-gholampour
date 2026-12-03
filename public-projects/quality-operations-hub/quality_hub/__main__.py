@@ -3,6 +3,7 @@ import argparse
 import json
 from pathlib import Path
 import secrets
+import sqlite3
 import sys
 
 from .db import require_schema
@@ -41,6 +42,9 @@ def main(argv=None):
                     stream.write(result)
             else:
                 print(result,end="")
+    except sqlite3.Error:
+        print("Quality Hub: database unavailable or invalid.",file=sys.stderr)
+        return 2
     except (OSError,ValueError) as exc:
         print(f"Quality Hub: {exc}",file=sys.stderr)
         return 2

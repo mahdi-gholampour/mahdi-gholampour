@@ -61,7 +61,10 @@ class WebTests(DatabaseCase):
         self.assertEqual(r.headers["X-Content-Type-Options"],"nosniff")
 
     def test_host_header_guard(self):
-        self.assertEqual(self.client.get("/login",headers={"Host":"external.invalid"}).status_code,400)
+        response=self.client.get("/login",headers={"Host":"external.invalid"})
+        self.assertEqual(response.status_code,400)
+        self.assertEqual(response.get_data(as_text=True),"Invalid request host.\n")
+        self.assertNotIn("Set-Cookie",response.headers)
 
     def test_dashboard_and_detail_render(self):
         self.login("engineer")
