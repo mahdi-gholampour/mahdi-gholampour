@@ -68,6 +68,10 @@ The initial V2 Python 3.12 run measured a 2.615 ms median and 2.796 ms p95 for t
 
 [Final GitHub Actions run](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/runs/47209127683) has logs and downloadable complete output archives (including generated HTML reports, per-frame CSV, full calibration candidates, masks and overlays; artifact retention is 30 days). Permanent summaries, source and the actual final V2 gallery are committed here. CI reruns both protocols and compares the deterministic benchmark outputs to these recorded references; timing is deliberately excluded. Any intentional algorithm or dataset change requires explicit review and a new versioned reference.
 
+## Subsequent dependency and regression verification
+
+The shared public dependency audit flagged the original Pillow version. Pillow was upgraded to 13.0.0, image decoding was restricted explicitly to PNG, and a disguised non-PNG file rejection test was added. [Updated CI](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/runs/47214535501) passed **37/37 tests** on Python 3.12 and 3.13, both full benchmark contracts and all recorded settings/metric regressions. Historical gallery images and timing retain their original provenance; this is a software/environment update, not a new experimental result. [Engineering verification](../../../docs/portfolio-verification.md).
+
 ## Scope and next qualification
 
 No private research code or data are published. A real line pilot would require authorized representative factory imagery, independently annotated held-out batches, lighting/camera validation, calibrated decision criteria and safe integration with quality systems and operators. The generated benchmark is not an independent external dataset.

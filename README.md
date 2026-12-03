@@ -16,7 +16,9 @@ Three independently runnable, AI-assisted engineering samples. Each includes ins
 | **[Steel Surface Inspection Lab](public-projects/steel-surface-inspection-lab/README.md)** | Classical vision · three scoring methods · calibration/test/stress protocols · traceable inspection records | [Actual gallery](public-projects/steel-surface-inspection-lab/evidence/v2-gallery.png) · [Evaluation](public-projects/steel-surface-inspection-lab/evidence/README.md) |
 | **[Retail Observation Analytics](public-projects/retail-observation-analytics/README.md)** | Python · input contracts · IoU filtering · audit trail · inventory review JSON/CSV | [Source](public-projects/retail-observation-analytics/inventory_analytics/core.py) · [Example result](public-projects/retail-observation-analytics/examples/expected-report.json) · [Tests](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/runs/47206528360) |
 
-**Connected workflow:** a generated steel image is processed by the inspection CLI, then its actual JSON output enters the Quality Operations Hub for authenticated import, assignment, investigation, resolution and audited closure. [Engineering standard and reproduction](docs/engineering-standard.md) · [Public project directory](public-projects/README.md).
+**Verified public baseline:** 129 software tests, seven browser scenarios, complete benchmark regressions and measured statement/branch coverage. [Review the engineering evidence](docs/portfolio-verification.md).
+
+**Connected workflow:** a generated steel image is processed by the inspection CLI, then its actual JSON output enters the Quality Operations Hub for authenticated import, assignment, investigation, resolution and audited closure. [Engineering standard and reproduction](docs/engineering-standard.md) · [Verified integration](docs/portfolio-verification.md#fresh-cross-sample-integration).
 
 [![Portfolio engineering quality](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/workflows/portfolio-quality.yml/badge.svg?branch=main)](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/workflows/portfolio-quality.yml)
 

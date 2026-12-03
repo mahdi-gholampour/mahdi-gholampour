@@ -8,7 +8,9 @@ A self-contained laboratory for steel-like surface anomaly localization, calibra
 
 [Evaluation evidence](evidence/README.md) · [Protocol](docs/protocol.md) · [Robustness experiment](docs/protocol-v2.md) · [Source](steel_inspection/detector.py) · [Tests](tests) · [Verified CI](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/runs/47209127683)
 
-**36/36 tests passed on Python 3.12 and 3.13 · 336 generated frames across two protocols · 520 evaluation method/frame records per complete CI run**
+**37/37 tests passed on Python 3.12 and 3.13 · 336 generated frames across two protocols · 520 evaluation method/frame records per complete CI run**
+
+[Current regression run after Pillow upgrade](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/runs/47214535501) · [Shared portfolio QA](../../docs/portfolio-verification.md)
 
 ## Verified evaluation highlights
 

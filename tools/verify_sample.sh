@@ -3,9 +3,9 @@
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 case "${1:-}" in
-  retail) dir="retail-observation-analytics"; pkg="inventory_analytics" ;;
-  steel) dir="steel-surface-inspection-lab"; pkg="steel_inspection" ;;
-  quality) dir="quality-operations-hub"; pkg="quality_hub" ;;
+  retail) dir="retail-observation-analytics"; pkg="inventory_analytics"; floor=98 ;;
+  steel) dir="steel-surface-inspection-lab"; pkg="steel_inspection"; floor=95 ;;
+  quality) dir="quality-operations-hub"; pkg="quality_hub"; floor=90 ;;
   *) echo "Usage: bash tools/verify_sample.sh retail|steel|quality" >&2; exit 2 ;;
 esac
 out="$root/outputs/qa/$dir"
@@ -42,7 +42,7 @@ rm -f "$out/.coverage" "$out"/.coverage.*
   fi
 )
 python -m coverage combine --rcfile="$config"
-python -m coverage report --rcfile="$config" --show-missing
+python -m coverage report --rcfile="$config" --show-missing --fail-under="$floor"
 python -m coverage json --rcfile="$config" -o "$out/coverage.json"
 python -m coverage xml --rcfile="$config" -o "$out/coverage.xml"
 python -m pip freeze > "$out/installed.txt"

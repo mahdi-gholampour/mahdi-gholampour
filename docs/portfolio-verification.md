@@ -1,0 +1,55 @@
+# Public portfolio engineering verification
+
+[Profile](../README.md) · [Project directory](../public-projects/README.md) · [Engineering standard](engineering-standard.md)
+
+This page describes verified public sample software, not the original restricted research or the project owner's individual proficiency. The three samples were developed with AI assistance, and every example is fictional or procedurally generated.
+
+## Verified baseline
+
+[Portfolio quality run](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/runs/47214535774) · [Tested source snapshot](https://github.com/mahdi-gholampour/mahdi-gholampour/commit/01c7b385cad3c8ef22e3090432e7a49fb3f50c12) · [Machine-readable baseline](evidence/quality-baseline.json)
+
+| Application | Tests | Combined coverage | Statement coverage | Branch coverage | Regression floor |
+|---|---:|---:|---:|---:|---:|
+| Retail observation | 29/29 | 99.21% | 190/191 | 61/62 | 98% |
+| Steel inspection | 37/37 | 96.18% | 397/407 | 106/116 | 95% |
+| Quality operations | 63/63 | 91.47% | 605/648 | 167/196 | 90% |
+
+All three applications passed correctness-focused Ruff checks (syntax/error and undefined-name rules), dependency consistency and software tests. The coverage denominator is maintained application statements plus branch destinations; the measurement includes subprocess CLI tests, and the steel sample additionally runs both full benchmarks. Browser, OS libraries and external dependencies are not included. These are not model-accuracy percentages. The regression floors were chosen after measuring this baseline, not represented as historical requirements.
+
+Individual project checks:
+
+- [Retail CLI tests and exact JSON/CSV fixture comparison](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/runs/47213708249).
+- [Steel 37 tests on Python 3.12 and 3.13, both full protocols and reference regressions](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/runs/47214535501).
+- [Quality application tests on two Python versions and seven real Chromium scenarios](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/runs/47213708219). [Actual screenshots](../public-projects/quality-operations-hub/evidence/README.md).
+
+## Fresh cross-sample integration
+
+The [integration script](../tools/check_integration.py) produces a different synthetic image than the previously committed example, runs the actual steel inspection CLI, and sends the generated JSON to the quality application over Flask's authenticated HTTP test-client boundary.
+
+| Observation | Verified result |
+|---|---|
+| Generated sample | `test-v2-scratch-0001` |
+| Flagged pixels / regions | 80 / 1 |
+| Incident creation | Record 11 in isolated seeded database |
+| Duplicate import | No extra record |
+| Operator assignment attempt | HTTP 403 |
+| Engineer-confirmed team | quality |
+| Final lifecycle state | closed |
+| Version / audit events | 5 / 5 |
+| Stored normalized evidence matches source | Yes |
+
+This check exercises an actual cross-application data contract, not simply two screenshots or a copied fixture. It runs locally on generated data, not through a factory network.
+
+## Dependency and integrity checks
+
+The [initial dependency audit](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/runs/47213708267) detected 42 advisory records for Pillow 12.3.0. The reported fix version was 13.0.0; the runtime pin was updated, decoder restricted to PNG, and the test suite expanded. The [subsequent audit](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/runs/47214535774) reported **no known vulnerabilities in the ten pinned public runtime distributions** at the time of the scan. [Initial advisory record](evidence/dependency-audit-initial.json) · [Final audit summary](evidence/quality-baseline.json).
+
+This is not a vulnerability-free guarantee, source-code security assessment, review of private research environments, or audit of browser/OS/test-tool dependencies. The private code remains restricted and historical environments need separate dependency review before real use.
+
+The [evidence checker](../tools/check_public_evidence.py) validates five recorded image SHA-256 digests, exact byte identity of the public example imported into Quality Operations Hub, local Markdown target paths and a bounded list of forbidden public asset extensions. In the baseline, 132 local target paths were checked with zero broken paths. This does not inspect remote links, heading anchors or all Git history for secrets.
+
+## Reproduction and remaining boundaries
+
+See [engineering standard](engineering-standard.md) for clean-environment commands. Each public runtime manifest is version-pinned; no external runtime dependencies are needed for retail. Source snapshots and run IDs make review reproducible. No GitHub Release, signed tag, public license, production deployment or independent security audit is asserted. Branch-protection policy is not implied by the presence of workflows.
+
+The public case studies and samples distinguish software behavior, generated evaluation and restricted original research. The owner should be able to reproduce and explain the design decisions personally before presenting them as their own skills.
