@@ -14,9 +14,36 @@ cd "$root/public-projects/$dir"
 python -m pip install -r requirements.txt -r "$root/requirements-qa.txt"
 python -m pip check
 python -m ruff check --config "$root/ruff.toml" "$pkg" tests
-python -m coverage run --branch --source="$pkg" -m unittest discover -s tests -v
-python -m coverage report --show-missing
-python -m coverage json -o "$out/coverage.json"
-python -m coverage xml -o "$out/coverage.xml"
+# Measure application code in the test parent and Python CLI subprocesses.
+# Startup hook is enabled only in the verification commands below.
+config="$out/coveragerc"
+cat > "$config" <<EOF
+[run]
+branch = True
+parallel = True
+source = $pkg
+data_file = $out/.coverage
+EOF
+rm -f "$out/.coverage" "$out"/.coverage.*
+(
+  export COVERAGE_PROCESS_START="$config"
+  export PYTHONPATH="$root/tools/coverage_bootstrap${PYTHONPATH:+:$PYTHONPATH}"
+  python -m unittest discover -s tests -v
+  # The full steel protocol exercises the report and benchmark path separately.
+  if [ "$pkg" = steel_inspection ]; then
+    work="$(mktemp -d)"
+    trap 'rm -rf "$work"' EXIT
+    python -m steel_inspection benchmark --protocol v1 --output "$work/v1" > "$out/v1.json"
+    python tools/check_benchmark.py "$work/v1"
+    python tools/check_reference.py "$work/v1" evidence/v1-summary.json
+    python -m steel_inspection benchmark --protocol v2 --output "$work/v2" > "$out/v2.json"
+    python tools/check_benchmark.py "$work/v2"
+    python tools/check_reference.py "$work/v2" evidence/v2-summary.json
+  fi
+)
+python -m coverage combine --rcfile="$config"
+python -m coverage report --rcfile="$config" --show-missing
+python -m coverage json --rcfile="$config" -o "$out/coverage.json"
+python -m coverage xml --rcfile="$config" -o "$out/coverage.xml"
 python -m pip freeze > "$out/installed.txt"
 python -c 'import json,sys; from pathlib import Path; c=json.loads(Path(sys.argv[1]).read_text())["totals"]; print("PORTFOLIO_COVERAGE "+json.dumps({"statements":c["num_statements"],"covered_lines":c["covered_lines"],"branches":c["num_branches"],"covered_branches":c["covered_branches"],"combined_percent":c["percent_covered"]}))' "$out/coverage.json"

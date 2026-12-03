@@ -27,7 +27,7 @@ def _read_bounded(path, limit):
 
 def load_png(path: Path):
     raw = _read_bounded(path, MAX_FILE_BYTES)
-    with Image.open(io.BytesIO(raw)) as im:
+    with Image.open(io.BytesIO(raw), formats=("PNG",)) as im:
         if im.format != "PNG" or im.mode not in ("L", "RGB") or getattr(im, "n_frames", 1) != 1:
             raise ValueError("expected a single 8-bit grayscale or RGB PNG")
         if min(im.size) < 48 or im.width * im.height > MAX_PIXELS:

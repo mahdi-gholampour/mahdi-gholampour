@@ -51,6 +51,16 @@ class CliTests(unittest.TestCase):
             self.assertEqual(result.stdout,"")
             self.assertNotIn("Traceback",result.stderr)
 
+    def test_non_png_disguised_as_png_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp)
+            fake = p / "disguised.png"
+            Image.new("RGB", (64, 64)).save(fake, format="JPEG")
+            result = cli("inspect", fake, "--output", p / "run")
+            self.assertEqual(result.returncode, 2)
+            self.assertFalse((p / "run").exists())
+            self.assertEqual(result.stdout, "")
+
     def test_existing_directory_unchanged(self):
         with tempfile.TemporaryDirectory() as tmp:
             p=Path(tmp)
