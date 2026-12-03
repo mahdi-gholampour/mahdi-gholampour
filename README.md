@@ -11,7 +11,7 @@ I am a Computer Engineering graduate from Shahrekord University and a research p
 | Project | Focus |
 | --- | --- |
 | **Steel Surface Defect Detection** | Developing computer vision methods for automatic detection and localization of surface defects in steel products, with attention to dataset quality, accuracy and inference speed. |
-| **Tinplate Print Quality Inspection** | Developing automated inspection methods for comparing printed metal surfaces against reference artwork and identifying print inconsistencies. |
+| **[Tinplate Print Quality Inspection](portfolio/tinplate-print-inspection.md)** | Developing automated inspection methods for comparing printed metal surfaces against reference artwork and identifying print inconsistencies. |
 | **Intelligent Document Processing & RAG** | Designing document-processing pipelines for Persian documents, including layout analysis, OCR evaluation, content extraction and preparation for retrieval-augmented generation. |
 
 These research projects are in development. Project summaries are provided here; implementation details and research data will only be shared where publication is permitted.
