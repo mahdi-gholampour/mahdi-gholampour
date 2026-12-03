@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.venv-*/
+.coverage
+.coverage.*
+.coverage-data/
+outputs/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+.env

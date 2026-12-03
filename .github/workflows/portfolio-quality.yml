@@ -1,0 +1,77 @@
+name: Portfolio engineering quality
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quality:
+    strategy:
+      fail-fast: false
+      matrix:
+        sample: [retail, steel, quality]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Lint, test and measure coverage
+        run: bash tools/verify_sample.sh ${{ matrix.sample }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: quality-${{ matrix.sample }}
+          path: outputs/qa/
+          retention-days: 30
+  integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Install runtime dependencies
+        run: |
+          python -m pip install -r public-projects/steel-surface-inspection-lab/requirements.txt -r public-projects/quality-operations-hub/requirements.txt
+          python -m pip check
+      - name: Fresh image to audited incident
+        run: python tools/check_integration.py
+      - name: Verify evidence and local links
+        run: python tools/check_public_evidence.py
+  dependency-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Install auditor
+        run: python -m pip install pip-audit==2.9.0
+      - name: Audit public runtime manifests
+        run: |
+          mkdir -p outputs/audit
+          python -m pip_audit --disable-pip --no-deps -r public-projects/steel-surface-inspection-lab/requirements.txt -r public-projects/quality-operations-hub/requirements.txt --format json --output outputs/audit/runtime.json
+      - name: Record audit findings
+        if: always()
+        run: |
+          if [ -f outputs/audit/runtime.json ]; then
+            python -c "import json; from pathlib import Path; d=json.loads(Path('outputs/audit/runtime.json').read_text()); print('PORTFOLIO_AUDIT '+json.dumps(d,separators=(',',':')))"
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: runtime-dependency-audit
+          path: outputs/audit/
+          if-no-files-found: warn
+          retention-days: 30

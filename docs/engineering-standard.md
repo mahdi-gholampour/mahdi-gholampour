@@ -1,0 +1,37 @@
+# Portfolio engineering standard
+
+This is a reviewable portfolio, not a production software distribution. The three public samples are independently authored AI-assisted extensions with fictional inputs. The original research repositories remain private.
+
+## Reviewer contract
+
+- Inspect the source, explicit problem boundary, architecture, run commands, deterministic examples, test suites and recorded evidence.
+- Distinguish application tests from model evaluation; generated fixtures from real data; historical evidence from freshly executed checks; and independent portfolio extensions from original contributions.
+- Reproduce in a clean Python environment. Application dependencies are pinned per public sample (retail has no external runtime dependencies). The browser package and greenlet version are pinned; browser binaries and OS packages are managed by Playwright and its runner. This is version-pinned, not a universal hash-locked environment.
+- Changes to code or reference metrics must pass the relevant project CI. The portfolio quality workflow adds correctness-focused Ruff checks, line/branch coverage reports, dependency consistency and evidence hashes. Coverage of the parent test process does not automatically include separately spawned CLI subprocesses. Coverage is a diagnostic, not model accuracy.
+- Review dependency audit findings before deployment. An audit queries an advisory database at execution time and cannot certify absence of vulnerabilities.
+- A fresh integration check produces a new simulated steel frame, calls the actual inspection CLI and imports the resulting JSON into the quality hub via authenticated HTTP test-client requests. It tests idempotence, role rejection, confirmed assignment, lifecycle, evidence persistence and audit history.
+
+## Reproduction
+
+From the repository root, create a fresh virtual environment for each sample:
+
+```bash
+python3.12 -m venv .venv-retail
+source .venv-retail/bin/activate
+bash tools/verify_sample.sh retail
+deactivate
+```
+
+Repeat with distinct environments and `steel` or `quality`. QA outputs are written under ignored `outputs/qa/`. To reproduce the cross-sample check, use a fresh environment and install the two runtime manifests:
+
+```bash
+python -m pip install -r public-projects/steel-surface-inspection-lab/requirements.txt -r public-projects/quality-operations-hub/requirements.txt
+python tools/check_integration.py
+python tools/check_public_evidence.py
+```
+
+Project-specific READMEs describe full benchmark and browser execution. The evidence checker validates local Markdown target paths and exact SHA-256 values of five public generated images; it does not fetch external websites or validate heading anchors.
+
+## Disclosure and rights
+
+No private research code, customer data or credentials belong in the public sample tree. Public visibility permits inspection, not an automatically granted open-source license. Do not copy third-party assets or choose a distribution license without confirming rights. No public factory hosting or automated operational decisions.
