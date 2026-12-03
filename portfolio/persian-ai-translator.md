@@ -1,21 +1,22 @@
 # Persian AI Translator Bot
 
-**Scope:** A Python-based Telegram assistant designed to translate text and supported multimedia content into Persian.
+**Python · Telegram · AI API integration**
 
-## Engineering work
-- Implemented asynchronous Telegram message handling.
-- Added user access checks, long-message handling and media-group processing.
-- Integrated language-model and speech-transcription workflows for supported inputs.
-- Included handling for voice messages, video notes and YouTube links.
+[← Portfolio overview](../README.md)
 
-## Technology
-Python · asyncio · Telegram Bot API · AI API integration · Speech-to-text
+## Problem
+Deliver Persian translations for supported messages and spoken content within a messaging workflow.
 
-## Limitations
-Some media handling paths require further testing. Credentials, configuration and third-party dependencies must be reviewed before a public code release. This is a development project, not a claim of a continuously available production service.
+## Original work
+A Python Telegram assistant integrating AI translation and audio transcription workflows.
 
-**Status:** Source archive reviewed; public source release pending.
+## Portfolio edition
+The AI-assisted refactor separates asynchronous message handling, access policies, service requests and long-message splitting. Credentials are environment-based; text, captions, voice and audio are the maintained workflows.
 
-## Current refactor
+## Recorded evidence
+24 offline tests passed in the owner's documented local run: authorization, handlers, service requests, startup guards and message splitting. External operations were mocked; no live service availability or translation-quality claim is made.
 
-A narrower text and audio translation core, environment-based configuration and offline message-splitting tests are maintained in the private repository. Four message-splitting checks passed. Live service integration and original multimedia features remain pending.
+## Relevance
+Service integration, asynchronous software, configuration management and testable application design. Source remains private.
+
+[← Back to portfolio](../README.md)

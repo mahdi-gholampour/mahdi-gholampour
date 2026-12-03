@@ -1,21 +1,26 @@
 # Text Classification & Ensemble Learning
 
-**Scope:** Experimental comparison and optimization of text classification models.
+**TF-IDF · scikit-learn · Ensemble learning**
 
-## Engineering work
-- Explored TF-IDF and count-based text representations.
-- Compared XGBoost, LightGBM, logistic regression and other classifiers.
-- Implemented stacking experiments and explored combined feature representations.
-- Used Optuna for hyperparameter optimization.
+[← Portfolio overview](../README.md)
 
-## Evaluation considerations
-The stored experiments are exploratory. Class imbalance, preprocessing leakage and the feature-combination workflow need further validation. No headline accuracy figure is presented as an independently verified result.
+## Original work
+Exploration of text feature representations, classifiers and stacking experiments.
 
-## Technology
-Python · Scikit-learn · Optuna · XGBoost · LightGBM
+## Portfolio edition
+An AI-assisted maintained evaluator compares single classifiers and five-fold stacking on the training partition of the same review corpus as the IMDb project.
 
-**Status:** Notebook archive reviewed; reproducibility and public source release pending.
+## Recorded validation results
+| Model | Accuracy | Balanced accuracy | Macro F1 |
+|---|---:|---:|---:|
+| Linear SVM | 86.66% | 68.08% | 72.13% |
+| Stacking | 87.07% | 72.66% | 75.74% |
 
-## Refactored validation
+![Shared validation comparison](../assets/nlp-validation.svg)
 
-A new stacking experiment on the recovered sentiment dataset achieved 87.07% accuracy and 75.74% macro-F1 on 982 validation reviews. The refactor uses five-fold stacking with individual TF-IDF pipelines. This is not a reproduction of the original LightGBM/Optuna experiments. No independent test benchmark is claimed.
+The two NLP repositories share their dataset and maintained evaluator; these are distinct experimental objectives, not two independent evaluations. The refactor does not reproduce the original LightGBM-based experiments. Results are single-split validation, not an independent test.
+
+## Relevance
+Model comparison, class imbalance awareness and reproducible evaluation. Source and original data remain private.
+
+[← Back to portfolio](../README.md)

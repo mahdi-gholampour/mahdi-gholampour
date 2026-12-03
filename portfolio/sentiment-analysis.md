@@ -1,21 +1,26 @@
-# Web Data Collection & Sentiment Analysis
+# IMDb Sentiment Analysis
 
-**Scope:** An experimental Python pipeline for collecting movie reviews, preparing text data and comparing sentiment classifiers.
+**Python · Selenium · TF-IDF · scikit-learn**
 
-## Engineering work
-- Automated web data collection using Selenium.
-- Cleaned and transformed review data into tabular datasets.
-- Experimented with TF-IDF and count-based feature extraction.
-- Compared classifiers including Naive Bayes, decision trees, logistic regression, MLP and SVM.
+[← Portfolio overview](../README.md)
 
-## Evaluation
-The notebooks include classification and ROC-AUC evaluation. The experiments should be rerun using a leakage-safe preprocessing pipeline and class-aware metrics before reporting a definitive benchmark.
+## Original work
+Review collection with Selenium, text preprocessing and exploratory comparison of binary sentiment classifiers.
 
-## Technology
-Python · Selenium · Pandas · Scikit-learn · NLP
+## Portfolio edition
+An AI-assisted evaluation refactor uses normalized-text deduplication and training-only TF-IDF. The shared cleaned corpus contains 4,910 records, with 982 reserved for validation.
 
-**Status:** Source archive reviewed for this portfolio summary. Public source release and reproducible evaluation are pending.
+## Recorded validation results
+| Model | Accuracy | Macro F1 |
+|---|---:|---:|
+| Majority | 81.06% | 44.77% |
+| Linear SVM | 86.66% | 72.13% |
 
-## Refactored validation
+![Shared validation comparison](../assets/nlp-validation.svg)
 
-A new pipeline with train-only TF-IDF and normalized-text deduplication was evaluated on 4,910 recovered cleaned reviews. Linear SVM reached 86.66% validation accuracy and 72.13% macro-F1 on a 982-review holdout. This is a single-split validation, not an independent test result. Near-duplicate and movie-level leakage checks remain pending.
+Labels are derived from ratings; results describe one validation split, not an independent benchmark. The companion ensemble project uses the same corpus and evaluator. No original review texts are published.
+
+## Relevance
+Data collection, cleaning, feature extraction and experimental evaluation. Source remains private.
+
+[← Back to portfolio](../README.md)

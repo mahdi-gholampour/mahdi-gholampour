@@ -1,12 +1,19 @@
 # Real-Time Facial Expression Recognition
 
-**Undergraduate capstone · Computer vision**
+**OpenCV · Vision Transformer · Temporal processing**
 
-## Engineering objective
-Classify visible facial expressions from video frames while balancing prediction stability and processing speed.
+[← Portfolio overview](../README.md)
 
-## Project scope
-Face detection and tracking, preprocessing, model inference, temporal stabilization and video visualization.
+## Problem
+Reduce unstable label changes in a local video-based visual-expression classification workflow.
 
-## Release status
-Original implementation, model configuration and evaluation artifacts have not been imported into the portfolio repository. No numerical performance claim is made. Visible facial expressions do not reliably establish a person's internal emotions.
+## Engineering work
+An undergraduate capstone combining face detection, local preprocessing, pretrained classifier inference, per-face tracking and temporal smoothing. The recovered implementation separates fresh inference events from carried-forward observations.
+
+## Recorded evidence
+12 offline tests passed. A documented local run on one video recorded 214 observations for one track, including 25 fresh inference events. The temporal validator recorded zero unconfirmed changes or changes without fresh inference. This is a functional and temporal check, not classification accuracy or a generalization benchmark.
+
+## Responsible use
+Visible-expression predictions do not reliably establish internal emotions. The project is for consensual research demonstration, not personnel assessment, surveillance or safety decisions. No identifiable media is published; source remains private.
+
+[← Back to portfolio](../README.md)

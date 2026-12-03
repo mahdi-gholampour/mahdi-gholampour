@@ -1,56 +1,91 @@
 # Mohammad Mahdi Gholampour
 
-**Computer Engineer | Applied AI · Software Engineering · Industrial Digital Transformation**
+![Mohammad Mahdi Gholampour — computer engineering, applied AI and industrial digital transformation](assets/profile-banner.svg)
 
-I am a Computer Engineering graduate from Shahrekord University and a research project developer at its Artificial Intelligence Research Institute. My work focuses on applying machine learning, computer vision, and intelligent information processing to practical engineering problems, particularly industrial quality inspection and document intelligence.
+**Computer Engineer · Applied AI · Industrial Digital Transformation · Information Systems**
 
-[LinkedIn](https://www.linkedin.com/in/mohammad-mahdi-gholampour-89443242a/)
+Computer Engineering graduate and research project developer at the Artificial Intelligence Research Institute, Shahrekord University. My interests center on intelligent inspection, document intelligence and software that turns engineering data into useful operational information.
 
-## Research & engineering
+[LinkedIn](https://www.linkedin.com/in/mohammad-mahdi-gholampour-89443242a/) · [Selected work](#featured-research--engineering) · [Research & education](#research--academic-background) · [فارسی](#معرفی-کوتاه)
 
-| Project | Focus | Portfolio status |
-| --- | --- | --- |
-| [Steel Surface Defect Detection](portfolio/steel-surface-defect-detection.md) | Industrial object detection and dataset quality | Research overview; source not imported |
-| [Tinplate Print Quality Inspection](portfolio/tinplate-print-inspection.md) | Reference-based inspection and color difference analysis | Phase 1 prototype; synthetic validation |
-| [Intelligent Document Processing & RAG](portfolio/document-intelligence-rag.md) | Persian document analysis, OCR and retrieval preparation | Research overview; source not imported |
+| Academic GPA | Cohort ranking | Academic research |
+| :---: | :---: | :---: |
+| **17.48 / 20** | **Top 10%** | **1 accepted conference paper** |
 
-## Selected software & AI projects
+## Featured research & engineering
 
-| Project | Focus | Portfolio status |
-| --- | --- | --- |
-| [Real-Time Facial Expression Recognition](portfolio/facial-expression-recognition.md) | Video-based computer vision capstone | Capstone overview; source not imported |
-| [IMDb Sentiment Analysis](portfolio/sentiment-analysis.md) | Web data collection and baseline classification | Refactored evaluation; validation results |
-| [Text Classification & Ensemble Learning](portfolio/text-classification.md) | Stacking and class-aware evaluation | Refactored evaluation; validation results |
-| [Persian AI Translator Bot](portfolio/persian-ai-translator.md) | Asynchronous text and audio translation | Partial refactor; offline checks |
-| [Pharmacy E-Commerce System](portfolio/pharmacy-ecommerce.md) | PHP/MySQL retail workflows and security remediation | Schema and isolated security components |
+[![Steel Surface Defect Detection — concept diagram](assets/featured-1.svg)](portfolio/steel-surface-defect-detection.md)
 
-All eight project summaries are accessible here. Source repositories currently remain private. The two NLP refactors share an evaluation pipeline and recovered dataset, but address different experimental objectives. Synthetic or validation results are distinguished from independent test and industrial deployment evidence. Research code, data and third-party assets are released only after the applicable checks and approvals.
+[Read the case study →](portfolio/steel-surface-defect-detection.md)
 
-## Technical interests & tools
+[![Intelligent Document Processing & RAG — concept diagram](assets/featured-2.svg)](portfolio/document-intelligence-rag.md)
 
-| Area | Technologies and methods |
-| --- | --- |
-| Applied AI | Machine learning, deep learning, model evaluation |
-| Computer vision | OpenCV, YOLO, PyTorch, TensorFlow, image processing |
-| Document intelligence | OCR, RAG, LLMs, vision-language models, AI API integration |
-| Data & NLP | Pandas, NumPy, Scikit-learn, Selenium, sentiment analysis |
-| Software & information systems | Python, PHP, HTML/CSS, MySQL, Git |
-| Analytics | Microsoft Excel, Power BI |
+[Read the case study →](portfolio/document-intelligence-rag.md)
 
-## Research
+[![Tinplate Print Quality Inspection — concept diagram](assets/featured-3.svg)](portfolio/tinplate-print-inspection.md)
 
-**An Engine Agnostic Pipeline for Persian Table OCR in Zero-Text-Layer Documents: Benchmarking Vision-Language Models**
+[Read the case study →](portfolio/tinplate-print-inspection.md)
 
-Accepted at the 3rd International Conference on Artificial Intelligence and Software Engineering (AISOFT 2026). Contributed to data collection and implementation of the experimental methods.
+Research summaries are public; restricted research code, real data, unpublished results and model assets remain private. The three illustrations above are conceptual, not model outputs.
 
-## Education & experience
+## Applied software & AI projects
 
-- **B.Sc. in Computer Engineering**, Shahrekord University (2022–2026) — GPA: 17.48/20; top 10% of cohort.
-- **Research Project Developer**, Artificial Intelligence Research Institute, Shahrekord University.
-- **Teaching Assistant**, Shahrekord University — Data Structures & Algorithms, Artificial Intelligence, and Compiler Design & Programming Languages.
-- **IT Intern**, Bank Melli Iran — workstation setup, software installation, hardware troubleshooting and domain login support.
-- **Web Designer & Administrator**, Plus Darou — online store and order management.
+| Project | Engineering focus | Evidence in case study |
+|---|---|---|
+| [Smart Retail Inventory Intelligence](portfolio/smart-retail-inventory.md) | YOLOv8 · Python · COCO/YOLO data preparation | 6,000 selected images; synthetic analytics |
+| [Pharmacy E-Commerce System](portfolio/pharmacy-ecommerce.md) | PHP · SQL/MySQL design · Web applications | 42 recorded demo checks |
+| [Persian AI Translator Bot](portfolio/persian-ai-translator.md) | Python · Telegram · AI API integration | 24 recorded offline tests |
+| [Real-Time Facial Expression Recognition](portfolio/facial-expression-recognition.md) | OpenCV · Vision Transformer · Temporal processing | Recorded local video run; 12 tests |
+| [IMDb Sentiment Analysis](portfolio/sentiment-analysis.md) | Python · Selenium · TF-IDF · scikit-learn | 4,910 cleaned reviews; validation metrics |
+| [Text Classification & Ensemble Learning](portfolio/text-classification.md) | TF-IDF · scikit-learn · Ensemble learning | Stacking and class-aware metrics |
+| [Flower Detection & Counting](portfolio/flower-detection-counting.md) | Streamlit · Hosted YOLOv8 · Pillow | Synthetic overlay; 12 tests |
 
-## Professional focus
+### Selected visual evidence
 
-I am interested in early-career opportunities in industrial digital transformation, intelligent systems, software development and data-driven process improvement.
+| Retail analytics | Model comparison |
+|---|---|
+| [![Fictional retail observation summary](assets/retail-sample.svg)](portfolio/smart-retail-inventory.md) | [![Recorded NLP validation metrics](assets/nlp-validation.svg)](portfolio/text-classification.md) |
+
+See the [object-counting example](portfolio/flower-detection-counting.md) for a generated overlay from fictional detection inputs. The project summaries distinguish original work from AI-assisted portfolio refactors and report the scope of each result. The two NLP projects share one recovered corpus and maintained evaluator.
+
+## Technical focus
+
+| Area | Tools and methods used or explored |
+|---|---|
+| Applied computer vision | Python, OpenCV, YOLO, PyTorch; image preprocessing, detection, evaluation |
+| Document intelligence | PDF processing, OCR, document layout, RAG preparation, vision-language models |
+| Data & machine learning | NumPy, Pandas, scikit-learn, TF-IDF, classifier comparison, Selenium |
+| Software & information systems | Python, PHP, HTML/CSS, SQL/MySQL, Git; application logic and API integration |
+| Organizational IT & analytics | Workstation and peripheral troubleshooting, domain-login support, Excel, familiarity with Power BI |
+
+## Research & academic background
+
+**Accepted conference paper**  
+*An Engine Agnostic Pipeline for Persian Table OCR in Zero-Text-Layer Documents: Benchmarking Vision-Language Models*  
+AISOFT 2026 — contributed to data collection and implementation of experimental methods.
+
+**B.Sc. Computer Engineering** — Shahrekord University, 2022–2026  
+GPA 17.48/20; top 10% of cohort.
+
+## Experience
+
+| Role | Focus |
+|---|---|
+| Research Project Developer · AI Research Institute, Shahrekord University | Applied AI research for inspection and document processing |
+| Teaching Assistant · Shahrekord University | Data structures and algorithms, AI, compiler design and programming languages; three academic terms |
+| IT Intern · Bank Melli Iran | Workstation preparation, software installation, hardware and domain-login support |
+| Web Designer & Administrator · Plus Darou | Storefront and online order workflows |
+
+## Professional direction
+
+Interested in early-career opportunities in industrial digital transformation, applied AI, software engineering and intelligent information systems. My portfolio emphasizes problem definition, traceable results and practical software workflows.
+
+## معرفی کوتاه
+
+فارغ‌التحصیل مهندسی کامپیوتر دانشگاه شهرکرد، با معدل ۱۷٫۴۸ و رتبه در ده درصد برتر ورودی. زمینه فعالیت من هوش مصنوعی کاربردی، پردازش تصویر و اسناد، توسعه نرم‌افزار و تحول دیجیتال صنعتی است. سابقه همکاری پژوهشی، دستیار آموزشی، کارآموزی انفورماتیک و مدیریت فروشگاه اینترنتی دارم.
+
+[مشاهده معرفی پروژه‌ها](#featured-research--engineering) · [LinkedIn](https://www.linkedin.com/in/mohammad-mahdi-gholampour-89443242a/)
+
+---
+
+[Portfolio evidence & access policy](portfolio/evidence-and-access.md)

@@ -1,12 +1,24 @@
 # Steel Surface Defect Detection
 
-**Industrial computer vision · Research in development**
+**Computer vision · Object detection · Evaluation**
 
-## Engineering objective
-Detect and localize surface defects in steel products, with accuracy, inference speed, robustness and reproducibility as key design criteria.
+[← Portfolio overview](../README.md)
 
-## Project scope
-The engineering workflow covers dataset and annotation auditing, duplicate analysis, partitioning, object detection, per-class evaluation and inference latency measurement.
+## Problem
+Visual inspection of steel surfaces must balance defect localization, traceability and repeatable evaluation.
 
-## Release status
-The implementation and benchmark artifacts have not been imported into the portfolio repository. No factory deployment or numerical benchmark is claimed. Research code and data remain subject to release approval.
+## Engineering focus
+Research on image data quality, annotation review, detector evaluation and local visual inspection workflows. A private prototype connects inspection outputs with an operator-oriented dashboard and structured records.
+
+## What the work demonstrates
+- Awareness of dataset quality and the distinction between detector accuracy and software behavior.
+- Design of an inspection workflow with reviewable image-level evidence.
+- Local model execution and software verification are documented in the restricted project workspace.
+
+## Industrial relevance
+A potential foundation for quality review and process analytics; line integration and production acceptance require separate qualification.
+
+## Access
+Research source, images, model weights, internal results and implementation details remain restricted. This page provides a high-level research overview only.
+
+[← Back to portfolio](../README.md)

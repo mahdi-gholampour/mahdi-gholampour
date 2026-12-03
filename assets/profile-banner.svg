@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="292" viewBox="0 0 1120 292" role="img" aria-labelledby="title desc">
+<title id="title">Mohammad Mahdi Gholampour — Computer Engineer</title><desc id="desc">Applied AI, industrial digital transformation and information systems. Technical identity banner.</desc>
+<defs><linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#101c2c"/><stop offset="1" stop-color="#172e43"/></linearGradient><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#90bad0" stroke-opacity=".09"/></pattern></defs>
+<rect width="1120" height="292" rx="14" fill="url(#bg)"/><rect width="1120" height="292" rx="14" fill="url(#grid)"/><rect width="1120" height="5" rx="2" fill="#50b9d7"/>
+<g fill="none" stroke="#4886a3" stroke-width="1.5" opacity=".8"><path d="M800 25v55h90v50h185"/><path d="M850 25v30h104v32h125"/><path d="M820 265v-45h87v-35h172"/><path d="M877 265v-22h106v-27h96"/><circle cx="890" cy="80" r="4" fill="#86d8ee"/><circle cx="907" cy="220" r="4" fill="#86d8ee"/><circle cx="954" cy="55" r="4" fill="#86d8ee"/></g>
+<rect x="876" y="91" width="136" height="112" rx="12" fill="#142638" stroke="#75c2dd" stroke-width="2"/><path d="M891 117v-11h13m80 0h13v11m-106 59v12h13m80 0h13v-12" fill="none" stroke="#79cce6" stroke-width="2"/>
+<g font-family="Arial, Helvetica, sans-serif"><text x="944" y="158" text-anchor="middle" fill="#eaf4f8" font-size="35" font-weight="bold" letter-spacing="3">MG</text>
+<text x="49" y="52" font-size="13" fill="#83d1e9" letter-spacing="2.3" font-weight="bold">COMPUTER ENGINEERING / APPLIED AI</text>
+<text x="49" y="107" font-size="39" fill="#f3f7fa" font-weight="bold">Mohammad Mahdi</text><text x="49" y="155" font-size="46" fill="#f3f7fa" font-weight="bold">Gholampour</text>
+<path d="M49 176H715" stroke="#4a7188" stroke-width="1"/>
+<text x="49" y="205" font-size="19" fill="#b9d6e4">Industrial Digital Transformation · Intelligent Information Systems</text>
+<text x="49" y="244" font-size="15" fill="#9db8c9">Research  /  Computer Vision  /  Document Intelligence  /  Software</text></g></svg>
