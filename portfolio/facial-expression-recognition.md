@@ -7,6 +7,9 @@
 ## Problem
 Reduce unstable label changes in a local video-based visual-expression classification workflow.
 
+## Reading a video prediction
+A displayed frame can carry forward an earlier prediction. The check below asks whether each label switch follows fresh classifier output.
+
 ## Engineering work
 An undergraduate capstone combining face detection, local preprocessing, pretrained classifier inference, per-face tracking and temporal smoothing. The recovered implementation separates fresh inference events from carried-forward observations.
 

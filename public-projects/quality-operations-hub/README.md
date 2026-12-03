@@ -18,6 +18,12 @@ This is a new AI-assisted engineering extension for the portfolio. All accounts,
 
 [Inspection detail, AI advice and audit history](evidence/incident.jpg) · [Mobile screenshot](evidence/mobile.jpg)
 
+## Walk through one incident
+
+Use an operator account to record a fictional observation. Open its detail page to see the initial event and routing suggestion. Switch to an engineer account, assign responsibility, investigate and record a reason for resolution. The history shows who changed the record and when. A final verification reason accompanies closure.
+
+[Follow the transaction](quality_hub/service.py) · [Inspect permitted state changes](docs/design.md)
+
 ## Capabilities
 
 - Role-based local demonstration accounts (operator and engineer); generated credentials and hashed passwords.
