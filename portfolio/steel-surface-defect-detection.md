@@ -1,30 +1,34 @@
 # Steel Surface Defect Detection
 
-**Computer vision · Object detection · Evaluation**
+**Research-stage industrial inspection · Computer vision · Evaluation**
 
-[← Portfolio overview](../README.md)
+[Portfolio](README.md) · [Public inspection lab](../public-projects/steel-surface-inspection-lab/README.md) · [Connected information system](../public-projects/quality-operations-hub/README.md)
 
-## Problem
-Visual inspection of steel surfaces must balance defect localization, traceability and repeatable evaluation.
+## 1. Engineering problem
 
-## Engineering focus
-Research on image data quality, annotation review, detector evaluation and local visual inspection workflows. A private prototype connects inspection outputs with an operator-oriented dashboard and structured records.
+Surface-inspection workflows must balance anomaly localization, input quality, repeatable evaluation and traceability. A detector alone does not establish whether an industrial product should be accepted or rejected.
 
-## What the work demonstrates
-- Awareness of dataset quality and the distinction between detector accuracy and software behavior.
-- Design of an inspection workflow with reviewable image-level evidence.
-- Local model execution and software verification are documented in the restricted project workspace.
+## 2. Research focus and design intent
 
-## Industrial relevance
-A potential foundation for quality review and process analytics; line integration and production acceptance require separate qualification.
+The restricted research prototype explores image data quality, annotation review, detector evaluation and operator-oriented local inspection records. The conceptual workflow separates authorized acquisition, visual evidence, inspection results and review. Details of the original implementation, factory data, unpublished measurements and weights remain restricted.
 
-## Public runnable engineering lab
+| Decision area | Engineering reason |
+|---|---|
+| Data and annotation review | Establish what the detector is expected to localize |
+| Repeatable evaluation | Separate tested software behavior from detector performance |
+| Structured results | Preserve spatial evidence and make a review workflow possible |
+| Operator review | Avoid treating model output as automatic product disposition |
 
-[Steel Surface Inspection Lab](../public-projects/steel-surface-inspection-lab/README.md) is a separately authored, AI-assisted classical vision sample using procedural steel-like textures, generated masks and an independent evaluation protocol. It demonstrates anomaly localization, quality-screen abstention, evaluation, and traceable inspection outputs, with [36 passing tests on Python 3.12 and 3.13](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/runs/47209127683). [Actual generated results and failure analysis](../public-projects/steel-surface-inspection-lab/evidence/README.md) are public. No original research source, factory data, unpublished research measurements or model assets were copied into the lab.
+## 3. Inspectable public evidence
 
-The companion [Quality Operations Hub](../public-projects/quality-operations-hub/README.md) imports the public lab's generated inspection JSON unchanged, validates its geometry and records an advisory quality incident with human responsibility, lifecycle and audit history. This is a separate synthetic local integration; it is not an interface to the original restricted detector or a real factory control system.
+The [independent Steel Surface Inspection Lab](../public-projects/steel-surface-inspection-lab/README.md) implements a separate classical-vision baseline on procedural textures. Its two protocols compare global, local and detrended residual scoring, including weak contrast, blur and directional texture. The [actual generated gallery](../public-projects/steel-surface-inspection-lab/evidence/v2-gallery.png) and [full metrics and failure analysis](../public-projects/steel-surface-inspection-lab/evidence/README.md) are public. These are **not** original detector results or production photographs.
 
-## Access
-Research source, images, model weights, internal results and implementation details remain restricted. This page provides a high-level research overview only.
+The [Quality Operations Hub](../public-projects/quality-operations-hub/README.md) consumes the public inspection record through a validated import boundary, preserves evidence and records a human-owned incident lifecycle. See its [actual application evidence](../public-projects/quality-operations-hub/evidence/README.md).
 
-[← Back to portfolio](../README.md)
+## 4. Evaluation and next acceptance gate
+
+The original restricted workspace documents local model execution and software verification. Real industrial acceptance still requires permission-cleared representative steel images, independent ground truth, defect-specific recall and false-alarm criteria, camera/lighting qualification and repeated end-to-end timing. The public lab cannot establish those requirements.
+
+## 5. Provenance and access
+
+The original research and the separate AI-assisted public laboratory are distinct. No private code, images, unpublished results, checkpoint or customer identity is published on this page. [Evidence policy](evidence-and-access.md).
