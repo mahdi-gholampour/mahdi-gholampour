@@ -1,4 +1,5 @@
 """Fresh generated image -> actual steel CLI -> HTTP import -> audited lifecycle."""
+import argparse
 import hashlib
 import io
 import json
@@ -77,6 +78,11 @@ def main():
         assigned = client.post(f"/incidents/{iid}/assign", data={
             "csrf": csrf(), "team": "quality", "version": "1", "reason": "Review generated evidence"})
         assert assigned.status_code == 303
+        stale = client.post(f"/incidents/{iid}/transition", data={
+            "csrf": csrf(), "version": "1", "status": "investigating",
+            "reason": "Stale form from before assignment",
+        })
+        assert stale.status_code == 409, stale.status_code
         for version, state in ((2, "investigating"), (3, "resolved"), (4, "closed")):
             r = client.post(f"/incidents/{iid}/transition", data={
                 "csrf": csrf(), "version": str(version), "status": state,
@@ -92,6 +98,12 @@ def main():
         assert saved["status"] == "closed" and saved["version"] == 5
         assert len(events) == 5 and [e["incident_version"] for e in events] == [5,4,3,2,1]
         assert saved["team"] == "quality"
+        trace = [
+            {"version": e["incident_version"], "event": e["kind"], "result": e["new_value"]}
+            for e in reversed(events)
+        ]
+        assert [e["event"] for e in trace] == ["created", "assigned", "transition", "transition", "transition"]
+        assert [e["result"] for e in trace] == ["open", "quality", "investigating", "resolved", "closed"]
         result = {
             "sample_id": sample.sample_id,
             "image_sha256": record["image_sha256"],
@@ -100,6 +112,8 @@ def main():
             "created_incident": iid,
             "duplicate_created_extra_incident": False,
             "operator_assignment_http_status": denied.status_code,
+            "stale_transition_http_status": stale.status_code,
+            "audit_trace": trace,
             "confirmed_team": saved["team"],
             "final_state": saved["status"],
             "record_version": saved["version"],
@@ -112,4 +126,10 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--report", type=Path, help="Write the successful check as JSON.")
+    args = parser.parse_args()
+    result = main()
+    if args.report:
+        args.report.parent.mkdir(parents=True, exist_ok=True)
+        args.report.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
