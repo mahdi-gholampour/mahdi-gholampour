@@ -57,6 +57,10 @@ The development server binds only to loopback. No paid API, cloud model, GPU, ex
 
 The seed database already contains the incident imported from [examples/inspection.json](examples/inspection.json), copied unchanged from the public steel-lab evidence. Import it again with area **inspection**, asset **CAM-03**, batch **DEMO-2609**: the existing record is returned. Different context for the same normalized source is rejected. New valid review reports can be imported for fictional contexts; no-anomaly frames are not registered as incidents.
 
+## Service recoverability
+
+[Recovery rehearsal](docs/recovery-rehearsal.md) exercises a SQLite point-in-time copy, event integrity, restored authentication and continued workflow on a separate fictional database. It exposes the later-event gap rather than claiming zero loss or measured RPO/RTO.
+
 ## Architecture
 
 ```mermaid

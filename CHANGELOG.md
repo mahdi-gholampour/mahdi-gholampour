@@ -21,4 +21,7 @@
 - Refine responsive metric cards and record verified historical preview provenance.
 - Add management decisions and adoption boundaries to the industrial case study.
 
+- Record genuine desktop/mobile process-insights captures with SHA-256 provenance.
+- Add a temporary fictional service recovery rehearsal with snapshot consistency, restored authentication, authorized lifecycle continuation and explicit recovery-point limitations.
+
 The private research repositories are not part of this public baseline. This changelog describes portfolio changes, not a released industrial product. See the [engineering standard](docs/engineering-standard.md) for reproduction and scope.

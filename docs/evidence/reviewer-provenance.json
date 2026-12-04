@@ -6,6 +6,20 @@
       "source_commit": "3ca3e988a964a85f909da42bd8340dbb8dcc3967",
       "run_id": 47236693570,
       "job_id": 144717594119
+    },
+    {
+      "path": "public-projects/quality-operations-hub/evidence/process-insights.jpg",
+      "sha256": "310c798b7a436840a37ffae0ff346793e3e02acfa490c4e636cfa00032072cd2",
+      "source_commit": "6fb0cee0c89d5c4a4fccf75e97f7b2b55d699fa3",
+      "run_id": 47311256534,
+      "job_id": 144966891185
+    },
+    {
+      "path": "public-projects/quality-operations-hub/evidence/process-mobile.jpg",
+      "sha256": "f097ed0f6c0f69897149c2cbcfe0ff398ad12f7d2724dbc162abc8034d2b13c3",
+      "source_commit": "6fb0cee0c89d5c4a4fccf75e97f7b2b55d699fa3",
+      "run_id": 47311256534,
+      "job_id": 144966891185
     }
   ],
   "scope": "Only actual CI-generated images; historical captures, not live deployment."

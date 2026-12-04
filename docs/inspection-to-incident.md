@@ -37,6 +37,10 @@ The process does not end at a closed incident. [Process Insights](../public-proj
 
 The adoption question for a real factory is whether records can be tied to authorized asset/batch identities, accepted quality criteria, operator procedures and an independent validation dataset. Start with a read-only shadow trial and compare false alarms, missed defects and time to review against a human-approved baseline. No such trial is asserted here.
 
+## Recoverability
+
+The [service recovery rehearsal](../public-projects/quality-operations-hub/docs/recovery-rehearsal.md) follows the same incident through a consistent SQLite copy, verifies the retained event chain, demonstrates the gap for a later source update and exercises authenticated continuation on the recovered copy. This is a local service-resilience exercise with no measured real-world service objective.
+
 ## Scope
 
 The lab exercises traceability, role enforcement and state changes on generated data. The detector's evaluation is synthetic and provides no estimate of production accuracy. The audit trail covers application writes, and the design notes explain the database administrator boundary. The demo has no factory connection or production authentication. Model advice can suggest a team; an engineer confirms assignment.

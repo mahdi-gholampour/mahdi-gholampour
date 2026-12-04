@@ -30,6 +30,10 @@ Individual project checks:
 
 [Commit 3e0f548](https://github.com/mahdi-gholampour/mahdi-gholampour/commit/3e0f548a1defa5b2d368d6ffc10504268262cd3e) · [Portfolio quality](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/runs/47237455014) · [Browser and Python 3.12/3.13](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/runs/47237455094). All eight jobs succeeded. Retail 29 tests / 99.21% combined coverage; steel 37 / 96.18%; quality 66 / 91.66%. Eight Chromium scenarios passed. The clean, scratch and acquisition-failure cases were executed, and the fresh preview hash matched the committed historical preview. 191 local references resolved. The runtime dependency audit reported no known advisories among ten distributions in that run. The limited HEAD-reachable scan found zero matches in 236 UTF-8 blobs; seven binary blobs were excluded. These figures apply to that source snapshot, not subsequent changes.
 
+## Confirmed drilldown and interface snapshot
+
+[Commit 6fb0cee](https://github.com/mahdi-gholampour/mahdi-gholampour/commit/6fb0cee0c89d5c4a4fccf75e97f7b2b55d699fa3) · [Portfolio quality](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/runs/47311256523) · [Quality application](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/runs/47311256534). Both workflows succeeded. The public integration reproduced all three inspection decisions. Quality application: 68 tests, 91.96% combined coverage; nine Chromium scenarios including drilldown, CSV and mobile process view. Six recorded image hashes and 192 local links passed. [Actual process view](../public-projects/quality-operations-hub/evidence/process-insights.jpg) · [Mobile](../public-projects/quality-operations-hub/evidence/process-mobile.jpg). These are historical source-specific results.
+
 ## Fresh cross-sample integration
 
 The [integration script](../tools/check_integration.py) produces a different synthetic image than the previously committed example, runs the actual steel inspection CLI, and sends the generated JSON to the quality application over Flask's authenticated HTTP test-client boundary.

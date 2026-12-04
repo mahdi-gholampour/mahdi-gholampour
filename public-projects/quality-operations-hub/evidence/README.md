@@ -16,6 +16,12 @@ The screenshots were captured by real Chromium against a temporary local Flask s
 
 [Mobile dashboard after browser updates (390px viewport)](mobile.jpg). The mobile screenshot has 11 records because the test created and closed another incident; the counts reflect actual state changes.
 
+## Process insights (separate verified snapshot)
+
+![Actual Process Insights desktop capture](process-insights.jpg)
+
+[Actual 390px mobile capture](process-mobile.jpg). Both images were captured during [run 47311256534](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/runs/47311256534) on commit `6fb0cee0c89d5c4a4fccf75e97f7b2b55d699fa3`. The browser exercised unassigned-queue, area and history drilldowns and matching CSV. All nine browser scenarios passed; the application had 68 successful tests on Python 3.12 and 3.13. These captures are from the fictional test database after scripted state changes, not live industrial measurements. [Hashes and run provenance](../../../docs/evidence/reviewer-provenance.json).
+
 ## Software verification
 
 | Verification | Result |

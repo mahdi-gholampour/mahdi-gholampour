@@ -16,7 +16,7 @@ I am a computer engineering graduate from Shahrekord University, interested in h
 
 A machine observation is not a quality decision. This connected local demo follows generated inspection evidence into a validated record, an incident owned by a human reviewer and an auditable workflow. It also distinguishes a non-flagged frame from an acquisition failure.
 
-[**Quality Operations Hub**](public-projects/quality-operations-hub/README.md) · [Case study and design](docs/inspection-to-incident.md) · [Actual application screenshot](public-projects/quality-operations-hub/evidence/dashboard.jpg)
+[**Quality Operations Hub**](public-projects/quality-operations-hub/README.md) · [Case study and design](docs/inspection-to-incident.md) · [Actual application screenshot](public-projects/quality-operations-hub/evidence/dashboard.jpg) · [Process insights UI](public-projects/quality-operations-hub/evidence/process-insights.jpg)
 
 ### Computer vision — evidence before decisions
 
@@ -37,7 +37,7 @@ These three public samples are AI-assisted engineering demonstrations using synt
 - **Information systems:** [SQL, access control, state transitions and process analytics](public-projects/quality-operations-hub/docs/design.md).
 - **Computer vision:** [calibration, inspection and failure analysis](public-projects/steel-surface-inspection-lab/docs/protocol-v2.md).
 - **Data processing:** [validation, business rules and traceability](public-projects/retail-observation-analytics/docs/design.md).
-- **Software engineering:** [integration checks, tests and reproducible execution](docs/portfolio-verification.md).
+- **Software engineering:** [integration checks, tests and reproducible execution](docs/portfolio-verification.md); [local recovery rehearsal](public-projects/quality-operations-hub/docs/recovery-rehearsal.md).
 
 [![Portfolio engineering quality](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/workflows/portfolio-quality.yml/badge.svg?branch=main)](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/workflows/portfolio-quality.yml)
 

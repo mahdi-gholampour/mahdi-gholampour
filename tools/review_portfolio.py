@@ -15,6 +15,7 @@ import sys
 from PIL import Image, ImageDraw, ImageFont
 
 from check_integration import main as integration
+from quality_hub.recovery import rehearse
 
 ROOT = Path(__file__).resolve().parents[1]
 RETAIL = ROOT / "public-projects/retail-observation-analytics"
@@ -53,7 +54,7 @@ def cases(result):
     ]
 
 
-def write_html(output, result, retail, commit):
+def write_html(output, result, retail, recovery, commit):
     panels = []
     for name, label, decision in cases(result):
         p = output / "inspection" / name
@@ -97,7 +98,16 @@ article{padding:12px}.triplet{gap:4px}figcaption{font-size:11px}th,td{padding:5p
         '<h2>03 / Operational data review</h2><article><p>Six supplied fictional observations; '
         + str(retail["summary"]["retained_detections"]) + ' retained after filtering. Review states are not actual stock counts.</p>'
         '<table><thead><tr><th>Product</th><th>Observed</th><th>Review state</th></tr></thead><tbody>'
-        + rows + '</tbody></table></article><p class="small">Source commit: <code>' + escape(commit)
+        + rows + '</tbody></table></article>'
+        + '<h2>04 / Service recovery rehearsal</h2><article><p>SQLite integrity, references and event projection: '
+        + escape(recovery["snapshot"]["integrity"]) + ', '
+        + escape(recovery["snapshot"]["foreign_keys"]) + ', '
+        + escape(recovery["snapshot"]["event_projection"]) + '.</p><p>Restored incident version '
+        + str(recovery["restored_version"]) + '; one later source event is outside this snapshot. Authenticated read HTTP '
+        + str(recovery["authenticated_read_http_status"]) + '; authorized update HTTP '
+        + str(recovery["authorized_update_http_status"]) + '. The original source remained unchanged by recovery.</p>'
+        + '<p class="small">Fictional temporary databases only. No measured RPO/RTO or SLA.</p></article>'
+        + '<p class="small">Source commit: <code>' + escape(commit)
         + '</code>. Supporting JSON, CSV, input frames and SHA-256 manifest are included in the review bundle.</p></main></html>'
     )
     (output / "review.html").write_text(html, encoding="utf-8")
@@ -132,11 +142,13 @@ def main():
     output.mkdir(parents=True, exist_ok=False)
     result = integration(output / "inspection")
     retail = run_retail(output)
+    recovery = rehearse()
+    write_json(output / "recovery.json", recovery)
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     write_json(output / "integration.json", result)
-    write_html(output, result, retail, commit)
+    write_html(output, result, retail, recovery, commit)
     preview(output, result)
-    summary = {"commit": commit, "integration": result, "retail_summary": retail["summary"],
+    summary = {"commit": commit, "integration": result, "retail_summary": retail["summary"], "recovery": recovery,
                "preview_sha256": hashlib.sha256((output / "preview.png").read_bytes()).hexdigest(),
                "scope": "Synthetic local execution only. No private research assets."}
     write_json(output / "review.json", summary)

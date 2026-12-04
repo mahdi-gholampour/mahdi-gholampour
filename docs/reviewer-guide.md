@@ -12,7 +12,7 @@ The portfolio explores a common industrial digitalization problem: turning a mac
 
 Recorded from [successful CI run 47236693570](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/runs/47236693570) at commit `3ca3e988a964a85f909da42bd8340dbb8dcc3967`. Preview SHA-256: `462e2b98986494ecb99500ba3b037ea5d4ec60055b7a78f88c3e419868d3afe3`. The fixed image is an historical capture; reproduce the report to see current results.
 
-- [Actual quality-dashboard capture](../public-projects/quality-operations-hub/evidence/dashboard.jpg)
+- [Actual quality-dashboard capture](../public-projects/quality-operations-hub/evidence/dashboard.jpg) · [Process insights desktop](../public-projects/quality-operations-hub/evidence/process-insights.jpg) · [Mobile](../public-projects/quality-operations-hub/evidence/process-mobile.jpg)
 - [Recorded steel inspection evaluation and failure analysis](../public-projects/steel-surface-inspection-lab/evidence/README.md)
 - [Inspection-to-incident walkthrough](inspection-to-incident.md)
 - [Retail JSON output](../public-projects/retail-observation-analytics/examples/expected-report.json)
@@ -34,6 +34,8 @@ Open `outputs/review/review.html` in a browser. It is an offline report of actua
 The integration checks distinguish a non-flagged image (no incident), a flagged anomaly (human-reviewed lifecycle) and an uninspectable image (open image-quality review). The three sample cases exercise behavior, not a statistically representative evaluation.
 
 ## Technical review
+
+The connected bundle also includes a fictional [service recovery rehearsal](../public-projects/quality-operations-hub/docs/recovery-rehearsal.md): point-in-time snapshot, integrity checks, restored access and an authorized transition. It exports only aggregate JSON.
 
 | What to inspect | Evidence |
 | --- | --- |
