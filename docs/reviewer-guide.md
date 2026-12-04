@@ -1,0 +1,45 @@
+# Review the portfolio
+
+[Profile](../README.md) · [Public samples](../public-projects/README.md) · [Verification](portfolio-verification.md)
+
+## 30-second overview
+
+The portfolio explores a common industrial digitalization problem: turning a machine observation into a traceable, human-owned operational decision. The public steel lab and quality workflow are connected through a versioned JSON record; the retail analytics sample demonstrates the same discipline with a different business process. All three are local AI-assisted demonstrations with synthetic inputs.
+
+## Inspect without installing
+
+- [Actual quality-dashboard capture](../public-projects/quality-operations-hub/evidence/dashboard.jpg)
+- [Recorded steel inspection evaluation and failure analysis](../public-projects/steel-surface-inspection-lab/evidence/README.md)
+- [Inspection-to-incident walkthrough](inspection-to-incident.md)
+- [Retail JSON output](../public-projects/retail-observation-analytics/examples/expected-report.json)
+
+## Reproduce the connected review
+
+From a clean checkout with Python 3.12:
+
+```bash
+python3.12 -m venv .venv-review
+source .venv-review/bin/activate
+python -m pip install --no-deps -r public-projects/steel-surface-inspection-lab/requirements.txt -r public-projects/quality-operations-hub/requirements.txt
+python -m pip check
+python tools/review_portfolio.py --output outputs/review
+```
+
+Open `outputs/review/review.html` in a browser. It is an offline report of actual software execution, not a hosted application. The folder contains the exact generated input, synthetic truth, detector output, masks and overlay, traceable integration results, retail JSON and CSV, and a SHA-256 manifest. The same command runs in [Portfolio engineering quality](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/workflows/portfolio-quality.yml); download the successful run's `inspection-to-incident` artifact (GitHub sign-in may be required).
+
+The integration checks distinguish a non-flagged image (no incident), a flagged anomaly (human-reviewed lifecycle) and an uninspectable image (open image-quality review). The three sample cases exercise behavior, not a statistically representative evaluation.
+
+## Technical review
+
+| What to inspect | Evidence |
+| --- | --- |
+| Inspection scoring and quality guard | [Detector](../public-projects/steel-surface-inspection-lab/steel_inspection/detector.py) |
+| Structured record import and validation | [Input contract](../public-projects/quality-operations-hub/quality_hub/contracts.py) |
+| Transactional workflow and audit trail | [Service](../public-projects/quality-operations-hub/quality_hub/service.py) |
+| Data validation and business logic | [Analytics core](../public-projects/retail-observation-analytics/inventory_analytics/core.py) |
+| Cross-application acceptance checks | [Integration script](../tools/check_integration.py) |
+| Reproduction, reports and limits | [Engineering standard](engineering-standard.md) |
+
+## Scope
+
+No trained industrial detector, factory dataset, original research source, equipment connection, PLC/MES integration, production security or realized operational ROI is demonstrated. The examples deliberately leave decisions with a human reviewer. Independent owner proficiency and distribution rights are separate questions.

@@ -1,51 +1,57 @@
 # Mohammad Mahdi Gholampour
 
-I’m a computer engineering graduate from Shahrekord University. I work with Python and computer vision and am interested in how industrial teams turn observations into decisions.
+**Computer Engineering Graduate · Industrial Digitalization · Applied AI**
 
-## Industrial digital transformation
+![Concept diagram: from observations to decisions](assets/overview-hero.svg)
 
-[**Start here: from inspection to an auditable quality decision**](docs/inspection-to-incident.md)
+I am a computer engineering graduate from Shahrekord University interested in connecting machine observations, software and reliable operational decisions. My focus is the intersection of computer vision, information systems and applied data engineering.
 
-A simulated steel frame passes through the inspection CLI. A flagged region becomes a quality incident that an operator can report and an engineer can assign, investigate and close. Follow the generated input, source code, actual dashboard capture and test evidence in one walkthrough.
+[**Explore my engineering portfolio →**](docs/reviewer-guide.md) · [LinkedIn](https://www.linkedin.com/in/mohammad-mahdi-gholampour-89443242a/)
 
-[Inspection lab](public-projects/steel-surface-inspection-lab/README.md) · [Quality Operations Hub](public-projects/quality-operations-hub/README.md) · [Verification and coverage](docs/portfolio-verification.md)
+## Featured engineering work
 
-[![Dashboard capture from the local workflow](public-projects/quality-operations-hub/evidence/dashboard.jpg)](docs/inspection-to-incident.md)
+### 01 / Industrial quality — inspection to action
 
-## Selected work
+A simulated steel image becomes a structured inspection record and, when review is needed, a human-owned quality incident. The local workflow connects visual evidence, validation, SQLite, role-based actions and an audit trail. It is a small example of how digitalization connects a technical observation to a business process.
 
-| Project | What you can inspect |
-|---|---|
-| [Quality Operations Hub](public-projects/quality-operations-hub/README.md) | Follow a fictional quality incident from registration to closure. This AI-assisted local demo includes a [working dashboard screenshot](public-projects/quality-operations-hub/evidence/dashboard.jpg), [service implementation](public-projects/quality-operations-hub/quality_hub/service.py) and [relational data model](public-projects/quality-operations-hub/docs/design.md). |
-| [Steel Surface Inspection Lab](public-projects/steel-surface-inspection-lab/README.md) | Compare three classical vision methods on generated steel-like images, including calibration, stress tests and [actual evaluation outputs](public-projects/steel-surface-inspection-lab/evidence/README.md). |
-| [Retail Observation Analytics](public-projects/retail-observation-analytics/README.md) | Convert fictional detection records into traceable counts and review reports using [validated business logic](public-projects/retail-observation-analytics/docs/design.md). |
+[![Actual local Quality Operations Hub dashboard](public-projects/quality-operations-hub/evidence/dashboard.jpg)](docs/inspection-to-incident.md)
 
-## Academic case studies
+[**Follow the case study**](docs/inspection-to-incident.md) · [Inspect the application](public-projects/quality-operations-hub/README.md) · [Architecture & database](public-projects/quality-operations-hub/docs/design.md)
 
-| Project | What you can inspect |
-|---|---|
-| [Facial expression recognition](portfolio/facial-expression-recognition.md) | My undergraduate capstone explores stable visual labels in video. The case study follows changes in predictions on a single recorded run. |
-| [IMDb review classification](portfolio/sentiment-analysis.md) | From collecting reviews to comparing classifiers. Read how ratings supply proxy labels and why macro F1 matters alongside accuracy. |
+### 02 / Computer vision — evidence before decisions
 
-[All runnable samples](public-projects/README.md) · [Skills and engineering evidence](#skills-and-engineering-evidence)
+[**Steel Surface Inspection Lab**](public-projects/steel-surface-inspection-lab/README.md) compares classical anomaly-localization approaches on generated steel-like textures, with separate calibration, standard and stress experiments.
 
-## Skills and engineering evidence
+[Evaluation & failure analysis](public-projects/steel-surface-inspection-lab/evidence/README.md) · [Actual inspection gallery](public-projects/steel-surface-inspection-lab/evidence/v2-gallery.png) · [Detector source](public-projects/steel-surface-inspection-lab/steel_inspection/detector.py)
 
-| Area | Inspectable evidence |
-|---|---|
-| Information systems and SQL | [Relational schema and workflow design](public-projects/quality-operations-hub/docs/design.md) |
-| Computer vision and evaluation | [Detector and evaluation protocol](public-projects/steel-surface-inspection-lab/docs/protocol-v2.md) |
-| Data validation and reporting | [Input contracts and review outputs](public-projects/retail-observation-analytics/docs/design.md) |
-| Integration and software verification | [Cross-application test, CI and coverage](docs/portfolio-verification.md) |
+### 03 / Operational data — observations to actionable records
 
-The three runnable samples are AI-assisted local demonstrations using synthetic inputs, not deployed industrial products or proof of independent proficiency.
+[**Retail Observation Analytics**](public-projects/retail-observation-analytics/README.md) converts fictional detection records into auditable counts, duplicate-filtering decisions and inventory review reports.
 
-## Background
+[Design & data contract](public-projects/retail-observation-analytics/docs/design.md) · [Example result](public-projects/retail-observation-analytics/examples/expected-report.json) · [Analytics source](public-projects/retail-observation-analytics/inventory_analytics/core.py)
 
-B.Sc. in Computer Engineering, GPA 17.48/20, top 10% of my entering cohort. My experience includes applied AI research at Shahrekord University, three terms as a teaching assistant, workstation and user support at Bank Melli Iran, and e-commerce operations at Plus Darou.
+The three public samples are AI-assisted engineering demonstrations using synthetic inputs. They are not deployed industrial products or proof of independent proficiency.
+
+## Technical focus
+
+| Area | Evidence to inspect |
+| --- | --- |
+| Information systems & SQL | [Data model, access rules and transaction design](public-projects/quality-operations-hub/docs/design.md) |
+| Computer vision & evaluation | [Calibration and stress-test protocol](public-projects/steel-surface-inspection-lab/docs/protocol-v2.md) |
+| Data processing & reporting | [Validation, business rules and traceability](public-projects/retail-observation-analytics/docs/design.md) |
+| Software integration & verification | [Cross-application checks, CI and reproducibility](docs/portfolio-verification.md) |
+
+[![Portfolio engineering quality](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/workflows/portfolio-quality.yml/badge.svg?branch=main)](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/workflows/portfolio-quality.yml)
+
+## Research & background
+
+- B.Sc. Computer Engineering, Shahrekord University · GPA 17.48/20 · top 10% of entering cohort.
+- Applied AI research at Shahrekord University and three terms as a teaching assistant.
+- Workstation and user support at Bank Melli Iran; e-commerce operations at Plus Darou.
+- Selected academic case studies: [Facial expression recognition](portfolio/facial-expression-recognition.md) · [IMDb review classification](portfolio/sentiment-analysis.md).
 
 ## معرفی کوتاه
 
-فارغ‌التحصیل مهندسی کامپیوتر دانشگاه شهرکرد هستم. تمرکزم روی پایتون و بینایی ماشین است و به کاربرد آن‌ها در تحول دیجیتال صنعتی و سیستم‌های اطلاعاتی علاقه دارم. [مسیر بازبینی نمونهٔ بازرسی و رسیدگی به رخداد](docs/inspection-to-incident.md)
+فارغ‌التحصیل مهندسی کامپیوتر دانشگاه شهرکردم. به تحول دیجیتال صنعتی، بینایی ماشین و طراحی سیستم‌های اطلاعاتی علاقه دارم؛ با تمرکز بر تبدیل داده و خروجی تحلیل به اطلاعات قابل پیگیری و تصمیم‌گیری.
 
-[LinkedIn](https://www.linkedin.com/in/mohammad-mahdi-gholampour-89443242a/)
+[راهنمای بررسی نمونه‌کارها](docs/reviewer-guide.md) · [LinkedIn](https://www.linkedin.com/in/mohammad-mahdi-gholampour-89443242a/)

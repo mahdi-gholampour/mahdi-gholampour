@@ -4,6 +4,7 @@ import hashlib
 import io
 import json
 from pathlib import Path
+from shutil import copyfile
 import subprocess
 import sys
 import tempfile
@@ -21,7 +22,12 @@ from quality_hub.db import connection
 from quality_hub.service import incident, history
 
 
-def main():
+def main(bundle=None):
+    if not __debug__:
+        raise RuntimeError('Verification requires assertions enabled')
+    if bundle is not None:
+        bundle = Path(bundle)
+        bundle.mkdir(parents=True, exist_ok=False)
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         # Different from the original index-zero public evidence.
@@ -59,10 +65,10 @@ def main():
             assert r.status_code == 303
 
         login("operator")
-        def upload():
+        def upload(payload=raw, asset="CAM-INTEGRATION", batch="DEMO-FRESH"):
             return client.post("/incidents/import", data={
-                "csrf": csrf(), "area": "inspection", "asset": "CAM-INTEGRATION",
-                "batch": "DEMO-FRESH", "inspection": (io.BytesIO(raw), "inspection.json")
+                "csrf": csrf(), "area": "inspection", "asset": asset,
+                "batch": batch, "inspection": (io.BytesIO(payload), "inspection.json")
             })
         created = upload()
         assert created.status_code == 303, created.status_code
@@ -104,7 +110,66 @@ def main():
         ]
         assert [e["event"] for e in trace] == ["created", "assigned", "transition", "transition", "transition"]
         assert [e["result"] for e in trace] == ["open", "quality", "investigating", "resolved", "closed"]
+        def export_case(name, frame, output, truth):
+            if bundle is None:
+                return
+            case = bundle / name
+            case.mkdir()
+            copyfile(frame, case / "input.png")
+            for filename in ("inspection.json", "mask.png", "overlay.png"):
+                copyfile(output / filename, case / filename)
+            Image.fromarray(truth.astype("uint8") * 255).save(case / "truth.png")
+
+        export_case("scratch", image, root / "inspection", sample.truth)
+        # Challenge the *same* public contract with a clean image and a bad
+        # acquisition. A non-flagged image must not enter the incident queue.
+        # An uninspectable image must enter review, not become a pass or reject.
+        assert client.post("/logout", data={"csrf": csrf()}).status_code == 303
+        login("operator")
+        boundary_checks = []
+        for name, split, expected, code, count in (
+            ("clean", "test-v2", "no_anomaly_flagged", 400, 11),
+            ("blank", "stress-v2", "uninspectable", 303, 12),
+        ):
+            other = make_sample(split, name, 1)
+            frame = root / (name + ".png")
+            Image.fromarray(other.image).save(frame)
+            output = root / ("inspect-" + name)
+            probe = subprocess.run(
+                [sys.executable, "-m", "steel_inspection", "inspect", str(frame),
+                 "--config", str(config), "--output", str(output)],
+                cwd=LAB, capture_output=True, text=True, timeout=30, check=True,
+            )
+            payload = (output / "inspection.json").read_bytes()
+            p = json.loads(payload)
+            assert p == json.loads(probe.stdout)
+            assert p["image_sha256"] == hashlib.sha256(frame.read_bytes()).hexdigest()
+            assert p["status"] == expected and not p["regions"] and p["flagged_pixels"] == 0
+            response = upload(payload, "CAM-" + name.upper(), "DEMO-" + name.upper())
+            assert response.status_code == code, (name, response.status_code)
+            with connection(db) as conn:
+                assert conn.execute("SELECT count(*) FROM incidents").fetchone()[0] == count
+                state = None
+                if code == 303:
+                    new_id = int(response.headers["Location"].rsplit("/", 1)[1])
+                    reviewed = incident(conn, new_id)
+                    assert reviewed["inspection"] == p
+                    assert reviewed["status"] == "open" and reviewed["team"] is None
+                    assert len(history(conn, new_id)) == 1
+                    state = reviewed["status"]
+            boundary_checks.append({
+                "sample_id": other.sample_id,
+                "case": name,
+                "status": expected,
+                "quality_reason": p["quality_reason"],
+                "import_http_status": code,
+                "incident_created": code == 303,
+                "incident_state": state,
+                "image_sha256": p["image_sha256"],
+            })
+            export_case(name, frame, output, other.truth)
         result = {
+            "boundary_checks": boundary_checks,
             "sample_id": sample.sample_id,
             "image_sha256": record["image_sha256"],
             "flagged_pixels": record["flagged_pixels"],
