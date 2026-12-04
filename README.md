@@ -39,6 +39,10 @@ Four runnable engineering examples let a reviewer explore operational software, 
 
 From simulated machine registers to a manufacturing shift report. The lab reads local input registers, validates cumulative counters and continuity, and produces OEE, a shift timeline and a loss breakdown. Missing telemetry withholds KPIs rather than inventing a value.
 
+<a href="public-projects/production-telemetry-lab/evidence/complete-1280.png"><img src="public-projects/production-telemetry-lab/evidence/complete-1280.png" width="650" alt="Actual rendered simulated production shift dashboard showing OEE and loss analysis"></a>
+
+[Missing-data scenario](public-projects/production-telemetry-lab/evidence/missing-1280.png) · [Mobile dashboard](public-projects/production-telemetry-lab/evidence/complete-390.png)
+
 | Complete simulated shift | Observed result |
 | --- | --- |
 | Valid intervals | 30/30 |

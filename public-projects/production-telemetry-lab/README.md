@@ -18,6 +18,14 @@ python -m unittest discover -s tests -v
 
 Open `outputs/complete/dashboard.html` and `outputs/missing/dashboard.html` locally. The commands create independent output folders containing the SQLite database, JSON shift report, raw interval CSV, responsive HTML and SHA-256 manifest. The database is generated, not committed. The simulation is accelerated, not a real-time throughput measurement.
 
+## See the shift report
+
+![Actual desktop report from the complete simulated shift](evidence/complete-1280.png)
+
+[Mobile report](evidence/complete-390.png) · [Report with one missing interval: KPIs withheld](evidence/missing-1280.png) · [Capture provenance](evidence/browser-provenance.json)
+
+These are actual Chromium captures of generated HTML, not fabricated factory screenshots.
+
 ## Recorded execution
 
 [Successful run](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/runs/47346752520) verified 17 tests on Python 3.11, 3.12 and 3.13, both simulated shift scenarios and desktop/mobile Chromium render checks. The complete shift contained 30/30 intervals, 555 parts (551 good, four rejected), one deduplicated replay and 68.02% OEE. The second scenario intentionally omits interval 12: 29/30 received, no KPI. These are outputs of the fictional simulator, not actual plant measurements.

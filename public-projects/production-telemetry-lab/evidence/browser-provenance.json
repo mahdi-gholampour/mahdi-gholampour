@@ -1,0 +1,23 @@
+{
+  "commit": "f17b3575d59a46b298edea1fc6786e43f52f8d8f",
+  "run_id": 47350006176,
+  "job_id": 145099627090,
+  "scope": "Actual local generated fictional shift reports, rendered by Chromium. No production data or PLC connection.",
+  "captures": [
+    {
+      "file": "complete-1280.png",
+      "git_blob_sha": "4bbd9ace126716d23898bd0afc265178c2f014fb",
+      "sha256": "4afee04116d9d268cf7621407eb91158604130af173914ee146818655d69c09b"
+    },
+    {
+      "file": "complete-390.png",
+      "git_blob_sha": "db2aca1960cabcc85b1aaafab04dde72d3ff44ba",
+      "sha256": "b5ed264c2bf376403c94ee4a5243b018dfa6e60f930960835215f6eaaf10511f"
+    },
+    {
+      "file": "missing-1280.png",
+      "git_blob_sha": "6ef39660b56de71de3096388812452edf2560a70",
+      "sha256": "bdb8cd1b4a594d39413e9562ef34ee96ed6224c1d59d2132afe598a2e079ed79"
+    }
+  ]
+}

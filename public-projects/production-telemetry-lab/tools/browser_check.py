@@ -1,5 +1,4 @@
 """Capture actual generated reports in Chromium."""
-import base64
 import hashlib
 import json
 from pathlib import Path
@@ -38,11 +37,6 @@ def main():
         browser.close()
     (out / "captures.json").write_text(json.dumps(records, indent=2) + "\n")
     print("TELEMETRY_BROWSER", json.dumps(records))
-    # Export only the generated fictional dashboard captures for durable review.
-    for record in records:
-        encoded = base64.b64encode((out / record["file"]).read_bytes()).decode("ascii")
-        for start in range(0, len(encoded), 1000):
-            print("TELEMETRY_CAPTURE", record["file"], encoded[start:start + 1000])
 
 
 if __name__ == "__main__":
