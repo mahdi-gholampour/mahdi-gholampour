@@ -17,10 +17,28 @@ A simulated steel frame passes through the inspection CLI. A flagged region beco
 | Project | What you can inspect |
 |---|---|
 | [Quality Operations Hub](public-projects/quality-operations-hub/README.md) | Follow a fictional quality incident from registration to closure. This AI-assisted local demo includes a [working dashboard screenshot](public-projects/quality-operations-hub/evidence/dashboard.jpg), [service implementation](public-projects/quality-operations-hub/quality_hub/service.py) and [relational data model](public-projects/quality-operations-hub/docs/design.md). |
+| [Steel Surface Inspection Lab](public-projects/steel-surface-inspection-lab/README.md) | Compare three classical vision methods on generated steel-like images, including calibration, stress tests and [actual evaluation outputs](public-projects/steel-surface-inspection-lab/evidence/README.md). |
+| [Retail Observation Analytics](public-projects/retail-observation-analytics/README.md) | Convert fictional detection records into traceable counts and review reports using [validated business logic](public-projects/retail-observation-analytics/docs/design.md). |
+
+## Academic case studies
+
+| Project | What you can inspect |
+|---|---|
 | [Facial expression recognition](portfolio/facial-expression-recognition.md) | My undergraduate capstone explores stable visual labels in video. The case study follows changes in predictions on a single recorded run. |
 | [IMDb review classification](portfolio/sentiment-analysis.md) | From collecting reviews to comparing classifiers. Read how ratings supply proxy labels and why macro F1 matters alongside accuracy. |
 
-[All runnable samples](public-projects/README.md)
+[All runnable samples](public-projects/README.md) · [Skills and engineering evidence](#skills-and-engineering-evidence)
+
+## Skills and engineering evidence
+
+| Area | Inspectable evidence |
+|---|---|
+| Information systems and SQL | [Relational schema and workflow design](public-projects/quality-operations-hub/docs/design.md) |
+| Computer vision and evaluation | [Detector and evaluation protocol](public-projects/steel-surface-inspection-lab/docs/protocol-v2.md) |
+| Data validation and reporting | [Input contracts and review outputs](public-projects/retail-observation-analytics/docs/design.md) |
+| Integration and software verification | [Cross-application test, CI and coverage](docs/portfolio-verification.md) |
+
+The three runnable samples are AI-assisted local demonstrations using synthetic inputs, not deployed industrial products or proof of independent proficiency.
 
 ## Background
 
