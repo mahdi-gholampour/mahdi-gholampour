@@ -7,10 +7,10 @@
 ## Original work
 Review collection with Selenium, text preprocessing and exploratory comparison of binary sentiment classifiers.
 
-## Portfolio edition
-An AI-assisted evaluation refactor uses normalized-text deduplication and training-only TF-IDF. The shared cleaned corpus contains 4,910 records, with 982 reserved for validation.
+## Historical portfolio evaluation
+The recorded AI-assisted refactor used normalized-text deduplication and training-only TF-IDF. The shared cleaned corpus contained 4,910 records, with 982 reserved for validation. A later private evaluator revision groups feature-equivalent texts before the split; the archived corpus has not been rerun with that revised split. The numbers below remain historical.
 
-## Recorded validation results
+## Recorded validation results (prior evaluator)
 | Model | Accuracy | Macro F1 |
 |---|---:|---:|
 | Majority | 81.06% | 44.77% |
