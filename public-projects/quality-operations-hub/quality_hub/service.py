@@ -148,7 +148,7 @@ def transition(conn,uid,iid,version,status,note):
 
 def filters(params):
     f={}
-    for key,options in (("status",STATUSES),("priority",PRIORITIES),("team",(*TEAMS,"unassigned"))):
+    for key,options in (("status",(*STATUSES,"active")),("priority",PRIORITIES),("team",(*TEAMS,"unassigned")),("area",AREAS),("history",("reopened",))):
         f[key]=choice(params.get(key,"all"),("all",*options),key)
     q=params.get("q","").strip()
     f["q"]=text(q,100,"Search") if q else ""
@@ -157,12 +157,17 @@ def filters(params):
 
 def _where(f):
     clauses, values = [], []
-    for key in ("status","priority","team"):
+    for key in ("status","priority","team","area","history"):
         v=f[key]
         if v=="all":
             continue
         if key=="team" and v=="unassigned":
             clauses.append("team IS NULL")
+        elif key=="status" and v=="active":
+            clauses.append("status IN ('open','investigating')")
+        elif key=="history":
+            clauses.append("EXISTS (SELECT 1 FROM events e WHERE e.incident_id=incidents.id "
+                           "AND e.kind='transition' AND e.old_value='resolved' AND e.new_value='investigating')")
         else:
             clauses.append(key+"=?")
             values.append(v)

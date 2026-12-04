@@ -39,6 +39,9 @@ def main():
     verification = json.loads((HUB / "evidence/verification.json").read_text())
     for screenshot in verification["screenshots"]:
         assert sha256(HUB / "evidence" / screenshot["file"]) == screenshot["sha256"]
+    review = json.loads((ROOT / "docs/evidence/reviewer-provenance.json").read_text())
+    for item in review["images"]:
+        assert sha256(ROOT / item["path"]) == item["sha256"]
     assert (LAB / "evidence/example-inspection.json").read_bytes() == (
         HUB / "examples/inspection.json").read_bytes()
     # Check only maintained public assets; not a full secret/history scan.
@@ -53,7 +56,7 @@ def main():
     result = {
         "relative_path_links": links,
         "broken_relative_paths": len(broken),
-        "verified_image_sha256": 2 + len(verification["screenshots"]),
+        "verified_image_sha256": 2 + len(verification["screenshots"]) + len(review["images"]),
         "public_inspection_fixture_byte_match": True,
         "forbidden_asset_paths": forbidden,
         "scope": "Tracked Markdown local paths and recorded public evidence; no remote URL or anchor validation."

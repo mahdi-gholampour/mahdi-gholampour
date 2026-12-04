@@ -34,7 +34,7 @@ Use an operator account to record a fictional observation. Open its detail page 
 - Human-owned lifecycle; machine-learning routing suggests one of four teams or abstains without assigning responsibility.
 - Responsive, server-rendered dashboard, incident forms, evidence detail, search, filters, pagination, filtered CSV and authenticated JSON.
 - Separate model training/evaluation fixtures; domain, HTTP, CLI and browser verification.
-- Read-only process insights: current unassigned backlog, active/high-priority counts by area and a distinct-case reopened cohort derived from audit events. Authenticated HTML and JSON; zero denominators are not presented as zero rates.
+- Read-only process insights: current unassigned backlog, active/high-priority counts by area and a distinct-case reopened cohort derived from audit events. Navigate directly to the matching incident register and filtered CSV. Authenticated HTML and JSON; zero denominators are not presented as zero rates.
 
 ## Quick start
 

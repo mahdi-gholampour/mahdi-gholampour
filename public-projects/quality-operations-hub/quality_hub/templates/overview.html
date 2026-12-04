@@ -23,7 +23,7 @@
   <div class="section-title register-title"><div><h2>Incident register</h2><p class="small muted">{{ total }} matching {{ 'record' if total==1 else 'records' }} · newest first</p></div><a class="button secondary compact" href="{{ url_for('export', **filters) }}">Download CSV</a></div>
   <form class="filters" method="get" action="{{ url_for('overview') }}">
     <label class="search">Search<input name="q" value="{{filters.q}}" maxlength="100" placeholder="Title, asset or batch"></label>
-    {% for key,options in [('status',statuses),('priority',priorities),('team',teams+('unassigned',))] %}
+    {% for key,options in [('status',('active',)+statuses),('priority',priorities),('team',teams+('unassigned',)),('area',areas),('history',('reopened',))] %}
     <label>{{key|capitalize}}<select name="{{key}}" aria-label="{{key|capitalize}}"><option value="all">All</option>{% for opt in options %}<option value="{{opt}}" {% if filters[key]==opt %}selected{% endif %}>{{opt|capitalize}}</option>{% endfor %}</select></label>
     {% endfor %}
     <div class="filter-actions"><button class="button secondary compact" type="submit">Apply</button><a class="plain" href="{{url_for('overview')}}">Reset</a></div>

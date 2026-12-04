@@ -26,6 +26,10 @@ Individual project checks:
 
 [Commit 1aaa739](https://github.com/mahdi-gholampour/mahdi-gholampour/commit/1aaa739345f1097189440dd5cf5e875cf3b445a2) · [Run 47232739918](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/runs/47232739918). All five jobs completed successfully. The three coverage values and 129 test counts matched the baseline. The integration additionally returned HTTP 409 for a stale-version transition; 176 relative target paths and five image hashes passed. The ten pinned public runtime distributions had no reported advisory in that run. This snapshot precedes the clean-environment installation and bounded history-check enhancements described in the engineering standard.
 
+## Confirmed process-insights snapshot — 2026-12-04
+
+[Commit 3e0f548](https://github.com/mahdi-gholampour/mahdi-gholampour/commit/3e0f548a1defa5b2d368d6ffc10504268262cd3e) · [Portfolio quality](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/runs/47237455014) · [Browser and Python 3.12/3.13](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/runs/47237455094). All eight jobs succeeded. Retail 29 tests / 99.21% combined coverage; steel 37 / 96.18%; quality 66 / 91.66%. Eight Chromium scenarios passed. The clean, scratch and acquisition-failure cases were executed, and the fresh preview hash matched the committed historical preview. 191 local references resolved. The runtime dependency audit reported no known advisories among ten distributions in that run. The limited HEAD-reachable scan found zero matches in 236 UTF-8 blobs; seven binary blobs were excluded. These figures apply to that source snapshot, not subsequent changes.
+
 ## Fresh cross-sample integration
 
 The [integration script](../tools/check_integration.py) produces a different synthetic image than the previously committed example, runs the actual steel inspection CLI, and sends the generated JSON to the quality application over Flask's authenticated HTTP test-client boundary.

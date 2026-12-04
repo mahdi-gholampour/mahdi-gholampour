@@ -54,6 +54,29 @@ class ServiceTests(DatabaseCase):
         self.assertIsNone(result["reopened_cases"]["percent"])
         self.assertEqual(result["reopen_events"],0)
 
+    def test_insight_drilldowns_reconcile_with_metrics(self):
+        def query(**filters):
+            return s.list_incidents(self.conn,s.filters(filters),export=True)
+        metrics=s.process_insights(self.conn)
+        rows,n,_=query(status="active",team="unassigned")
+        self.assertEqual(n,metrics["unassigned_active"]["numerator"])
+        self.assertTrue(all(r["team"] is None and r["status"] in ("open","investigating") for r in rows))
+        _,n,_=query(status="active",priority="high")
+        self.assertEqual(n,metrics["high_priority_active"])
+        for row in metrics["areas"]:
+            matching,n,_=query(status="active",area=row["area"])
+            self.assertEqual(n,row["active"])
+            self.assertTrue(all(r["area"]==row["area"] for r in matching))
+        s.transition(self.conn,2,2,4,"investigating","First recheck")
+        s.transition(self.conn,2,2,5,"resolved","Correction reviewed")
+        s.transition(self.conn,2,2,6,"investigating","Second recheck")
+        rows,n,_=query(history="reopened")
+        self.assertEqual(n,s.process_insights(self.conn)["reopened_cases"]["numerator"])
+        self.assertEqual([r["id"] for r in rows],[2])
+        for bad in ({"area":"unknown"},{"history":"wrong"},{"status":"active OR 1=1"}):
+            with self.assertRaises(DomainError):
+                s.filters(bad)
+
     def test_create_manual_advice_never_assigns(self):
         iid=self.create()
         r=s.incident(self.conn,iid)

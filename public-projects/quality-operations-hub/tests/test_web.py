@@ -148,6 +148,19 @@ class WebTests(DatabaseCase):
         self.assertEqual(result.json["reopened_cases"]["denominator"],3)
         self.assertNotIn("password_hash",json.dumps(result.json))
 
+    def test_insight_drilldown_and_csv_agree(self):
+        self.login()
+        response=self.client.get("/?status=active&team=unassigned&area=inspection")
+        self.assertEqual(response.status_code,200)
+        self.assertIn(b"2 matching records",response.data)
+        self.assertIn(b"Review checklist update",response.data)
+        self.assertNotIn(b"Coating record mismatch",response.data)
+        export=self.client.get("/export.csv?status=active&team=unassigned&area=inspection")
+        self.assertEqual(export.status_code,200)
+        self.assertEqual(len(export.data.decode().splitlines()),3)
+        self.assertEqual(self.client.get("/?history=bogus").status_code,400)
+        self.assertEqual(self.client.get("/export.csv?area=bogus").status_code,400)
+
     def test_invalid_query_and_missing_record(self):
         self.login()
         self.assertEqual(self.client.get("/?page=-1").status_code,400)

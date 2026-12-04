@@ -1,0 +1,12 @@
+{
+  "images": [
+    {
+      "path": "docs/evidence/reviewer-preview.png",
+      "sha256": "462e2b98986494ecb99500ba3b037ea5d4ec60055b7a78f88c3e419868d3afe3",
+      "source_commit": "3ca3e988a964a85f909da42bd8340dbb8dcc3967",
+      "run_id": 47236693570,
+      "job_id": 144717594119
+    }
+  ],
+  "scope": "Only actual CI-generated images; historical captures, not live deployment."
+}

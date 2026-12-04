@@ -15,4 +15,10 @@
 - Add a bounded public history check that reports aggregate findings without printing suspected credentials.
 - Keep restricted research results and publication details out of the current public summaries pending disclosure clearance.
 
+## Operational review improvements
+
+- Link process insight indicators to the actual incident register, area/active/history filters and matching CSV.
+- Refine responsive metric cards and record verified historical preview provenance.
+- Add management decisions and adoption boundaries to the industrial case study.
+
 The private research repositories are not part of this public baseline. This changelog describes portfolio changes, not a released industrial product. See the [engineering standard](docs/engineering-standard.md) for reproduction and scope.

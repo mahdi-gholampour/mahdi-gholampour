@@ -24,6 +24,19 @@ The check generates a fresh fixture, runs the actual inspection CLI and verifies
 
 The JSON report lists the image digest, acceptance checks and five ordered audit events. The portfolio quality workflow uploads it as an artifact named `inspection-to-incident` for successful integration runs. The linked dashboard is a recorded browser capture; the command uses the in-process HTTP client and temporary SQLite. To explore the interface interactively, use the [local app instructions](../public-projects/quality-operations-hub/README.md).
 
+## Management review
+
+The process does not end at a closed incident. [Process Insights](../public-projects/quality-operations-hub/docs/design.md#process-insights) derives the current unassigned queue and historical reopens from the same transactional records. A reviewer can drill down to the actual filtered incident register and export the same population. The objective is traceable prioritization and ownership, not a claim of measured factory savings.
+
+| Decision | Responsibility | Control |
+| --- | --- | --- |
+| Review an anomaly | Operator / quality engineer | Keep detector evidence and source digest; no automatic product rejection |
+| Handle an uninspectable image | Acquisition/quality review | Record an open issue rather than silently pass a blank image |
+| Assign and resolve | Engineer | Confirm team, require reason, reject stale version |
+| Investigate repeat work | Manager reviewing the recorded queue | Distinct reopened cases versus total ever resolved; no fabricated service target |
+
+The adoption question for a real factory is whether records can be tied to authorized asset/batch identities, accepted quality criteria, operator procedures and an independent validation dataset. Start with a read-only shadow trial and compare false alarms, missed defects and time to review against a human-approved baseline. No such trial is asserted here.
+
 ## Scope
 
 The lab exercises traceability, role enforcement and state changes on generated data. The detector's evaluation is synthetic and provides no estimate of production accuracy. The audit trail covers application writes, and the design notes explain the database administrator boundary. The demo has no factory connection or production authentication. Model advice can suggest a team; an engineer confirms assignment.

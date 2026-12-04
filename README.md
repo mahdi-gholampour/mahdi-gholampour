@@ -2,55 +2,50 @@
 
 **Computer Engineering Graduate · Industrial Digitalization · Applied AI**
 
-![Concept diagram: from observations to decisions](assets/overview-hero.svg)
+![From observations to operational decisions](assets/overview-hero.svg)
 
-I am a computer engineering graduate from Shahrekord University interested in connecting machine observations, software and reliable operational decisions. My focus is the intersection of computer vision, information systems and applied data engineering.
+I am a computer engineering graduate from Shahrekord University, interested in how industrial teams turn data into reliable decisions. My focus is applied computer vision, information systems and Python-based data processing.
 
-[**Explore my engineering portfolio →**](docs/reviewer-guide.md) · [LinkedIn](https://www.linkedin.com/in/mohammad-mahdi-gholampour-89443242a/)
+[**Explore the portfolio**](docs/reviewer-guide.md) · [Industrial case study](docs/inspection-to-incident.md) · [LinkedIn](https://www.linkedin.com/in/mohammad-mahdi-gholampour-89443242a/)
 
 ## Featured engineering work
 
-### 01 / Industrial quality — inspection to action
+### Industrial quality — inspection to action
 
-A simulated steel image becomes a structured inspection record and, when review is needed, a human-owned quality incident. The local workflow connects visual evidence, validation, SQLite, role-based actions and an audit trail. It is a small example of how digitalization connects a technical observation to a business process.
+[![Actual synthetic inspection outcomes: clean, flagged and uninspectable](docs/evidence/reviewer-preview.png)](docs/inspection-to-incident.md)
 
-[![Actual generated inspection outcomes: clean, flagged, and uninspectable](docs/evidence/reviewer-preview.png)](docs/reviewer-guide.md)
+A machine observation is not a quality decision. This connected local demo follows generated inspection evidence into a validated record, an incident owned by a human reviewer and an auditable workflow. It also distinguishes a non-flagged frame from an acquisition failure.
 
-*Three executed synthetic cases: no incident, human-reviewed closure, and an open image-quality review.*
+[**Quality Operations Hub**](public-projects/quality-operations-hub/README.md) · [Case study and design](docs/inspection-to-incident.md) · [Actual application screenshot](public-projects/quality-operations-hub/evidence/dashboard.jpg)
 
-[**Follow the case study**](docs/inspection-to-incident.md) · [Inspect the application](public-projects/quality-operations-hub/README.md) · [Architecture & database](public-projects/quality-operations-hub/docs/design.md) · [Actual application screenshot](public-projects/quality-operations-hub/evidence/dashboard.jpg)
-
-### 02 / Computer vision — evidence before decisions
+### Computer vision — evidence before decisions
 
 [**Steel Surface Inspection Lab**](public-projects/steel-surface-inspection-lab/README.md) compares classical anomaly-localization approaches on generated steel-like textures, with separate calibration, standard and stress experiments.
 
 [Evaluation & failure analysis](public-projects/steel-surface-inspection-lab/evidence/README.md) · [Actual inspection gallery](public-projects/steel-surface-inspection-lab/evidence/v2-gallery.png) · [Detector source](public-projects/steel-surface-inspection-lab/steel_inspection/detector.py)
 
-### 03 / Operational data — observations to actionable records
+### Operational data — observations to actionable records
 
-[**Retail Observation Analytics**](public-projects/retail-observation-analytics/README.md) converts fictional detection records into auditable counts, duplicate-filtering decisions and inventory review reports.
+[**Retail Observation Analytics**](public-projects/retail-observation-analytics/README.md) turns fictional detection records into auditable counts, duplicate-filtering decisions and inventory review reports.
 
-[Design & data contract](public-projects/retail-observation-analytics/docs/design.md) · [Example result](public-projects/retail-observation-analytics/examples/expected-report.json) · [Analytics source](public-projects/retail-observation-analytics/inventory_analytics/core.py)
+[Data contract & design](public-projects/retail-observation-analytics/docs/design.md) · [Example result](public-projects/retail-observation-analytics/examples/expected-report.json) · [Analytics source](public-projects/retail-observation-analytics/inventory_analytics/core.py)
 
-The three public samples are AI-assisted engineering demonstrations using synthetic inputs. They are not deployed industrial products or proof of independent proficiency.
+These three public samples are AI-assisted engineering demonstrations using synthetic inputs. They are not deployed industrial products or proof of independent proficiency.
 
 ## Technical focus
 
-| Area | Evidence to inspect |
-| --- | --- |
-| Information systems & SQL | [Data model, access rules and transaction design](public-projects/quality-operations-hub/docs/design.md) |
-| Computer vision & evaluation | [Calibration and stress-test protocol](public-projects/steel-surface-inspection-lab/docs/protocol-v2.md) |
-| Data processing & reporting | [Validation, business rules and traceability](public-projects/retail-observation-analytics/docs/design.md) |
-| Software integration & verification | [Cross-application checks, CI and reproducibility](docs/portfolio-verification.md) |
+- **Information systems:** [SQL, access control, state transitions and process analytics](public-projects/quality-operations-hub/docs/design.md).
+- **Computer vision:** [calibration, inspection and failure analysis](public-projects/steel-surface-inspection-lab/docs/protocol-v2.md).
+- **Data processing:** [validation, business rules and traceability](public-projects/retail-observation-analytics/docs/design.md).
+- **Software engineering:** [integration checks, tests and reproducible execution](docs/portfolio-verification.md).
 
 [![Portfolio engineering quality](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/workflows/portfolio-quality.yml/badge.svg?branch=main)](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/workflows/portfolio-quality.yml)
 
 ## Research & background
 
-- B.Sc. Computer Engineering, Shahrekord University · GPA 17.48/20 · top 10% of entering cohort.
-- Applied AI research at Shahrekord University and three terms as a teaching assistant.
-- Workstation and user support at Bank Melli Iran; e-commerce operations at Plus Darou.
-- Selected academic case studies: [Facial expression recognition](portfolio/facial-expression-recognition.md) · [IMDb review classification](portfolio/sentiment-analysis.md).
+B.Sc. Computer Engineering, Shahrekord University · GPA 17.48/20 · top 10% of entering cohort. Applied AI research at Shahrekord University, three terms as a teaching assistant, workstation and user support at Bank Melli Iran, and e-commerce operations at Plus Darou.
+
+Selected academic case studies: [Facial expression recognition](portfolio/facial-expression-recognition.md) · [IMDb review classification](portfolio/sentiment-analysis.md).
 
 ## معرفی کوتاه
 
