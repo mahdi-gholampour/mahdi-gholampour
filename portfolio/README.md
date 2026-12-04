@@ -19,7 +19,7 @@ Explore the original research, academic and software work first, then the separa
 | [Real-Time Facial Expression Recognition](facial-expression-recognition.md) | Undergraduate capstone; face detection, ViT inference, temporal stabilization | Local single-video temporal validation; no identifiable media |
 | [Smart Retail Inventory Intelligence](smart-retail-inventory.md) | Data preparation and YOLOv8 baseline; product observations | 6,000 selected images, exploratory training; [separate public analytics sample](https://github.com/mahdi-gholampour/Retail-Observation-Analytics) |
 | [Persian AI Translator Bot](persian-ai-translator.md) | Telegram translation and audio transcription | Documented offline software verification |
-| [Pharmacy E-Commerce System](pharmacy-ecommerce.md) | PHP/MySQL catalog, order and administrative workflows | Original relational design context; separate session-backed demo verification |
+| [Pharmacy E-Commerce System](pharmacy-ecommerce.md) | PHP/MySQL catalog, order and administrative workflows | Original relational design context; recorded local order-desk demo; original storefront remains restricted |
 | [IMDb Sentiment Analysis](sentiment-analysis.md) | Selenium collection, cleaning and binary classification | Historical validation on 4,910 cleaned reviews |
 | [Text Classification & Ensemble Learning](text-classification.md) | Class-aware evaluation, stacking | Shared corpus and evaluator with IMDb; not a second independent dataset |
 | [Flower Detection & Counting](flower-detection-counting.md) | Streamlit, hosted YOLOv8, image annotation | Actual offline overlay on synthetic predictions |
@@ -32,10 +32,11 @@ Explore the original research, academic and software work first, then the separa
 
 *Recorded results from the earlier evaluator on a rating-derived validation split; not current-model or independent-test accuracy.*
 
-## Independently runnable engineering examples
+## Runnable engineering examples
 
-| Repository | What you can inspect |
+| Repository / lab | What you can inspect |
 | --- | --- |
+| [Production Telemetry Lab](../public-projects/production-telemetry-lab/README.md) | [Read-only protocol, historian and shift metrics](../public-projects/production-telemetry-lab/docs/design.md) · [Actual complete and incomplete shift verification](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/runs/47346752520) |
 | [Quality Operations Hub](https://github.com/mahdi-gholampour/Quality-Operations-Hub) | [Actual application output](https://github.com/mahdi-gholampour/Quality-Operations-Hub/blob/8d9bfb7f7c23987f38c126962c3af861c8041c31/evidence/README.md), [design](https://github.com/mahdi-gholampour/Quality-Operations-Hub/blob/8d9bfb7f7c23987f38c126962c3af861c8041c31/docs/design.md), [service](https://github.com/mahdi-gholampour/Quality-Operations-Hub/blob/8d9bfb7f7c23987f38c126962c3af861c8041c31/quality_hub/service.py) |
 | [Steel Surface Inspection Lab](https://github.com/mahdi-gholampour/Steel-Surface-Inspection-Lab) | [Detector](https://github.com/mahdi-gholampour/Steel-Surface-Inspection-Lab/blob/e38a24bf3011bbba0f1b4d5fbdef515230daf5f2/steel_inspection/detector.py), [benchmark evidence](https://github.com/mahdi-gholampour/Steel-Surface-Inspection-Lab/blob/e38a24bf3011bbba0f1b4d5fbdef515230daf5f2/evidence/README.md), [case study](https://github.com/mahdi-gholampour/Steel-Surface-Inspection-Lab/blob/e38a24bf3011bbba0f1b4d5fbdef515230daf5f2/docs/case-study.md) |
 | [Retail Observation Analytics](https://github.com/mahdi-gholampour/Retail-Observation-Analytics) | [Validation and analytics](https://github.com/mahdi-gholampour/Retail-Observation-Analytics/blob/0c30704c97a9beee235e1627fd932907a9c6efde/inventory_analytics/core.py), [design](https://github.com/mahdi-gholampour/Retail-Observation-Analytics/blob/0c30704c97a9beee235e1627fd932907a9c6efde/docs/design.md), [actual review CSV](https://github.com/mahdi-gholampour/Retail-Observation-Analytics/blob/0c30704c97a9beee235e1627fd932907a9c6efde/examples/expected-review.csv) |

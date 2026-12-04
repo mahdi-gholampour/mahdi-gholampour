@@ -4,7 +4,7 @@
 
 Computer engineering graduate from **Shahrekord University** (GPA 17.48/20, top 10% of entering cohort). My background brings together applied AI research, computer vision, data processing and business information systems. I'm particularly interested in industrial digital transformation — making technical observations useful in operational workflows.
 
-[**Project portfolio**](portfolio/README.md) · [Runnable projects](https://github.com/mahdi-gholampour/Quality-Operations-Hub) · [Engineering reviewer guide](docs/reviewer-guide.md) · [LinkedIn](https://www.linkedin.com/in/mohammad-mahdi-gholampour-89443242a/)
+[**Project portfolio**](portfolio/README.md) · [Runnable projects](public-projects/README.md) · [Engineering reviewer guide](docs/reviewer-guide.md) · [LinkedIn](https://www.linkedin.com/in/mohammad-mahdi-gholampour-89443242a/)
 
 ## Industrial research & document intelligence
 
@@ -31,7 +31,22 @@ My research interests and projects address inspection, data quality and traceabl
 
 ## Runnable public engineering work
 
-Three separately developed, AI-assisted examples let a reviewer inspect and run the code without restricted datasets or research assets.
+Four runnable engineering examples let a reviewer explore operational software, computer vision, data validation and industrial telemetry without restricted research assets.
+
+### [Production Telemetry Lab](public-projects/production-telemetry-lab/README.md)
+
+**Industry 4.0 learning project · Modbus/TCP / SQLite / Python**
+
+From simulated machine registers to a manufacturing shift report. The lab reads local input registers, validates cumulative counters and continuity, and produces OEE, a shift timeline and a loss breakdown. Missing telemetry withholds KPIs rather than inventing a value.
+
+| Complete simulated shift | Observed result |
+| --- | --- |
+| Valid intervals | 30/30 |
+| OEE | 68.0% |
+| Good / total parts | 551 / 555 |
+| Missing-interval scenario | KPI withheld |
+
+[Run the lab](public-projects/production-telemetry-lab/README.md) · [Register map and metric definitions](public-projects/production-telemetry-lab/docs/design.md) · [Actual CI](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/runs/47346752520)
 
 ### [Quality Operations Hub](https://github.com/mahdi-gholampour/Quality-Operations-Hub)
 
@@ -65,7 +80,7 @@ Traceable confidence and duplicate filtering, product counts and an inventory-re
 
 [![Portfolio engineering quality](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/workflows/portfolio-quality.yml/badge.svg?branch=main)](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/workflows/portfolio-quality.yml)
 
-These public examples use fictional/generated inputs and are not factory deployments or proof of independent personal proficiency. They are distinct from the original project work described above. [Evidence, contributions and access](portfolio/evidence-and-access.md).
+The runnable labs are later portfolio development using generated or fictional inputs. The original academic and research projects are described separately; the labs do not establish factory deployment or prior industrial experience. [Evidence, contributions and access](portfolio/evidence-and-access.md).
 
 ## Technical focus
 
@@ -74,6 +89,7 @@ These public examples use fictional/generated inputs and are not factory deploym
 | Applied AI / computer vision | [YOLO research context](portfolio/smart-retail-inventory.md), [OpenCV / ViT](portfolio/facial-expression-recognition.md), [image evaluation](portfolio/tinplate-print-inspection.md) |
 | Document intelligence / data | [PDF routing](portfolio/document-intelligence-rag.md), [text preprocessing and classification](portfolio/sentiment-analysis.md), [structured data contracts](https://github.com/mahdi-gholampour/Retail-Observation-Analytics/blob/0c30704c97a9beee235e1627fd932907a9c6efde/docs/design.md) |
 | Software & information systems | [Python, Flask, SQLite, SQL](https://github.com/mahdi-gholampour/Quality-Operations-Hub/blob/8d9bfb7f7c23987f38c126962c3af861c8041c31/docs/design.md), [PHP/MySQL](portfolio/pharmacy-ecommerce.md), [async API integration](portfolio/persian-ai-translator.md) |
+| Industrial data and telemetry | [Modbus/TCP read-only simulation, data quality, SQLite historian and shift KPIs](public-projects/production-telemetry-lab/docs/design.md) |
 | Engineering practice | [Reproduction and integration](docs/portfolio-verification.md), [local service recovery](https://github.com/mahdi-gholampour/Quality-Operations-Hub/blob/8d9bfb7f7c23987f38c126962c3af861c8041c31/docs/recovery-rehearsal.md) |
 
 ## Background

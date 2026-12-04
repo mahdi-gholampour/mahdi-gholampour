@@ -11,3 +11,5 @@ The banner and featured cards are original conceptual graphics created for this 
 [Shared public verification](../docs/portfolio-verification.md) records current code checks, coverage scope, dependency-audit remediation and a fresh cross-sample integration. It does not expose private run logs or certify industrial performance.
 
 Restricted materials may be reviewed only with appropriate permission. No license to reuse private research material is granted by this overview.
+
+The Production Telemetry Lab is new portfolio-stage development with AI assistance, not historical project experience. Its simulated read-only Modbus/TCP exchange, historian and OEE calculations are exercised locally; no real machine, factory data or PLC commissioning is involved. The other three runnable labs are also later AI-assisted extensions, distinct from the original research and academic work. See the [public project directory](../public-projects/README.md) and each project's evidence scope.
