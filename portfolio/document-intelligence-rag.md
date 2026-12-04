@@ -21,7 +21,7 @@ The restricted project researches document profiling, region-level routing, layo
 
 ## 3. Evidence and research scope
 
-Software regression checks and local prototype verification are recorded in the restricted workspace. The related accepted AISOFT 2026 table-OCR conference study is a separate result; it is not evidence that the full document router or RAG pipeline is production-qualified.
+Software regression checks and local prototype verification are recorded in the restricted workspace. Research and publication details are not reproduced here pending confirmation of disclosure rights. Software verification does not establish that the full document router or RAG pipeline is production-qualified.
 
 The public [Quality Operations Hub](../public-projects/quality-operations-hub/README.md) illustrates the transferable information-system principles of validated records, provenance, uncertainty-aware advice and human-reviewed workflows. It is not the document router and does not perform OCR or RAG.
 

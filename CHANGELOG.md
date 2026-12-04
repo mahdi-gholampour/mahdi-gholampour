@@ -9,4 +9,10 @@
 - Remediated the public steel lab's flagged Pillow dependency (13.0.0); both benchmark references reproduced, with an added image-format rejection test.
 - Measured combined statement/branch coverage with Python subprocesses and added regression floors.
 
+## Review hardening — 2026-12-04
+
+- Use isolated verification environments, explicit dependency closure checks and pip installation reports; retain version-specific CI evidence.
+- Add a bounded public history check that reports aggregate findings without printing suspected credentials.
+- Keep restricted research results and publication details out of the current public summaries pending disclosure clearance.
+
 The private research repositories are not part of this public baseline. This changelog describes portfolio changes, not a released industrial product. See the [engineering standard](docs/engineering-standard.md) for reproduction and scope.

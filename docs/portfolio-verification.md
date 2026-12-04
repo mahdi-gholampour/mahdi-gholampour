@@ -22,6 +22,10 @@ Individual project checks:
 - [Steel 37 tests on Python 3.12 and 3.13, both full protocols and reference regressions](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/runs/47214535501).
 - [Quality application tests on two Python versions and seven real Chromium scenarios](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/runs/47213708219). [Actual screenshots](../public-projects/quality-operations-hub/evidence/README.md).
 
+## Latest confirmed pre-hardening verification
+
+[Commit 1aaa739](https://github.com/mahdi-gholampour/mahdi-gholampour/commit/1aaa739345f1097189440dd5cf5e875cf3b445a2) · [Run 47232739918](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/runs/47232739918). All five jobs completed successfully. The three coverage values and 129 test counts matched the baseline. The integration additionally returned HTTP 409 for a stale-version transition; 176 relative target paths and five image hashes passed. The ten pinned public runtime distributions had no reported advisory in that run. This snapshot precedes the clean-environment installation and bounded history-check enhancements described in the engineering standard.
+
 ## Fresh cross-sample integration
 
 The [integration script](../tools/check_integration.py) produces a different synthetic image than the previously committed example, runs the actual steel inspection CLI, and sends the generated JSON to the quality application over Flask's authenticated HTTP test-client boundary.

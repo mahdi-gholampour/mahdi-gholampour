@@ -6,7 +6,7 @@ This is a reviewable portfolio, not a production software distribution. The thre
 
 - Inspect the source, explicit problem boundary, architecture, run commands, deterministic examples, test suites and recorded evidence.
 - Distinguish application tests from model evaluation; generated fixtures from real data; historical evidence from freshly executed checks; and independent portfolio extensions from original contributions.
-- Reproduce in a clean Python environment. Application dependencies are pinned per public sample (retail has no external runtime dependencies). The browser package and greenlet version are pinned; browser binaries and OS packages are managed by Playwright and its runner. This is version-pinned, not a universal hash-locked environment.
+- Reproduce in a clean Python environment. Application dependencies are pinned per public sample (retail has no external runtime dependencies). The browser package and greenlet version are pinned; browser binaries and OS packages are managed by Playwright and its runner. The shared CI creates clean virtual environments, installs only explicitly pinned packages (`--no-deps`), runs `pip check` to check the resolved dependency closure, and uploads pip installation reports with package download hashes where provided by pip. Browser installation uses the same closure check. These reports record the executed environment; this is version-pinned, not a universal hash-locked environment.
 - Changes to code or reference metrics must pass the relevant project CI. The portfolio quality workflow adds correctness-focused Ruff checks, line/branch coverage reports, dependency consistency and evidence hashes. Coverage measures maintained application packages in the test parent and Python CLI subprocesses via a temporary startup hook and combined parallel data; the steel measurement additionally includes both complete benchmark protocols. Browser execution is separate. Coverage is a diagnostic, not model accuracy. The measured baseline sets regression floors of 98% (retail), 95% (steel) and 90% (quality) for combined statement/branch coverage; changes must retain these floors or explicitly revise the reviewed test policy.
 - Review dependency audit findings before deployment. An audit queries an advisory database at execution time and cannot certify absence of vulnerabilities.
 - A fresh integration check produces a new simulated steel frame, calls the actual inspection CLI and imports the resulting JSON into the quality hub via authenticated HTTP test-client requests. It tests idempotence, role rejection, confirmed assignment, lifecycle, evidence persistence and audit history.
@@ -32,7 +32,7 @@ python tools/check_integration.py
 python tools/check_public_evidence.py
 ```
 
-Project-specific READMEs describe full benchmark and browser execution. The evidence checker validates local Markdown target paths and exact SHA-256 values of five public generated images; it does not fetch external websites or validate heading anchors.
+Project-specific READMEs describe full benchmark and browser execution. The evidence checker validates local Markdown target paths and exact SHA-256 values of five public generated images; it does not fetch external websites or validate heading anchors. The separate public history check scans reachable UTF-8 Git blobs for selected credential patterns and representative sensitive file paths without printing matches. It does not scan images, oversized blobs, all refs, or establish legal disclosure rights.
 
 ## Disclosure and rights
 

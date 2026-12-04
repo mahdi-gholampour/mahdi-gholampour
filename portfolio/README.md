@@ -9,7 +9,7 @@ This index keeps research contributions, academic work and separately developed 
 | Project | Engineering focus | Reviewable public material |
 |---|---|---|
 | [Steel Surface Defect Detection](steel-surface-defect-detection.md) | Inspection workflow, evaluation, reproducibility | High-level case study and independent public steel lab |
-| [Tinplate Print Quality Inspection](tinplate-print-inspection.md) | Color difference, reference-image comparison, controlled validation | High-level case study and previously documented synthetic result summary |
+| [Tinplate Print Quality Inspection](tinplate-print-inspection.md) | Color difference, reference-image comparison, controlled validation | High-level case study; restricted original results |
 | [Intelligent Document Processing & RAG](document-intelligence-rag.md) | PDF ingestion, layout and routing, traceability | High-level case study; restricted original implementation |
 
 ## Public source and software evidence

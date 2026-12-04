@@ -11,7 +11,7 @@ esac
 out="$root/outputs/qa/$dir"
 mkdir -p "$out"
 cd "$root/public-projects/$dir"
-python -m pip install -r requirements.txt -r "$root/requirements-qa.txt"
+python -m pip install --no-deps --report "$out/install-report.json" -r requirements.txt -r "$root/requirements-qa.txt"
 python -m pip check
 python -m ruff check --config "$root/ruff.toml" "$pkg" tests
 # Measure application code in the test parent and Python CLI subprocesses.

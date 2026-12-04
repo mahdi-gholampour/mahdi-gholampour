@@ -22,7 +22,10 @@ jobs:
         with:
           python-version: '3.12'
       - name: Lint, test and measure coverage
-        run: bash tools/verify_sample.sh ${{ matrix.sample }}
+        run: |
+          python -m venv "$RUNNER_TEMP/qa-venv"
+          source "$RUNNER_TEMP/qa-venv/bin/activate"
+          bash tools/verify_sample.sh ${{ matrix.sample }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: quality-${{ matrix.sample }}
@@ -35,12 +38,17 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12'
       - name: Install runtime dependencies
         run: |
-          python -m pip install -r public-projects/steel-surface-inspection-lab/requirements.txt -r public-projects/quality-operations-hub/requirements.txt
+          python -m venv "$RUNNER_TEMP/integration-venv"
+          source "$RUNNER_TEMP/integration-venv/bin/activate"
+          echo "$RUNNER_TEMP/integration-venv/bin" >> "$GITHUB_PATH"
+          mkdir -p outputs/integration
+          python -m pip install --no-deps --report outputs/integration/install-report.json -r public-projects/steel-surface-inspection-lab/requirements.txt -r public-projects/quality-operations-hub/requirements.txt
           python -m pip check
       - name: Fresh image to audited incident
         run: python tools/check_integration.py --report outputs/integration/verification.json
@@ -48,11 +56,15 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: inspection-to-incident
-          path: outputs/integration/verification.json
+          path: |
+            outputs/integration/verification.json
+            outputs/integration/install-report.json
           if-no-files-found: error
           retention-days: 30
       - name: Verify evidence and local links
         run: python tools/check_public_evidence.py
+      - name: Check reachable public Git history for common credential patterns
+        run: python tools/check_public_history.py
   dependency-audit:
     runs-on: ubuntu-24.04
     timeout-minutes: 8

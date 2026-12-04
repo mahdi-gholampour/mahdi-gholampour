@@ -19,15 +19,9 @@ The Phase 1 research prototype studies paired-image auditing, CIELAB conversion,
 | Ground-truth masks | Quantify localization on controlled examples |
 | Nuisance controls | Separate print changes from illumination and alignment |
 
-## 3. Previously documented synthetic results
+## 3. Evidence boundary
 
-| Condition | Raw IoU |
-|---|---:|
-| Ink spot | 1.0000 |
-| Scratch | 1.0000 |
-| Local color change | 0.9949 |
-
-All 12 experimental rows were reproduced with identical non-timing metrics. These previously documented values are from controlled synthetic cases, not measurements on a production line. Illumination variation showed that acquisition calibration is necessary; translation correction in a controlled example should not be confused with validated automatic registration.
+Controlled experiments and their numerical results are retained in the restricted research workspace. This public summary intentionally omits the original results pending confirmation of disclosure rights. Synthetic comparison is not evidence of production-line performance; calibrated acquisition and independently validated registration remain necessary.
 
 ## 4. Industrial relevance and qualification
 
