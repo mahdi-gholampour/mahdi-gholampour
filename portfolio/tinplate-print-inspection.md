@@ -21,7 +21,17 @@ The Phase 1 research prototype studies paired-image auditing, CIELAB conversion,
 
 ## 3. Evidence boundary
 
-Controlled experiments and their numerical results are retained in the restricted research workspace. This public summary intentionally omits the original results pending confirmation of disclosure rights. Synthetic comparison is not evidence of production-line performance; calibrated acquisition and independently validated registration remain necessary.
+![Actual generated target, ground truth and predicted masks](evidence/tinplate-synthetic.png)
+
+A fresh run on `288ad3d` passed three tests, including reproduction of the 12 archived non-timing rows. Examples from the generated runs:
+
+| Input condition | Result |
+| --- | --- |
+| Ink spot and scratch | IoU 1.0000 for each |
+| Translation only | 11.9093% pixel false positives before known-shift correction, 0% after |
+| Illumination change only | 72.6794% pixel false positives |
+
+The known shift is supplied by the generator. Real print artwork or images are outside this evidence.
 
 ## 4. Industrial relevance and qualification
 
@@ -29,4 +39,4 @@ A practical system would require calibrated image capture, independent registrat
 
 ## 5. Provenance and access
 
-Original source, detailed visual outputs, research data and unpublished results remain restricted. The public [steel inspection lab](../public-projects/steel-surface-inspection-lab/README.md) is a separate engineering demonstration of general surface-inspection and evaluation principles, not a public version of this print-inspection prototype.
+This page presents the synthetic comparison. Original factory inputs and real-line results are outside its scope. The public [steel inspection lab](../public-projects/steel-surface-inspection-lab/README.md) is a separate engineering demonstration of general surface-inspection and evaluation principles, not a public version of this print-inspection prototype.
