@@ -8,6 +8,8 @@ The portfolio explores a common industrial digitalization problem: turning a mac
 
 ## Inspect without installing
 
+[Quality Operations Hub — independent repository](https://github.com/mahdi-gholampour/Quality-Operations-Hub) · [Standalone evidence](https://github.com/mahdi-gholampour/Quality-Operations-Hub/blob/aedd6b06ce071bdccefef208c99005636417b9fd/evidence/standalone-verification.json). The local copy below is retained for reproducing the connected portfolio workflow from a single checkout.
+
 [![Three actual synthetic inspection outcomes](evidence/reviewer-preview.png)](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/runs/47236693570)
 
 Recorded from [successful CI run 47236693570](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/runs/47236693570) at commit `3ca3e988a964a85f909da42bd8340dbb8dcc3967`. Preview SHA-256: `462e2b98986494ecb99500ba3b037ea5d4ec60055b7a78f88c3e419868d3afe3`. The fixed image is an historical capture; reproduce the report to see current results.

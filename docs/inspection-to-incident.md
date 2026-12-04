@@ -11,6 +11,8 @@ A detected anomaly creates work for a quality team. The operator needs a record 
 
 ## Run the case
 
+For individual application use, see the [independent Quality Operations Hub](https://github.com/mahdi-gholampour/Quality-Operations-Hub). The commands below use the original integrated copies retained in this portfolio.
+
 From the repository root with Python 3.12:
 
 ```bash

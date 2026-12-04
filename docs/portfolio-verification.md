@@ -4,6 +4,10 @@
 
 This page describes verified public sample software, not the original restricted research or the project owner's individual proficiency. The three samples were developed with AI assistance, and every example is fictional or procedurally generated.
 
+## Independent Quality Operations Hub
+
+The public [standalone repository](https://github.com/mahdi-gholampour/Quality-Operations-Hub) was imported from the maintained integrated copy and independently verified on Python 3.12 and 3.13: 73 tests per environment, 90.80% combined coverage, nine Chromium scenarios, routing reference reproduction and local recovery exercise. [Actual first run](https://github.com/mahdi-gholampour/Quality-Operations-Hub/actions/runs/47329215560) · [Structured result](https://github.com/mahdi-gholampour/Quality-Operations-Hub/blob/aedd6b06ce071bdccefef208c99005636417b9fd/evidence/standalone-verification.json). The documentation/evidence commit also passed [its own CI](https://github.com/mahdi-gholampour/Quality-Operations-Hub/actions/runs/47330669225). The integrated parent copies are retained for the cross-application case; independent verification is not another distinct project.
+
 ## Verified baseline
 
 [Portfolio quality run](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/runs/47214535774) · [Tested source snapshot](https://github.com/mahdi-gholampour/mahdi-gholampour/commit/01c7b385cad3c8ef22e3090432e7a49fb3f50c12) · [Machine-readable baseline](evidence/quality-baseline.json)

@@ -32,3 +32,7 @@ The private research repositories are not part of this public baseline. This cha
 - Lead with an actual application capture; show the three connected inspection outcomes under the vision lab and an actual retail report excerpt.
 - Separate technical focus from research and background; keep source-specific results and limitations explicit.
 - Check local HTML image/link targets as well as Markdown links.
+
+## Independent application access
+
+- Link the publicly available Quality Operations Hub repository and its source-specific evidence from the Overview, project directory and reviewer guide. Retain the integrated sample copies and cross-application reproduction instructions. No restricted research content or additional project claims.

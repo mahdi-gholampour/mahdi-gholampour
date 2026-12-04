@@ -8,7 +8,11 @@ Computer engineering graduate from **Shahrekord University**. My interests cente
 
 ## Selected engineering projects
 
-### 01 · Quality Operations Hub
+[Quality Operations Hub](https://github.com/mahdi-gholampour/Quality-Operations-Hub) · [Steel Surface Inspection Lab](public-projects/steel-surface-inspection-lab/README.md) · [Retail Observation Analytics](public-projects/retail-observation-analytics/README.md)
+
+[Connected industrial workflow](docs/inspection-to-incident.md) · [Reproduce the full portfolio](docs/reviewer-guide.md)
+
+### 01 · [Quality Operations Hub](https://github.com/mahdi-gholampour/Quality-Operations-Hub)
 
 **Industrial information systems | Python · Flask · SQLite**
 
@@ -16,9 +20,9 @@ A local quality-management application that turns inspection records into assign
 
 <a href="public-projects/quality-operations-hub/evidence/dashboard.jpg"><img src="public-projects/quality-operations-hub/evidence/dashboard.jpg" width="650" alt="Actual Quality Operations Hub dashboard in Chromium, using fictional records"></a>
 
-[**Project & quick start**](public-projects/quality-operations-hub/README.md) · [Process insights](public-projects/quality-operations-hub/evidence/process-insights.jpg) · [Connected case study](docs/inspection-to-incident.md)
+[**Independent repository & quick start**](https://github.com/mahdi-gholampour/Quality-Operations-Hub) · [Architecture](https://github.com/mahdi-gholampour/Quality-Operations-Hub/blob/aedd6b06ce071bdccefef208c99005636417b9fd/docs/design.md) · [Process insights](https://github.com/mahdi-gholampour/Quality-Operations-Hub/blob/aedd6b06ce071bdccefef208c99005636417b9fd/evidence/process-insights.jpg) · [Connected case study](docs/inspection-to-incident.md)
 
-**73 software tests · 9 Chromium scenarios · 90.80% combined coverage** — [recorded source-specific verification](docs/portfolio-verification.md). Fictional local workspace; no factory deployment.
+**73 software tests · 9 Chromium scenarios · 90.80% combined coverage** — [standalone verification](https://github.com/mahdi-gholampour/Quality-Operations-Hub/blob/aedd6b06ce071bdccefef208c99005636417b9fd/evidence/standalone-verification.json). Fictional local workspace; no factory deployment.
 
 ### 02 · Steel Surface Inspection Lab
 
@@ -46,16 +50,16 @@ Convert fictional detection records into auditable counts, same-product duplicat
 
 [**Project & quick start**](public-projects/retail-observation-analytics/README.md) · [Actual JSON result](public-projects/retail-observation-analytics/examples/expected-report.json) · [CSV](public-projects/retail-observation-analytics/examples/expected-review.csv)
 
-The three public samples are AI-assisted engineering demonstrations with synthetic inputs. They do not establish factory deployment or independent personal proficiency. Detailed limitations and reproduction steps are linked above.
+The three public samples are AI-assisted engineering demonstrations with synthetic inputs. They do not establish factory deployment or independent personal proficiency. Detailed limitations and reproduction steps are linked above. The parent repository retains the original integrated sample copies and executable cross-application review; the independent repository is a distribution of the same application, not an additional project.
 
 ## Technical focus
 
 | Area | Technologies and inspectable evidence |
 | --- | --- |
-| Information systems | [Python, Flask, SQLite, SQL, state transitions](public-projects/quality-operations-hub/docs/design.md) |
+| Information systems | [Python, Flask, SQLite, SQL, state transitions](https://github.com/mahdi-gholampour/Quality-Operations-Hub/blob/aedd6b06ce071bdccefef208c99005636417b9fd/docs/design.md) |
 | Computer vision | [NumPy, SciPy, Pillow, calibration and evaluation](public-projects/steel-surface-inspection-lab/docs/protocol-v2.md) |
 | Data engineering | [JSON/CSV contracts, validation and business rules](public-projects/retail-observation-analytics/docs/design.md) |
-| Engineering practice | [GitHub Actions, regression tests and reproducibility](docs/portfolio-verification.md) · [Recovery rehearsal](public-projects/quality-operations-hub/docs/recovery-rehearsal.md) |
+| Engineering practice | [GitHub Actions, regression tests and reproducibility](docs/portfolio-verification.md) · [Recovery rehearsal](https://github.com/mahdi-gholampour/Quality-Operations-Hub/blob/aedd6b06ce071bdccefef208c99005636417b9fd/docs/recovery-rehearsal.md) |
 
 [![Portfolio engineering quality](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/workflows/portfolio-quality.yml/badge.svg?branch=main)](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/workflows/portfolio-quality.yml)
 
