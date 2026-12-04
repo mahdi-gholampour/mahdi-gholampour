@@ -28,6 +28,32 @@ class ServiceTests(DatabaseCase):
         self.assertEqual(sum(d["counts"].values()),10)
         self.assertEqual(sum(d["teams"].values()),7)
 
+    def test_process_insights_seed_and_repeated_reopens(self):
+        first=s.process_insights(self.conn)
+        self.assertEqual(first["unassigned_active"],{"numerator":2,"denominator":7,"percent":28.6})
+        self.assertEqual(first["reopened_cases"],{"numerator":0,"denominator":3,"percent":0.0})
+        self.assertEqual(sum(r["active"] for r in first["areas"]),7)
+        self.assertEqual(sum(r["high_priority"] for r in first["areas"]),4)
+        self.assertEqual(first["reopen_events"],0)
+        s.transition(self.conn,2,2,4,"investigating","First recheck")
+        s.transition(self.conn,2,2,5,"resolved","Correction reviewed")
+        s.transition(self.conn,2,2,6,"investigating","Second recheck")
+        result=s.process_insights(self.conn)
+        self.assertEqual(result["reopened_cases"],{"numerator":1,"denominator":3,"percent":33.3})
+        self.assertEqual(result["reopen_events"],2)
+        self.assertEqual(result["active"],8)
+
+    def test_process_insights_empty_database(self):
+        empty=self.path.with_name("empty.sqlite3")
+        initialize(empty)
+        with connection(empty) as conn:
+            result=s.process_insights(conn)
+        self.assertEqual(result["areas"],[])
+        self.assertEqual(result["active"],0)
+        self.assertIsNone(result["unassigned_active"]["percent"])
+        self.assertIsNone(result["reopened_cases"]["percent"])
+        self.assertEqual(result["reopen_events"],0)
+
     def test_create_manual_advice_never_assigns(self):
         iid=self.create()
         r=s.incident(self.conn,iid)

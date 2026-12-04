@@ -134,6 +134,20 @@ class WebTests(DatabaseCase):
         self.assertEqual(len(r.data.decode().splitlines()),3)
         self.assertIn("attachment",r.headers["Content-Disposition"])
 
+    def test_process_insights_authentication_and_rendering(self):
+        self.assertEqual(self.client.get("/process-insights").status_code,303)
+        self.assertEqual(self.client.get("/api/process-insights").status_code,401)
+        self.login()
+        response=self.client.get("/process-insights")
+        self.assertEqual(response.status_code,200)
+        self.assertIn(b"Active backlog by area",response.data)
+        self.assertIn(b"2 / 7",response.data)
+        result=self.client.get("/api/process-insights")
+        self.assertEqual(result.status_code,200)
+        self.assertEqual(result.json["schema_version"],1)
+        self.assertEqual(result.json["reopened_cases"]["denominator"],3)
+        self.assertNotIn("password_hash",json.dumps(result.json))
+
     def test_invalid_query_and_missing_record(self):
         self.login()
         self.assertEqual(self.client.get("/?page=-1").status_code,400)

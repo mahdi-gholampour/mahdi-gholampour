@@ -225,6 +225,18 @@ def create_app(database, *, secret_key):
         return Response(service.csv_export(rows),mimetype="text/csv",
                         headers={"Content-Disposition":"attachment; filename=quality-incidents.csv"})
 
+    @app.get("/process-insights")
+    def process_view():
+        with snapshot(db()):
+            insights=service.process_insights(db())
+        return render_template("process.html",insights=insights)
+
+    @app.get("/api/process-insights")
+    def process_api():
+        with snapshot(db()):
+            insights=service.process_insights(db())
+        return jsonify(schema_version=1,**insights)
+
     @app.get("/api/incidents/<int:iid>")
     def incident_api(iid):
         with snapshot(db()):

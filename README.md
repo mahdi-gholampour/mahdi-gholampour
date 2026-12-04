@@ -14,9 +14,11 @@ I am a computer engineering graduate from Shahrekord University interested in co
 
 A simulated steel image becomes a structured inspection record and, when review is needed, a human-owned quality incident. The local workflow connects visual evidence, validation, SQLite, role-based actions and an audit trail. It is a small example of how digitalization connects a technical observation to a business process.
 
-[![Actual local Quality Operations Hub dashboard](public-projects/quality-operations-hub/evidence/dashboard.jpg)](docs/inspection-to-incident.md)
+[![Actual generated inspection outcomes: clean, flagged, and uninspectable](docs/evidence/reviewer-preview.png)](docs/reviewer-guide.md)
 
-[**Follow the case study**](docs/inspection-to-incident.md) · [Inspect the application](public-projects/quality-operations-hub/README.md) · [Architecture & database](public-projects/quality-operations-hub/docs/design.md)
+*Three executed synthetic cases: no incident, human-reviewed closure, and an open image-quality review.*
+
+[**Follow the case study**](docs/inspection-to-incident.md) · [Inspect the application](public-projects/quality-operations-hub/README.md) · [Architecture & database](public-projects/quality-operations-hub/docs/design.md) · [Actual application screenshot](public-projects/quality-operations-hub/evidence/dashboard.jpg)
 
 ### 02 / Computer vision — evidence before decisions
 

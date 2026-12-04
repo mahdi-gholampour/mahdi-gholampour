@@ -8,6 +8,10 @@ The portfolio explores a common industrial digitalization problem: turning a mac
 
 ## Inspect without installing
 
+[![Three actual synthetic inspection outcomes](evidence/reviewer-preview.png)](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/runs/47236693570)
+
+Recorded from [successful CI run 47236693570](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/runs/47236693570) at commit `3ca3e988a964a85f909da42bd8340dbb8dcc3967`. Preview SHA-256: `462e2b98986494ecb99500ba3b037ea5d4ec60055b7a78f88c3e419868d3afe3`. The fixed image is an historical capture; reproduce the report to see current results.
+
 - [Actual quality-dashboard capture](../public-projects/quality-operations-hub/evidence/dashboard.jpg)
 - [Recorded steel inspection evaluation and failure analysis](../public-projects/steel-surface-inspection-lab/evidence/README.md)
 - [Inspection-to-incident walkthrough](inspection-to-incident.md)

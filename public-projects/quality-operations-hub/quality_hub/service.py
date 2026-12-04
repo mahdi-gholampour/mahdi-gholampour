@@ -200,6 +200,35 @@ def dashboard(conn):
             "high":high,"total":sum(counts.values()),"resolved":counts["resolved"],"closed":counts["closed"]}
 
 
+def process_insights(conn):
+    """Describe the recorded incident process, not factory throughput or SLA."""
+    areas = [dict(r) for r in conn.execute(
+        "SELECT area,count(*) AS active,"
+        "sum(CASE WHEN team IS NULL THEN 1 ELSE 0 END) AS unassigned,"
+        "sum(CASE WHEN priority='high' THEN 1 ELSE 0 END) AS high_priority "
+        "FROM incidents WHERE status IN ('open','investigating') "
+        "GROUP BY area ORDER BY active DESC,area"
+    )]
+    active = sum(row["active"] for row in areas)
+    unassigned = sum(row["unassigned"] for row in areas)
+    high = sum(row["high_priority"] for row in areas)
+    cohort = conn.execute(
+        "SELECT count(DISTINCT CASE WHEN new_value='resolved' THEN incident_id END),"
+        "count(DISTINCT CASE WHEN old_value='resolved' AND new_value='investigating' THEN incident_id END),"
+        "count(CASE WHEN old_value='resolved' AND new_value='investigating' THEN 1 END) "
+        "FROM events WHERE kind='transition'"
+    ).fetchone()
+    def fraction(n, d):
+        return {"numerator": n, "denominator": d, "percent": round(100*n/d,1) if d else None}
+    return {
+        "active": active, "high_priority_active": high,
+        "unassigned_active": fraction(unassigned, active),
+        "reopened_cases": fraction(cohort[1], cohort[0]),
+        "reopen_events": cohort[2], "areas": areas,
+        "scope": "All recorded local incidents and their retained event history; not a time-window KPI."
+    }
+
+
 def csv_export(rows):
     fields=("id","title","area","asset","batch","priority","team","status","source","version","created_at","updated_at")
     buffer=io.StringIO(newline="")

@@ -8,7 +8,7 @@ A local quality-incident management system that connects inspection evidence to 
 
 This is a new AI-assisted engineering extension for the portfolio. All accounts, assets and batches are fictional. No original private industrial code, data, weights, images or customer records are included.
 
-**63/63 tests on Python 3.12 and 3.13 · 7 real Chromium workflow checks · 3 relational entities · 2 role levels · 2 fixed routing evaluation suites**
+**Recorded baseline: 63/63 tests on Python 3.12 and 3.13 · 7 real Chromium workflow checks · 3 relational entities · 2 role levels · 2 fixed routing evaluation suites**
 
 [Actual UI evidence](evidence/README.md) · [Verified CI](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/runs/47211941008) · [Design / ERD](docs/design.md) · [Service source](quality_hub/service.py) · [Tests](tests)
 
@@ -34,6 +34,7 @@ Use an operator account to record a fictional observation. Open its detail page 
 - Human-owned lifecycle; machine-learning routing suggests one of four teams or abstains without assigning responsibility.
 - Responsive, server-rendered dashboard, incident forms, evidence detail, search, filters, pagination, filtered CSV and authenticated JSON.
 - Separate model training/evaluation fixtures; domain, HTTP, CLI and browser verification.
+- Read-only process insights: current unassigned backlog, active/high-priority counts by area and a distinct-case reopened cohort derived from audit events. Authenticated HTML and JSON; zero denominators are not presented as zero rates.
 
 ## Quick start
 

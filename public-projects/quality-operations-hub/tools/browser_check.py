@@ -135,6 +135,15 @@ def run(output):
                 dimensions(page)
                 expect(page.get_by_role("heading",name="Inspection evidence")).to_be_visible()
                 checks.append("390px mobile dashboard and detail without page overflow")
+                page.goto(url+"/process-insights")
+                dimensions(page)
+                expect(page.get_by_role("heading",name="Active backlog by area")).to_be_visible()
+                data=page.request.get(url+"/api/process-insights").json()
+                assert data["active"]==7 and data["reopened_cases"]["denominator"]==4,data
+                page.set_viewport_size({"width":1440,"height":1080})
+                dimensions(page)
+                page.screenshot(path=str(output/"process-insights.jpg"),type="jpeg",quality=76,full_page=True)
+                checks.append("authenticated process insights, historical cohort and responsive backlog")
                 assert not errors,errors
                 context.close()
                 browser.close()

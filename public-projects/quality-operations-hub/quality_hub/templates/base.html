@@ -15,6 +15,7 @@
     <div class="workspace">WORKSPACE<span>Steel operations lab</span><small>Synthetic demonstration</small></div>
     <nav aria-label="Main navigation">
       <a {% if request.endpoint=='overview' %}aria-current="page"{% endif %} href="{{ url_for('overview') }}"><span class="nav-symbol">▦</span> Overview</a>
+      <a {% if request.endpoint=='process_view' %}aria-current="page"{% endif %} href="{{ url_for('process_view') }}"><span class="nav-symbol">≡</span> Process insights</a>
       <a {% if request.endpoint=='new_incident' %}aria-current="page"{% endif %} href="{{ url_for('new_incident') }}"><span class="nav-symbol">＋</span> Record incident</a>
       <a {% if request.endpoint=='import_report' %}aria-current="page"{% endif %} href="{{ url_for('import_report') }}"><span class="nav-symbol">⇥</span> Import inspection</a>
     </nav>
