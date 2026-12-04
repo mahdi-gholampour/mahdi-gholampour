@@ -1,0 +1,46 @@
+{
+  "parent_commit": "c7db8871e65dd7067f22ff9fab184eb99ce8c56f",
+  "workflow_run_id": 47337057808,
+  "embedded_job_id": 145055019845,
+  "standalone_job_id": 145055019918,
+  "embedded_artifact_id": 15842272613,
+  "standalone_artifact_id": 15841264353,
+  "projects": [
+    {
+      "repository": "mahdi-gholampour/Quality-Operations-Hub",
+      "source_commit": "aedd6b06ce071bdccefef208c99005636417b9fd",
+      "matched_files": 37
+    },
+    {
+      "repository": "mahdi-gholampour/Steel-Surface-Inspection-Lab",
+      "source_commit": "608b7af196db3d2869bd2918a5fe3394134e3659",
+      "matched_files": 15
+    },
+    {
+      "repository": "mahdi-gholampour/Retail-Observation-Analytics",
+      "source_commit": "3f6ef2a5664fde9dc0d3c014be6643757715cf8d",
+      "matched_files": 9
+    }
+  ],
+  "matched_files": 61,
+  "review_manifest": {
+    "files_per_bundle": 23,
+    "all_sha256_entries_verified": true,
+    "byte_identical_files": 22,
+    "only_difference": "review.json: sample_source_commits",
+    "integration_retail_and_recovery_payloads_equal": true
+  },
+  "checks": {
+    "clean_no_incident": true,
+    "blank_open_image_quality_review": true,
+    "flagged_incident_closed_after_five_events": true,
+    "duplicate_import_no_extra_incident": true,
+    "operator_assignment_http_status": 403,
+    "stale_update_http_status": 409,
+    "recovery_snapshot_events": 30,
+    "recovered_events_after_authorized_write": 31,
+    "retail_retained": 4,
+    "retail_review_required": 3
+  },
+  "scope": "Actual local synthetic cross-repository CI baseline on specified commits; not industrial accuracy, deployment or individual proficiency. Later documentation-only revisions use separately verified pins."
+}

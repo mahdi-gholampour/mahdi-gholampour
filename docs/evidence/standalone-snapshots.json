@@ -4,7 +4,7 @@
     {
       "slug": "quality-operations-hub",
       "repository": "mahdi-gholampour/Quality-Operations-Hub",
-      "commit": "aedd6b06ce071bdccefef208c99005636417b9fd",
+      "commit": "8d9bfb7f7c23987f38c126962c3af861c8041c31",
       "path_prefixes": [
         "quality_hub/",
         "data/",
@@ -23,7 +23,7 @@
     {
       "slug": "steel-surface-inspection-lab",
       "repository": "mahdi-gholampour/Steel-Surface-Inspection-Lab",
-      "commit": "608b7af196db3d2869bd2918a5fe3394134e3659",
+      "commit": "e38a24bf3011bbba0f1b4d5fbdef515230daf5f2",
       "path_prefixes": [
         "steel_inspection/",
         "tests/"
@@ -40,7 +40,7 @@
     {
       "slug": "retail-observation-analytics",
       "repository": "mahdi-gholampour/Retail-Observation-Analytics",
-      "commit": "3f6ef2a5664fde9dc0d3c014be6643757715cf8d",
+      "commit": "0c30704c97a9beee235e1627fd932907a9c6efde",
       "path_prefixes": [
         "inventory_analytics/",
         "tests/",

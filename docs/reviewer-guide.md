@@ -10,20 +10,20 @@ The portfolio explores a common industrial digitalization problem: turning a mac
 
 | Independent repository | Start here | Verification |
 | --- | --- | --- |
-| [Quality Operations Hub](https://github.com/mahdi-gholampour/Quality-Operations-Hub) | [Case study](https://github.com/mahdi-gholampour/Quality-Operations-Hub/blob/aedd6b06ce071bdccefef208c99005636417b9fd/docs/case-study.md) | [73 tests, 9 browser scenarios](https://github.com/mahdi-gholampour/Quality-Operations-Hub/blob/aedd6b06ce071bdccefef208c99005636417b9fd/evidence/standalone-verification.json) |
-| [Steel Surface Inspection Lab](https://github.com/mahdi-gholampour/Steel-Surface-Inspection-Lab) | [Case study](https://github.com/mahdi-gholampour/Steel-Surface-Inspection-Lab/blob/608b7af196db3d2869bd2918a5fe3394134e3659/docs/case-study.md) | [37 tests, two benchmarks](https://github.com/mahdi-gholampour/Steel-Surface-Inspection-Lab/blob/608b7af196db3d2869bd2918a5fe3394134e3659/evidence/standalone-verification.json) |
-| [Retail Observation Analytics](https://github.com/mahdi-gholampour/Retail-Observation-Analytics) | [Case study](https://github.com/mahdi-gholampour/Retail-Observation-Analytics/blob/3f6ef2a5664fde9dc0d3c014be6643757715cf8d/docs/case-study.md) | [29 tests, JSON/CSV outputs](https://github.com/mahdi-gholampour/Retail-Observation-Analytics/blob/3f6ef2a5664fde9dc0d3c014be6643757715cf8d/evidence/standalone-verification.json) |
+| [Quality Operations Hub](https://github.com/mahdi-gholampour/Quality-Operations-Hub) | [Case study](https://github.com/mahdi-gholampour/Quality-Operations-Hub/blob/8d9bfb7f7c23987f38c126962c3af861c8041c31/docs/case-study.md) | [73 tests, 9 browser scenarios](https://github.com/mahdi-gholampour/Quality-Operations-Hub/blob/8d9bfb7f7c23987f38c126962c3af861c8041c31/evidence/standalone-verification.json) |
+| [Steel Surface Inspection Lab](https://github.com/mahdi-gholampour/Steel-Surface-Inspection-Lab) | [Case study](https://github.com/mahdi-gholampour/Steel-Surface-Inspection-Lab/blob/e38a24bf3011bbba0f1b4d5fbdef515230daf5f2/docs/case-study.md) | [37 tests, two benchmarks](https://github.com/mahdi-gholampour/Steel-Surface-Inspection-Lab/blob/e38a24bf3011bbba0f1b4d5fbdef515230daf5f2/evidence/standalone-verification.json) |
+| [Retail Observation Analytics](https://github.com/mahdi-gholampour/Retail-Observation-Analytics) | [Case study](https://github.com/mahdi-gholampour/Retail-Observation-Analytics/blob/0c30704c97a9beee235e1627fd932907a9c6efde/docs/case-study.md) | [29 tests, JSON/CSV outputs](https://github.com/mahdi-gholampour/Retail-Observation-Analytics/blob/0c30704c97a9beee235e1627fd932907a9c6efde/evidence/standalone-verification.json) |
 
-All three also remain as integrated snapshots below for a single-checkout reproduction. The portfolio CI separately checks pinned independent repository snapshots and exercises the connected review with their source.
+All three also remain as integrated snapshots below for a single-checkout reproduction. The portfolio CI separately checks pinned independent repository snapshots and exercises the connected review with their source. [Actual cross-repository execution](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/runs/47337057808) · [Recorded artifact comparison](evidence/connected-standalone-baseline.json).
 
 [![Three actual synthetic inspection outcomes](evidence/reviewer-preview.png)](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/runs/47236693570)
 
 Recorded from [successful CI run 47236693570](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/runs/47236693570) at commit `3ca3e988a964a85f909da42bd8340dbb8dcc3967`. Preview SHA-256: `462e2b98986494ecb99500ba3b037ea5d4ec60055b7a78f88c3e419868d3afe3`. The fixed image is an historical capture; reproduce the report to see current results.
 
-- [Actual quality-dashboard capture](https://github.com/mahdi-gholampour/Quality-Operations-Hub/blob/aedd6b06ce071bdccefef208c99005636417b9fd/evidence/dashboard.jpg) · [Process insights desktop](https://github.com/mahdi-gholampour/Quality-Operations-Hub/blob/aedd6b06ce071bdccefef208c99005636417b9fd/evidence/process-insights.jpg) · [Mobile](https://github.com/mahdi-gholampour/Quality-Operations-Hub/blob/aedd6b06ce071bdccefef208c99005636417b9fd/evidence/process-mobile.jpg)
-- [Recorded steel inspection evaluation and failure analysis](https://github.com/mahdi-gholampour/Steel-Surface-Inspection-Lab/blob/608b7af196db3d2869bd2918a5fe3394134e3659/evidence/README.md)
+- [Actual quality-dashboard capture](https://github.com/mahdi-gholampour/Quality-Operations-Hub/blob/8d9bfb7f7c23987f38c126962c3af861c8041c31/evidence/dashboard.jpg) · [Process insights desktop](https://github.com/mahdi-gholampour/Quality-Operations-Hub/blob/8d9bfb7f7c23987f38c126962c3af861c8041c31/evidence/process-insights.jpg) · [Mobile](https://github.com/mahdi-gholampour/Quality-Operations-Hub/blob/8d9bfb7f7c23987f38c126962c3af861c8041c31/evidence/process-mobile.jpg)
+- [Recorded steel inspection evaluation and failure analysis](https://github.com/mahdi-gholampour/Steel-Surface-Inspection-Lab/blob/e38a24bf3011bbba0f1b4d5fbdef515230daf5f2/evidence/README.md)
 - [Inspection-to-incident walkthrough](inspection-to-incident.md)
-- [Retail JSON output](https://github.com/mahdi-gholampour/Retail-Observation-Analytics/blob/3f6ef2a5664fde9dc0d3c014be6643757715cf8d/examples/expected-report.json)
+- [Retail JSON output](https://github.com/mahdi-gholampour/Retail-Observation-Analytics/blob/0c30704c97a9beee235e1627fd932907a9c6efde/examples/expected-report.json)
 
 ## Reproduce the connected review
 
@@ -43,14 +43,14 @@ The integration checks distinguish a non-flagged image (no incident), a flagged 
 
 ## Technical review
 
-The connected bundle also includes a fictional [service recovery rehearsal](https://github.com/mahdi-gholampour/Quality-Operations-Hub/blob/aedd6b06ce071bdccefef208c99005636417b9fd/docs/recovery-rehearsal.md): point-in-time snapshot, integrity checks, restored access and an authorized transition. It exports only aggregate JSON.
+The connected bundle also includes a fictional [service recovery rehearsal](https://github.com/mahdi-gholampour/Quality-Operations-Hub/blob/8d9bfb7f7c23987f38c126962c3af861c8041c31/docs/recovery-rehearsal.md): point-in-time snapshot, integrity checks, restored access and an authorized transition. It exports only aggregate JSON.
 
 | What to inspect | Evidence |
 | --- | --- |
-| Inspection scoring and quality guard | [Detector](https://github.com/mahdi-gholampour/Steel-Surface-Inspection-Lab/blob/608b7af196db3d2869bd2918a5fe3394134e3659/steel_inspection/detector.py) |
-| Structured record import and validation | [Input contract](https://github.com/mahdi-gholampour/Quality-Operations-Hub/blob/aedd6b06ce071bdccefef208c99005636417b9fd/quality_hub/contracts.py) |
-| Transactional workflow and audit trail | [Service](https://github.com/mahdi-gholampour/Quality-Operations-Hub/blob/aedd6b06ce071bdccefef208c99005636417b9fd/quality_hub/service.py) |
-| Data validation and business logic | [Analytics core](https://github.com/mahdi-gholampour/Retail-Observation-Analytics/blob/3f6ef2a5664fde9dc0d3c014be6643757715cf8d/inventory_analytics/core.py) |
+| Inspection scoring and quality guard | [Detector](https://github.com/mahdi-gholampour/Steel-Surface-Inspection-Lab/blob/e38a24bf3011bbba0f1b4d5fbdef515230daf5f2/steel_inspection/detector.py) |
+| Structured record import and validation | [Input contract](https://github.com/mahdi-gholampour/Quality-Operations-Hub/blob/8d9bfb7f7c23987f38c126962c3af861c8041c31/quality_hub/contracts.py) |
+| Transactional workflow and audit trail | [Service](https://github.com/mahdi-gholampour/Quality-Operations-Hub/blob/8d9bfb7f7c23987f38c126962c3af861c8041c31/quality_hub/service.py) |
+| Data validation and business logic | [Analytics core](https://github.com/mahdi-gholampour/Retail-Observation-Analytics/blob/0c30704c97a9beee235e1627fd932907a9c6efde/inventory_analytics/core.py) |
 | Cross-application acceptance checks | [Integration script](../tools/check_integration.py) |
 | Reproduction, reports and limits | [Engineering standard](engineering-standard.md) |
 

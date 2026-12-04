@@ -20,7 +20,7 @@ The illustration summarizes an older fictional private-module fixture, not the c
 
 ## Public runnable extension
 
-[Retail Observation Analytics](https://github.com/mahdi-gholampour/Retail-Observation-Analytics) provides a separately engineered, AI-assisted implementation of detection-record validation, traceable filtering and reference inventory review. It includes a reproducible synthetic fixture, JSON and CSV reports, and 29 tests verified on Python 3.11 and 3.12 in [independent GitHub Actions](https://github.com/mahdi-gholampour/Retail-Observation-Analytics/actions/runs/47335108313). No private detector, original data or model assets are distributed.
+[Retail Observation Analytics](https://github.com/mahdi-gholampour/Retail-Observation-Analytics) provides a separately engineered, AI-assisted implementation of detection-record validation, traceable filtering and reference inventory review. It includes a reproducible synthetic fixture, JSON and CSV reports, and 29 tests verified on Python 3.11 and 3.12 in [independent GitHub Actions](https://github.com/mahdi-gholampour/Retail-Observation-Analytics/actions/runs/47337634131). No private detector, original data or model assets are distributed.
 
 ## Relevance
 Data preparation and business-rule integration for retail process improvement. Original research source and training assets remain private.

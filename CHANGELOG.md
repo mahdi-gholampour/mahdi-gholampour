@@ -42,3 +42,5 @@ The private research repositories are not part of this public baseline. This cha
 - Connect all three public repositories, their quick starts, design decisions, case studies and verified source-specific results throughout the reviewer-facing pages.
 - Keep integrated copies for single-checkout reproducibility; check parity of pinned independent source/test/fixture snapshots and execute the connected review directly from those checkouts.
 - Clarify historical private retail fixture versus current public fixture. No new research disclosure, deployment, license or additional project claim.
+
+- Record the actual first cross-repository result and artifact equality (22/23 files byte-identical; only source commit metadata differs), then advance the pinned checkouts to the three CI-verified documentation-only revisions.

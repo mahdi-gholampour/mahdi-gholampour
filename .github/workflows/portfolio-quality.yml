@@ -75,19 +75,19 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: mahdi-gholampour/Quality-Operations-Hub
-          ref: aedd6b06ce071bdccefef208c99005636417b9fd
+          ref: 8d9bfb7f7c23987f38c126962c3af861c8041c31
           path: outputs/standalone/quality-operations-hub
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: mahdi-gholampour/Steel-Surface-Inspection-Lab
-          ref: 608b7af196db3d2869bd2918a5fe3394134e3659
+          ref: e38a24bf3011bbba0f1b4d5fbdef515230daf5f2
           path: outputs/standalone/steel-surface-inspection-lab
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: mahdi-gholampour/Retail-Observation-Analytics
-          ref: 3f6ef2a5664fde9dc0d3c014be6643757715cf8d
+          ref: 0c30704c97a9beee235e1627fd932907a9c6efde
           path: outputs/standalone/retail-observation-analytics
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
