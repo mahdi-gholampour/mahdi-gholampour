@@ -24,7 +24,9 @@ def main():
         document = (ROOT / path).read_text(encoding="utf-8")
         # Fenced code can contain illustrative Markdown; do not treat it as a link.
         document = re.sub(r"(?ms)^ *\x60{3,}.*?^ *\x60{3,}[^\n]*", "", document)
-        for link in re.findall(r"\]\(([^)\s]+)\)", document):
+        links_in_doc = re.findall(r"\]\(([^)\s]+)\)", document)
+        links_in_doc += re.findall(r'<(?:a|img)\b[^>]*?\b(?:href|src)="([^"]+)"', document, re.I)
+        for link in links_in_doc:
             if re.match(r"[a-zA-Z][a-zA-Z0-9+.-]*:|#|//", link):
                 continue
             target = ((ROOT / path).parent / unquote(link.split("#", 1)[0])).resolve()

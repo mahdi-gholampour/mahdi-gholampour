@@ -25,3 +25,10 @@
 - Add a temporary fictional service recovery rehearsal with snapshot consistency, restored authentication, authorized lifecycle continuation and explicit recovery-point limitations.
 
 The private research repositories are not part of this public baseline. This changelog describes portfolio changes, not a released industrial product. See the [engineering standard](docs/engineering-standard.md) for reproduction and scope.
+
+## Profile visual review
+
+- Reduce banner height and put industrial digital transformation at the center of the professional identity.
+- Lead with an actual application capture; show the three connected inspection outcomes under the vision lab and an actual retail report excerpt.
+- Separate technical focus from research and background; keep source-specific results and limitations explicit.
+- Check local HTML image/link targets as well as Markdown links.
