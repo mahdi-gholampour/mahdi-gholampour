@@ -44,3 +44,9 @@ The private research repositories are not part of this public baseline. This cha
 - Clarify historical private retail fixture versus current public fixture. No new research disclosure, deployment, license or additional project claim.
 
 - Record the actual first cross-repository result and artifact equality (22/23 files byte-identical; only source commit metadata differs), then advance the pinned checkouts to the three CI-verified documentation-only revisions.
+
+## Employer-facing project discovery
+
+- Lead with the original industrial research, document-intelligence, applied AI and software case studies rather than three later public extensions.
+- Expose all ten existing case studies directly from Overview and the project directory; preserve the distinction between original work and public AI-assisted examples, and link independently runnable source and actual recorded output.
+- Correct ensemble-result provenance and retain existing software, workflows, visibility and historical metrics unchanged.

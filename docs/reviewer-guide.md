@@ -1,8 +1,10 @@
 # Review the portfolio
 
-[Profile](../README.md) · [Public samples](../public-projects/README.md) · [Verification](portfolio-verification.md)
+[Profile](../README.md) · [Original project case studies](../portfolio/README.md) · [Public samples](../public-projects/README.md) · [Verification](portfolio-verification.md)
 
 ## 30-second overview
+
+For research and earlier academic/software work, start with the [complete project directory](../portfolio/README.md). This guide specifically covers the separate public runnable engineering examples.
 
 The portfolio explores a common industrial digitalization problem: turning a machine observation into a traceable, human-owned operational decision. The public steel lab and quality workflow are connected through a versioned JSON record; the retail analytics sample demonstrates the same discipline with a different business process. All three are local AI-assisted demonstrations with synthetic inputs.
 
