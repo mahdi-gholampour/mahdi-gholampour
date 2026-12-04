@@ -8,6 +8,7 @@ import base64
 import hashlib
 from html import escape
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -18,7 +19,8 @@ from check_integration import main as integration
 from quality_hub.recovery import rehearse
 
 ROOT = Path(__file__).resolve().parents[1]
-RETAIL = ROOT / "public-projects/retail-observation-analytics"
+SAMPLES_ROOT = Path(os.environ.get("PORTFOLIO_SAMPLES_ROOT", ROOT / "public-projects")).resolve()
+RETAIL = SAMPLES_ROOT / "retail-observation-analytics"
 
 
 def write_json(path, data):
@@ -148,7 +150,9 @@ def main():
     write_json(output / "integration.json", result)
     write_html(output, result, retail, recovery, commit)
     preview(output, result)
-    summary = {"commit": commit, "integration": result, "retail_summary": retail["summary"], "recovery": recovery,
+    sources = {slug: subprocess.check_output(["git", "-C", str(SAMPLES_ROOT / slug), "rev-parse", "HEAD"], text=True).strip()
+               for slug in ("quality-operations-hub", "steel-surface-inspection-lab", "retail-observation-analytics")}
+    summary = {"commit": commit, "sample_source_commits": sources, "integration": result, "retail_summary": retail["summary"], "recovery": recovery,
                "preview_sha256": hashlib.sha256((output / "preview.png").read_bytes()).hexdigest(),
                "scope": "Synthetic local execution only. No private research assets."}
     write_json(output / "review.json", summary)

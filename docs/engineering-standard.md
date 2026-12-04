@@ -13,6 +13,10 @@ This is a reviewable portfolio, not a production software distribution. The thre
 
 [Recorded verification, coverage and dependency remediation](portfolio-verification.md).
 
+## Independent repositories and integration snapshots
+
+The three public standalone projects are linked in the [project directory](../public-projects/README.md). The connected review also runs against exact independent commit checkouts in CI. The [snapshot manifest](evidence/standalone-snapshots.json) records the source revisions and comparison scope. The parity checker compares tracked path sets and bytes, refuses unexpected revisions and symlinks, and reports aggregate counts. Repository-specific documentation and historical image provenance are intentionally separate. To advance a standalone revision, review its CI, synchronize the integrated runtime/fixture scope, update the manifest and the pinned checkout refs together, and run the connected review again. This is a pinned-snapshot check, not automatic synchronization with moving main branches.
+
 ## Reproduction
 
 From the repository root, create a fresh virtual environment for each sample:

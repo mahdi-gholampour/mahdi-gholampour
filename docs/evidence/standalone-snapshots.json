@@ -1,0 +1,54 @@
+{
+  "scope": "Pinned public application/test/runtime/fixture snapshots; no automatic main-branch synchronization.",
+  "projects": [
+    {
+      "slug": "quality-operations-hub",
+      "repository": "mahdi-gholampour/Quality-Operations-Hub",
+      "commit": "aedd6b06ce071bdccefef208c99005636417b9fd",
+      "path_prefixes": [
+        "quality_hub/",
+        "data/",
+        "examples/",
+        "tests/"
+      ],
+      "files": [
+        "requirements.txt",
+        "requirements-browser.txt",
+        "tools/browser_check.py",
+        "tools/check_routing.py",
+        "evidence/routing-reference.json",
+        "evidence/routing-challenge-results.json"
+      ]
+    },
+    {
+      "slug": "steel-surface-inspection-lab",
+      "repository": "mahdi-gholampour/Steel-Surface-Inspection-Lab",
+      "commit": "608b7af196db3d2869bd2918a5fe3394134e3659",
+      "path_prefixes": [
+        "steel_inspection/",
+        "tests/"
+      ],
+      "files": [
+        "requirements.txt",
+        "tools/check_benchmark.py",
+        "tools/check_reference.py",
+        "evidence/v1-summary.json",
+        "evidence/v2-summary.json",
+        "evidence/example-inspection.json"
+      ]
+    },
+    {
+      "slug": "retail-observation-analytics",
+      "repository": "mahdi-gholampour/Retail-Observation-Analytics",
+      "commit": "3f6ef2a5664fde9dc0d3c014be6643757715cf8d",
+      "path_prefixes": [
+        "inventory_analytics/",
+        "tests/",
+        "examples/"
+      ],
+      "files": [
+        "requirements.txt"
+      ]
+    }
+  ]
+}

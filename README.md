@@ -8,7 +8,7 @@ Computer engineering graduate from **Shahrekord University**. My interests cente
 
 ## Selected engineering projects
 
-[Quality Operations Hub](https://github.com/mahdi-gholampour/Quality-Operations-Hub) · [Steel Surface Inspection Lab](public-projects/steel-surface-inspection-lab/README.md) · [Retail Observation Analytics](public-projects/retail-observation-analytics/README.md)
+[Quality Operations Hub](https://github.com/mahdi-gholampour/Quality-Operations-Hub) · [Steel Surface Inspection Lab](https://github.com/mahdi-gholampour/Steel-Surface-Inspection-Lab) · [Retail Observation Analytics](https://github.com/mahdi-gholampour/Retail-Observation-Analytics)
 
 [Connected industrial workflow](docs/inspection-to-incident.md) · [Reproduce the full portfolio](docs/reviewer-guide.md)
 
@@ -18,25 +18,25 @@ Computer engineering graduate from **Shahrekord University**. My interests cente
 
 A local quality-management application that turns inspection records into assigned incidents, auditable decisions and actionable process insights. It includes access control, duplicate prevention, version conflicts and a recovery rehearsal.
 
-<a href="public-projects/quality-operations-hub/evidence/dashboard.jpg"><img src="public-projects/quality-operations-hub/evidence/dashboard.jpg" width="650" alt="Actual Quality Operations Hub dashboard in Chromium, using fictional records"></a>
+<a href="https://github.com/mahdi-gholampour/Quality-Operations-Hub/blob/aedd6b06ce071bdccefef208c99005636417b9fd/evidence/dashboard.jpg"><img src="public-projects/quality-operations-hub/evidence/dashboard.jpg" width="650" alt="Actual Quality Operations Hub dashboard in Chromium, using fictional records"></a>
 
 [**Independent repository & quick start**](https://github.com/mahdi-gholampour/Quality-Operations-Hub) · [Architecture](https://github.com/mahdi-gholampour/Quality-Operations-Hub/blob/aedd6b06ce071bdccefef208c99005636417b9fd/docs/design.md) · [Process insights](https://github.com/mahdi-gholampour/Quality-Operations-Hub/blob/aedd6b06ce071bdccefef208c99005636417b9fd/evidence/process-insights.jpg) · [Connected case study](docs/inspection-to-incident.md)
 
 **73 software tests · 9 Chromium scenarios · 90.80% combined coverage** — [standalone verification](https://github.com/mahdi-gholampour/Quality-Operations-Hub/blob/aedd6b06ce071bdccefef208c99005636417b9fd/evidence/standalone-verification.json). Fictional local workspace; no factory deployment.
 
-### 02 · Steel Surface Inspection Lab
+### 02 · [Steel Surface Inspection Lab](https://github.com/mahdi-gholampour/Steel-Surface-Inspection-Lab)
 
 **Industrial computer vision | Python · NumPy · SciPy · Pillow**
 
 Compare three classical inspection approaches using separate synthetic calibration, test and stress sets. A quality screen distinguishes unusable images from inspectable frames.
 
-<a href="public-projects/steel-surface-inspection-lab/evidence/v2-gallery.png"><img src="docs/evidence/reviewer-preview.png" width="650" alt="Actual synthetic execution: no anomaly, flagged surface anomaly, and acquisition failure"></a>
+<a href="https://github.com/mahdi-gholampour/Steel-Surface-Inspection-Lab/blob/608b7af196db3d2869bd2918a5fe3394134e3659/evidence/v2-gallery.png"><img src="docs/evidence/reviewer-preview.png" width="650" alt="Actual synthetic execution: no anomaly, flagged surface anomaly, and acquisition failure"></a>
 
-[**Project & experiments**](public-projects/steel-surface-inspection-lab/README.md) · [Full evaluation and failure analysis](public-projects/steel-surface-inspection-lab/evidence/README.md) · [Detector code](public-projects/steel-surface-inspection-lab/steel_inspection/detector.py)
+[**Independent repository & experiments**](https://github.com/mahdi-gholampour/Steel-Surface-Inspection-Lab) · [Full evaluation and failure analysis](https://github.com/mahdi-gholampour/Steel-Surface-Inspection-Lab/blob/608b7af196db3d2869bd2918a5fe3394134e3659/evidence/README.md) · [Detector code](https://github.com/mahdi-gholampour/Steel-Surface-Inspection-Lab/blob/608b7af196db3d2869bd2918a5fe3394134e3659/steel_inspection/detector.py)
 
-**98.80% standard vs. 65.90% stress pixel IoU** for robust detrending on the generated V2 benchmark. Two blurred-scratch stress frames were missed. These are controlled synthetic results, not production accuracy.
+**37 tests · 96.18% combined coverage** — [standalone verification](https://github.com/mahdi-gholampour/Steel-Surface-Inspection-Lab/blob/608b7af196db3d2869bd2918a5fe3394134e3659/evidence/standalone-verification.json). **98.80% standard vs. 65.90% stress pixel IoU** for robust detrending on the generated V2 benchmark. Two blurred-scratch stress frames were missed. These are controlled synthetic results, not production accuracy.
 
-### 03 · Retail Observation Analytics
+### 03 · [Retail Observation Analytics](https://github.com/mahdi-gholampour/Retail-Observation-Analytics)
 
 **Data processing | Python · JSON · CSV**
 
@@ -46,19 +46,19 @@ Convert fictional detection records into auditable counts, same-product duplicat
 | :---: | :---: | :---: |
 | 6 | 4 | 3 |
 
-*Values from the recorded synthetic example, not measured stock.*
+*Values from the recorded synthetic example, not measured stock.* **29 tests · 99.21% combined coverage** — [standalone verification](https://github.com/mahdi-gholampour/Retail-Observation-Analytics/blob/3f6ef2a5664fde9dc0d3c014be6643757715cf8d/evidence/standalone-verification.json).
 
-[**Project & quick start**](public-projects/retail-observation-analytics/README.md) · [Actual JSON result](public-projects/retail-observation-analytics/examples/expected-report.json) · [CSV](public-projects/retail-observation-analytics/examples/expected-review.csv)
+[**Independent repository & quick start**](https://github.com/mahdi-gholampour/Retail-Observation-Analytics) · [Actual JSON result](https://github.com/mahdi-gholampour/Retail-Observation-Analytics/blob/3f6ef2a5664fde9dc0d3c014be6643757715cf8d/examples/expected-report.json) · [CSV](https://github.com/mahdi-gholampour/Retail-Observation-Analytics/blob/3f6ef2a5664fde9dc0d3c014be6643757715cf8d/examples/expected-review.csv)
 
-The three public samples are AI-assisted engineering demonstrations with synthetic inputs. They do not establish factory deployment or independent personal proficiency. Detailed limitations and reproduction steps are linked above. The parent repository retains the original integrated sample copies and executable cross-application review; the independent repository is a distribution of the same application, not an additional project.
+The three public samples are AI-assisted engineering demonstrations with synthetic inputs. They do not establish factory deployment or independent personal proficiency. Detailed limitations and reproduction steps are linked above. The parent repository retains the original integrated sample copies and executable cross-application review; the three independent repositories distribute the same applications, not additional projects. See [verified repository snapshots and integration](docs/portfolio-verification.md#independent-repositories-and-connected-review).
 
 ## Technical focus
 
 | Area | Technologies and inspectable evidence |
 | --- | --- |
 | Information systems | [Python, Flask, SQLite, SQL, state transitions](https://github.com/mahdi-gholampour/Quality-Operations-Hub/blob/aedd6b06ce071bdccefef208c99005636417b9fd/docs/design.md) |
-| Computer vision | [NumPy, SciPy, Pillow, calibration and evaluation](public-projects/steel-surface-inspection-lab/docs/protocol-v2.md) |
-| Data engineering | [JSON/CSV contracts, validation and business rules](public-projects/retail-observation-analytics/docs/design.md) |
+| Computer vision | [NumPy, SciPy, Pillow, calibration and evaluation](https://github.com/mahdi-gholampour/Steel-Surface-Inspection-Lab/blob/608b7af196db3d2869bd2918a5fe3394134e3659/docs/protocol-v2.md) |
+| Data engineering | [JSON/CSV contracts, validation and business rules](https://github.com/mahdi-gholampour/Retail-Observation-Analytics/blob/3f6ef2a5664fde9dc0d3c014be6643757715cf8d/docs/design.md) |
 | Engineering practice | [GitHub Actions, regression tests and reproducibility](docs/portfolio-verification.md) · [Recovery rehearsal](https://github.com/mahdi-gholampour/Quality-Operations-Hub/blob/aedd6b06ce071bdccefef208c99005636417b9fd/docs/recovery-rehearsal.md) |
 
 [![Portfolio engineering quality](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/workflows/portfolio-quality.yml/badge.svg?branch=main)](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/workflows/portfolio-quality.yml)

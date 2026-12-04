@@ -65,6 +65,53 @@ jobs:
         run: python tools/check_public_evidence.py
       - name: Check reachable public Git history for common credential patterns
         run: python tools/check_public_history.py
+  standalone-integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: mahdi-gholampour/Quality-Operations-Hub
+          ref: aedd6b06ce071bdccefef208c99005636417b9fd
+          path: outputs/standalone/quality-operations-hub
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: mahdi-gholampour/Steel-Surface-Inspection-Lab
+          ref: 608b7af196db3d2869bd2918a5fe3394134e3659
+          path: outputs/standalone/steel-surface-inspection-lab
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: mahdi-gholampour/Retail-Observation-Analytics
+          ref: 3f6ef2a5664fde9dc0d3c014be6643757715cf8d
+          path: outputs/standalone/retail-observation-analytics
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Verify pinned standalone source and fixture parity
+        run: python tools/check_standalone_snapshots.py --checkouts outputs/standalone --report outputs/standalone-parity.json
+      - name: Install runtime and execute connected standalone review
+        env:
+          PORTFOLIO_SAMPLES_ROOT: outputs/standalone
+        run: |
+          python -m venv "$RUNNER_TEMP/standalone-venv"
+          source "$RUNNER_TEMP/standalone-venv/bin/activate"
+          python -m pip install --no-deps -r outputs/standalone/steel-surface-inspection-lab/requirements.txt -r outputs/standalone/quality-operations-hub/requirements.txt
+          python -m pip check
+          python tools/review_portfolio.py --output outputs/standalone-review
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: standalone-connected-review
+          path: |
+            outputs/standalone-parity.json
+            outputs/standalone-review/
+          if-no-files-found: error
+          retention-days: 30
   dependency-audit:
     runs-on: ubuntu-24.04
     timeout-minutes: 8

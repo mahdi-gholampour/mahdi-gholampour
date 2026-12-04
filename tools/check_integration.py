@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 from shutil import copyfile
 import subprocess
@@ -10,8 +11,9 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-LAB = ROOT / "public-projects/steel-surface-inspection-lab"
-HUB = ROOT / "public-projects/quality-operations-hub"
+SAMPLES_ROOT = Path(os.environ.get("PORTFOLIO_SAMPLES_ROOT", ROOT / "public-projects")).resolve()
+LAB = SAMPLES_ROOT / "steel-surface-inspection-lab"
+HUB = SAMPLES_ROOT / "quality-operations-hub"
 sys.path[:0] = [str(LAB), str(HUB)]
 
 from PIL import Image

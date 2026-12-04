@@ -2,7 +2,7 @@
 
 **Research-stage industrial inspection · Computer vision · Evaluation**
 
-[Portfolio](README.md) · [Public inspection lab](../public-projects/steel-surface-inspection-lab/README.md) · [Connected information system](../public-projects/quality-operations-hub/README.md)
+[Portfolio](README.md) · [Public inspection lab](https://github.com/mahdi-gholampour/Steel-Surface-Inspection-Lab) · [Connected information system](https://github.com/mahdi-gholampour/Quality-Operations-Hub)
 
 ## 1. Engineering problem
 
@@ -21,9 +21,9 @@ The restricted research prototype explores image data quality, annotation review
 
 ## 3. Inspectable public evidence
 
-The [independent Steel Surface Inspection Lab](../public-projects/steel-surface-inspection-lab/README.md) implements a separate classical-vision baseline on procedural textures. Its two protocols compare global, local and detrended residual scoring, including weak contrast, blur and directional texture. The [actual generated gallery](../public-projects/steel-surface-inspection-lab/evidence/v2-gallery.png) and [full metrics and failure analysis](../public-projects/steel-surface-inspection-lab/evidence/README.md) are public. These are **not** original detector results or production photographs.
+The [independent Steel Surface Inspection Lab](https://github.com/mahdi-gholampour/Steel-Surface-Inspection-Lab) implements a separate classical-vision baseline on procedural textures. Its two protocols compare global, local and detrended residual scoring, including weak contrast, blur and directional texture. The [actual generated gallery](https://github.com/mahdi-gholampour/Steel-Surface-Inspection-Lab/blob/608b7af196db3d2869bd2918a5fe3394134e3659/evidence/v2-gallery.png) and [full metrics and failure analysis](https://github.com/mahdi-gholampour/Steel-Surface-Inspection-Lab/blob/608b7af196db3d2869bd2918a5fe3394134e3659/evidence/README.md) are public. These are **not** original detector results or production photographs.
 
-The [Quality Operations Hub](../public-projects/quality-operations-hub/README.md) consumes the public inspection record through a validated import boundary, preserves evidence and records a human-owned incident lifecycle. See its [actual application evidence](../public-projects/quality-operations-hub/evidence/README.md).
+The [Quality Operations Hub](https://github.com/mahdi-gholampour/Quality-Operations-Hub) consumes the public inspection record through a validated import boundary, preserves evidence and records a human-owned incident lifecycle. See its [actual application evidence](https://github.com/mahdi-gholampour/Quality-Operations-Hub/blob/aedd6b06ce071bdccefef208c99005636417b9fd/evidence/README.md).
 
 ## 4. Evaluation and next acceptance gate
 

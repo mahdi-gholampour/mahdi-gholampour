@@ -4,6 +4,18 @@
 
 This page describes verified public sample software, not the original restricted research or the project owner's individual proficiency. The three samples were developed with AI assistance, and every example is fictional or procedurally generated.
 
+## Independent repositories and connected review
+
+All three standalone repositories are public distributions of the existing synthetic samples. No original restricted research has been distributed.
+
+| Repository | Pinned independently verified snapshot | Recorded tests / combined coverage | Latest checked standalone CI |
+| --- | --- | --- | --- |
+| [Quality Operations Hub](https://github.com/mahdi-gholampour/Quality-Operations-Hub) | [aedd6b0](https://github.com/mahdi-gholampour/Quality-Operations-Hub/commit/aedd6b06ce071bdccefef208c99005636417b9fd) | [73 / 90.80%, nine browser checks](https://github.com/mahdi-gholampour/Quality-Operations-Hub/blob/aedd6b06ce071bdccefef208c99005636417b9fd/evidence/standalone-verification.json) | [Success](https://github.com/mahdi-gholampour/Quality-Operations-Hub/actions/runs/47330669225) |
+| [Steel Surface Inspection Lab](https://github.com/mahdi-gholampour/Steel-Surface-Inspection-Lab) | [608b7af](https://github.com/mahdi-gholampour/Steel-Surface-Inspection-Lab/commit/608b7af196db3d2869bd2918a5fe3394134e3659) | [37 / 96.18%, two benchmark regressions](https://github.com/mahdi-gholampour/Steel-Surface-Inspection-Lab/blob/608b7af196db3d2869bd2918a5fe3394134e3659/evidence/standalone-verification.json) | [Success](https://github.com/mahdi-gholampour/Steel-Surface-Inspection-Lab/actions/runs/47335081816) |
+| [Retail Observation Analytics](https://github.com/mahdi-gholampour/Retail-Observation-Analytics) | [3f6ef2a](https://github.com/mahdi-gholampour/Retail-Observation-Analytics/commit/3f6ef2a5664fde9dc0d3c014be6643757715cf8d) | [29 / 99.21%, JSON and CSV fixtures](https://github.com/mahdi-gholampour/Retail-Observation-Analytics/blob/3f6ef2a5664fde9dc0d3c014be6643757715cf8d/evidence/standalone-verification.json) | [Success](https://github.com/mahdi-gholampour/Retail-Observation-Analytics/actions/runs/47335108313) |
+
+[Snapshot manifest](evidence/standalone-snapshots.json) · [Parity checker](../tools/check_standalone_snapshots.py) · [Integration workflow](../.github/workflows/portfolio-quality.yml). The parent CI checks the pinned checkouts against the integrated copies for the explicit application/test/runtime-manifest and fixture scope, then generates the actual review bundle from the independent checkouts. Documentation, repository-specific workflows and historical images are outside that parity scope. Future main-branch changes are not covered until the pins are reviewed and updated. This is separate from factory validation and personal proficiency.
+
 ## Independent Quality Operations Hub
 
 The public [standalone repository](https://github.com/mahdi-gholampour/Quality-Operations-Hub) was imported from the maintained integrated copy and independently verified on Python 3.12 and 3.13: 73 tests per environment, 90.80% combined coverage, nine Chromium scenarios, routing reference reproduction and local recovery exercise. [Actual first run](https://github.com/mahdi-gholampour/Quality-Operations-Hub/actions/runs/47329215560) · [Structured result](https://github.com/mahdi-gholampour/Quality-Operations-Hub/blob/aedd6b06ce071bdccefef208c99005636417b9fd/evidence/standalone-verification.json). The documentation/evidence commit also passed [its own CI](https://github.com/mahdi-gholampour/Quality-Operations-Hub/actions/runs/47330669225). The integrated parent copies are retained for the cross-application case; independent verification is not another distinct project.

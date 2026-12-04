@@ -36,3 +36,9 @@ The private research repositories are not part of this public baseline. This cha
 ## Independent application access
 
 - Link the publicly available Quality Operations Hub repository and its source-specific evidence from the Overview, project directory and reviewer guide. Retain the integrated sample copies and cross-application reproduction instructions. No restricted research content or additional project claims.
+
+## Public standalone portfolio integration
+
+- Connect all three public repositories, their quick starts, design decisions, case studies and verified source-specific results throughout the reviewer-facing pages.
+- Keep integrated copies for single-checkout reproducibility; check parity of pinned independent source/test/fixture snapshots and execute the connected review directly from those checkouts.
+- Clarify historical private retail fixture versus current public fixture. No new research disclosure, deployment, license or additional project claim.
