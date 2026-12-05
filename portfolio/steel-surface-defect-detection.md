@@ -37,4 +37,4 @@ The original restricted workspace documents local model execution and software v
 
 ## 5. Provenance and access
 
-The original research and the separate AI-assisted public laboratory are distinct. The original detector source, validation frame, checkpoint and factory identities remain restricted. [Evidence policy](evidence-and-access.md).
+The original research and the separate AI-assisted public laboratory are distinct. [Public dashboard and replay source](https://github.com/mahdi-gholampour/Steel-Surface-Inspection-Lab/tree/main/research/steel-dashboard) includes the original Persian interface, non-model processing and replay/history code, and the synthetic browser fixture. The original model loader, inference service, validation frame, checkpoint and factory identities remain restricted. [Evidence policy](evidence-and-access.md).
