@@ -21,7 +21,16 @@ The restricted project researches document profiling, region-level routing, layo
 
 ## 3. Evidence and research scope
 
-Software regression checks and local prototype verification are recorded in the restricted workspace. Research and publication details are not reproduced here pending confirmation of disclosure rights. Software verification does not establish that the full document router or RAG pipeline is production-qualified.
+The CPU replay on the maintained router generated two annotated pages. It routed the caption to native text extraction and the bordered table to table extraction. A second page with a hidden text layer routed to OCR. The deliberately corrupt third PDF appeared as a failed document in a partial batch.
+
+![Actual synthetic router overlay showing separate caption and table regions](evidence/router-table-overlay.png)
+
+| Verification on `55f7be2` | Result |
+| --- | --- |
+| Base, semantic and general software tests | 88 + 14 + 8 passed |
+| Mocked integration | 4 checks passed |
+
+The capture comes from the structural CPU backend on an existing generated fixture. It illustrates routing and traceability. The software checks do not measure OCR accuracy or validate retrieval.
 
 The public [Quality Operations Hub](../public-projects/quality-operations-hub/README.md) illustrates the transferable information-system principles of validated records, provenance, uncertainty-aware advice and human-reviewed workflows. It is not the document router and does not perform OCR or RAG.
 
@@ -31,4 +40,4 @@ A potential use is preparing heterogeneous records for searchable knowledge syst
 
 ## 5. Provenance and access
 
-Original code, source documents, outputs, model assets and unpublished implementation details remain restricted. This page presents only high-level engineering context, not a released implementation.
+Original code, source documents, outputs, model assets and unpublished implementation details remain restricted. This page includes a permitted synthetic overlay and software-verification results.

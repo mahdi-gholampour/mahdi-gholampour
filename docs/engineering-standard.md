@@ -41,3 +41,14 @@ Project-specific READMEs describe full benchmark and browser execution. The evid
 ## Disclosure and rights
 
 No private research code, customer data or credentials belong in the public sample tree. Public visibility permits inspection, not an automatically granted open-source license. Do not copy third-party assets or choose a distribution license without confirming rights. No public factory hosting or automated operational decisions.
+
+
+## Publication preflight for new work
+
+Before selecting or copying a repository, package, model, dataset or asset, record the upstream revision, source and asset rights, expected distribution (source, installed dependencies, binary bundle or hosted service), direct and resolved dependency licenses, and required notices. Prefer permissive components when they meet the technical requirements. Review GPL and AGPL obligations for the particular integration and delivery mode. Public visibility and authority to grant a source license are separate decisions.
+
+Before release, check the exact ref and reachable history for restricted or deleted assets and credentials. Confirm the provenance of screenshots, fonts, datasets and weights. Publish a clean snapshot or synthetic evidence when the original history cannot be released. Preserve the original repository and history.
+
+For the proposed financial project, the reviewed [OpenVariance revision](https://github.com/wavebyrd/openvariance/blob/5949a29eae39db1823c49818b8195f4d48111b0e/LICENSE) carries MIT terms. Keep Carson Jones's copyright and license notice with any copied code and check the resolved distribution dependencies before adoption. Record implementation changes and AI-assisted contributions separately.
+
+Reuse repository checks for history and fixture provenance. When the resolved dependency set is reproducible, capture its versions and license metadata in CI and flag drift or an unknown license for review.
