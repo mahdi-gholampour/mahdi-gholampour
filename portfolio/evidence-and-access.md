@@ -2,7 +2,9 @@
 
 [← Portfolio overview](../README.md)
 
-The ten case studies are public summaries of research, academic and software projects. The ten original project source repositories remain private. Separately engineered public samples are published in [public-projects](../public-projects/README.md), with synthetic inputs and explicit provenance and validation boundaries. The industrial and document research summaries deliberately avoid unpublished implementation details, datasets, model weights, confidential outputs and customer identities. No production deployment is claimed.
+The ten case studies are public summaries of research, academic and software projects. The ten original project source repositories remain private. Separately engineered public samples are published in [public-projects](../public-projects/README.md), with synthetic inputs and explicit provenance and validation boundaries. The independent [Tinplate release](https://github.com/mahdi-gholampour/Tinplate-Print-Inspection-Offline) preserves the synthetic print-inspection workflow. The independent [Pharmacy Order Desk](https://github.com/mahdi-gholampour/Pharmacy-Order-Desk-Demo) demonstrates SQLite inventory contention with a fictional catalog. Both have separate histories and runnable verification.
+
+The industrial and document research summaries deliberately avoid unpublished implementation details, datasets, model weights, confidential outputs and customer identities. No production deployment is claimed.
 
 Recorded checks and metrics refer to their documented scopes. Software tests establish behavior under specified inputs; model validation metrics concern particular splits; synthetic fixtures demonstrate a mechanism rather than real-world accuracy. Portfolio-stage refactoring, automated tests, illustrations and documentation have been developed with AI assistance where indicated. They are separate from the original project contributions. The two NLP studies share a recovered dataset and evaluator.
 

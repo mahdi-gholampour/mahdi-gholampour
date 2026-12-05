@@ -2,7 +2,7 @@
 
 **Research-stage reference comparison · Color science · Controlled evaluation**
 
-[Portfolio](README.md) · [Evidence policy](evidence-and-access.md)
+[Portfolio](README.md) · [Evidence policy](evidence-and-access.md) · [Run the public source](https://github.com/mahdi-gholampour/Tinplate-Print-Inspection-Offline)
 
 ## 1. Engineering problem
 
@@ -23,7 +23,7 @@ The Phase 1 research prototype studies paired-image auditing, CIELAB conversion,
 
 ![Actual generated target, ground truth and predicted masks](evidence/tinplate-synthetic.png)
 
-A fresh run on `288ad3d` passed three tests, including reproduction of the 12 archived non-timing rows. Examples from the generated runs:
+The public edition pins its Python 3.12 dependencies and checks every non-timing field against the archive. All three tests passed at `b70ffb4`, and all 12 rows reproduced. Floating dependencies had changed three rows in an earlier run. The algorithm and archived results were preserved. Examples from the synthetic experiments:
 
 | Input condition | Result |
 | --- | --- |
@@ -39,4 +39,6 @@ A practical system would require calibrated image capture, independent registrat
 
 ## 5. Provenance and access
 
-This page presents the synthetic comparison. Original factory inputs and real-line results are outside its scope. The public [steel inspection lab](../public-projects/steel-surface-inspection-lab/README.md) is a separate engineering demonstration of general surface-inspection and evaluation principles, not a public version of this print-inspection prototype.
+The public edition of Tinplate includes the original paired-image auditing and color-difference implementation, synthetic inputs, masks, and reproducible metrics. Factory inputs and artwork are excluded. The [steel inspection lab](../public-projects/steel-surface-inspection-lab/README.md) remains a separate surface-inspection demonstration.
+
+[Public release](https://github.com/mahdi-gholampour/Tinplate-Print-Inspection-Offline) · [Validation and limitations](https://github.com/mahdi-gholampour/Tinplate-Print-Inspection-Offline/blob/main/docs/validation.md) · [GitHub Actions](https://github.com/mahdi-gholampour/Tinplate-Print-Inspection-Offline/actions/runs/47506027707)
