@@ -2,7 +2,7 @@
 
 **PHP · SQL/MySQL design · Web applications**
 
-[← Portfolio overview](../README.md)
+[← Portfolio overview](../README.md) · [Run the public SQLite edition](https://github.com/mahdi-gholampour/Pharmacy-Order-Desk-Demo)
 
 ## Problem
 Support product browsing, order management and consistent transaction calculations in a retail web application.
@@ -19,7 +19,7 @@ The database-backed portfolio extension uses a SQLite write transaction to reche
 
 ![Actual mobile Chromium capture of a stock conflict in the fictional order desk](evidence/pharmacy-stock-conflict.jpg)
 
-The archived browser run on `7fbc926` checked two independent sessions, oversell prevention and order-history isolation. The image is a real capture of the fictional extension. The original storefront and historical schema are outside this demo.
+The image comes from the archived Chromium run on `7fbc926`, where checkout occurred sequentially after two sessions filled their baskets. The public release at `64e6bc4` also passed a concurrent test with two PHP workers and two sessions. Exactly one contested order was saved, the winning quantity matched the stock decrement and order line, and replaying the checkout produced no duplicate order. The original storefront and historical schema are outside this demo.
 
 ## Recorded software evidence
 | Area | Checks passed |
@@ -31,6 +31,8 @@ The archived browser run on `7fbc926` checked two independent sessions, oversell
 The 42 checks concern the portfolio implementation, not certification of the original application. The demo does not connect to live inventory or payment systems.
 
 ## Relevance
-Business process modeling, web application logic, data design and validation. Source and original records remain private.
+Business process modeling, web application logic, data design and transaction validation. The original application and records remain private. The public edition includes the fictional catalog, SQLite transaction code, 14 transaction and integrity checks, a simultaneous HTTP checkout test and reproducible Chromium checks.
+
+[Public release](https://github.com/mahdi-gholampour/Pharmacy-Order-Desk-Demo) · [GitHub Actions](https://github.com/mahdi-gholampour/Pharmacy-Order-Desk-Demo/actions/runs/47505891581)
 
 [← Back to portfolio](../README.md)
