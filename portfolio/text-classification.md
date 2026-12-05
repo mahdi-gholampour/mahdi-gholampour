@@ -18,9 +18,9 @@ An AI-assisted maintained evaluator compares single classifiers and five-fold st
 
 ![Shared validation comparison](../assets/nlp-validation.svg)
 
-The two NLP repositories share their dataset and maintained evaluator; these are distinct experimental objectives, not two independent evaluations. The refactor does not reproduce the original LightGBM-based experiments. The later private evaluator revision groups feature-equivalent texts before splitting; the archived corpus has not been rerun with the revised split. These results remain historical, single-split validation, not an independent test.
+The two NLP repositories share their dataset and maintained evaluator; these are distinct experimental objectives, not two independent evaluations. The refactor does not reproduce the original LightGBM-based experiments. The later evaluator revision groups feature-equivalent texts before splitting; the archived corpus has not been rerun with the revised split. These results remain historical, single-split validation, not an independent test.
 
 ## Relevance
-Model comparison, class imbalance awareness and reproducible evaluation. Source and original data remain private.
+Model comparison, class imbalance awareness and reproducible evaluation. The [public notebooks](https://github.com/mahdi-gholampour/IMDb-Sentiment-and-Ensemble-Source/tree/main/legacy) and shared evaluator are available. The original review data remain excluded.
 
 [← Back to portfolio](../README.md)

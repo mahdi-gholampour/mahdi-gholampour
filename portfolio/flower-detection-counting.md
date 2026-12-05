@@ -18,6 +18,6 @@ An AI-assisted offline annotation module converts center-format detections into 
 This image is the output of the offline annotation module on a generated fixture, not a trained model prediction or a segmentation benchmark. Live inference requires service credentials.
 
 ## Relevance
-AI service integration, visual output processing and validation. No original images, secrets or model weights are published; source remains private.
+AI service integration, visual output processing and validation. The [public source](https://github.com/mahdi-gholampour/Flower-Detection-and-Counting-Source) includes the maintained app and sanitized historical code in a separate history. Original images, secrets, model weights and the original archive are excluded. Connected inference needs independently authorized access.
 
 [← Back to portfolio](../README.md)

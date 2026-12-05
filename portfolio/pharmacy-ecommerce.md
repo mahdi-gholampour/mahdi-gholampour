@@ -19,7 +19,7 @@ The database-backed portfolio extension uses a SQLite write transaction to reche
 
 ![Actual mobile Chromium capture of a stock conflict in the fictional order desk](evidence/pharmacy-stock-conflict.jpg)
 
-The image comes from the archived Chromium run on `7fbc926`, where checkout occurred sequentially after two sessions filled their baskets. The public release at `64e6bc4` also passed a concurrent test with two PHP workers and two sessions. Exactly one contested order was saved, the winning quantity matched the stock decrement and order line, and replaying the checkout produced no duplicate order. The original storefront and historical schema are outside this demo.
+The image comes from the archived Chromium run on `7fbc926`, where checkout occurred sequentially after two sessions filled their baskets. The public release at `64e6bc4` also passed a concurrent test with two PHP workers and two sessions. Exactly one contested order was saved, the winning quantity matched the stock decrement and order line, and replaying the checkout produced no duplicate order. The original live application and database records are outside this demo.
 
 ## Recorded software evidence
 | Area | Checks passed |
@@ -31,8 +31,8 @@ The image comes from the archived Chromium run on `7fbc926`, where checkout occu
 The 42 checks concern the portfolio implementation, not certification of the original application. The demo does not connect to live inventory or payment systems.
 
 ## Relevance
-Business process modeling, web application logic, data design and transaction validation. The original application and records remain private. The public edition includes the fictional catalog, SQLite transaction code, 14 transaction and integrity checks, a simultaneous HTTP checkout test and reproducible Chromium checks.
+Business process modeling, web application logic, data design and transaction validation. The original application and records remain private. The public edition includes the recovered session storefront, security and storefront tests, a schema-only MySQL reference, and the SQLite transaction code with 14 integrity checks, simultaneous HTTP checkout and reproducible Chromium checks.
 
-[Public release](https://github.com/mahdi-gholampour/Pharmacy-Order-Desk-Demo) · [GitHub Actions](https://github.com/mahdi-gholampour/Pharmacy-Order-Desk-Demo/actions/runs/47505891581)
+[Public release](https://github.com/mahdi-gholampour/Pharmacy-Order-Desk-Demo) · [GitHub Actions](https://github.com/mahdi-gholampour/Pharmacy-Order-Desk-Demo/actions)
 
 [← Back to portfolio](../README.md)
