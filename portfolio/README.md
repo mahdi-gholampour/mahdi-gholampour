@@ -1,28 +1,36 @@
 # Projects & research portfolio
 
-[Profile](../README.md) · [Runnable public repositories](../public-projects/README.md) · [Evidence & access](evidence-and-access.md)
+[Profile](../README.md) · [Engineering reviewer guide](../docs/reviewer-guide.md) · [Evidence & access](evidence-and-access.md)
 
-Explore the original research, academic and software work first, then the separate runnable public extensions. The original project sources remain private. All publicly accessible material is scoped to what can be reviewed without restricted research assets or real customer records.
+Explore the public portfolio applications, research case studies and separate source releases. The entries distinguish synthetic demonstrations, historical results and the public subset of the original research.
+
+## Industrial decision support
+
+- [Production Order Reconciliation](https://github.com/mahdi-gholampour/Production-Order-Reconciliation) · ERP–MES variance review and a versioned settlement export.
+- [Steel FP&A Workbench](https://github.com/mahdi-gholampour/Steel-FPA-Workbench) · Profit reconciliation and sales-policy decisions against a cash floor.
+- [Enterprise Document Review](https://github.com/mahdi-gholampour/Enterprise-Document-Review) · Page evidence, human approval and a JSON handoff.
+
+These three AI-assisted applications use synthetic records and have independent fixtures and verification paths.
 
 ## Industrial research and document intelligence
 
 | Project | Problem / focus | Public review |
 | --- | --- | --- |
 | [Steel Surface Defect Detection](steel-surface-defect-detection.md) | Localized inspection evidence, repeatable evaluation, human review | Case study · [separate steel lab](https://github.com/mahdi-gholampour/Steel-Surface-Inspection-Lab) |
-| [Tinplate Print Quality Inspection](tinplate-print-inspection.md) | Printed-metal reference comparison, color difference, acquisition effects | Case study |
-| [Intelligent Document Processing & RAG](document-intelligence-rag.md) | Heterogeneous PDFs, OCR preparation, region routing and provenance | Case study |
+| [Tinplate Print Quality Inspection](tinplate-print-inspection.md) | Printed-metal reference comparison, color difference, acquisition effects | Case study · [public offline inspection](https://github.com/mahdi-gholampour/Tinplate-Print-Inspection-Offline) |
+| [Intelligent Document Processing & RAG](document-intelligence-rag.md) | Heterogeneous PDFs, OCR preparation, region routing and provenance | Case study · [structural source release](https://github.com/mahdi-gholampour/Enterprise-Document-Review/releases/tag/router-structural-v7.4.0) |
 
 ## Applied AI, information systems and software
 
 | Project | Original scope | Recorded public evidence |
 | --- | --- | --- |
-| [Real-Time Facial Expression Recognition](facial-expression-recognition.md) | Undergraduate capstone; face detection, ViT inference, temporal stabilization | Local single-video temporal validation; no identifiable media |
+| [Real-Time Facial Expression Recognition](facial-expression-recognition.md) | Undergraduate capstone; face detection, ViT inference, temporal stabilization | Local single-video temporal validation · [public source](https://github.com/mahdi-gholampour/Facial-Expression-Recognition-Source) |
 | [Smart Retail Inventory Intelligence](smart-retail-inventory.md) | Data preparation and YOLOv8 baseline; product observations | 6,000 selected images, exploratory training; [separate public analytics sample](https://github.com/mahdi-gholampour/Retail-Observation-Analytics) |
-| [Persian AI Translator Bot](persian-ai-translator.md) | Telegram translation and audio transcription | Documented offline software verification |
-| [Pharmacy E-Commerce System](pharmacy-ecommerce.md) | PHP/MySQL catalog, order and administrative workflows | Original relational design context; recorded local order-desk demo; original storefront remains restricted |
-| [IMDb Sentiment Analysis](sentiment-analysis.md) | Selenium collection, cleaning and binary classification | Historical validation on 4,910 cleaned reviews |
+| [Persian AI Translator Bot](persian-ai-translator.md) | Telegram translation and audio transcription | Documented offline software verification · [public source](https://github.com/mahdi-gholampour/Persian-AI-Translator-Bot-Source) |
+| [Pharmacy E-Commerce System](pharmacy-ecommerce.md) | PHP/MySQL catalog, order and administrative workflows | Original relational design context; [local order-desk demo](https://github.com/mahdi-gholampour/Pharmacy-Order-Desk-Demo). The original storefront remains restricted. |
+| [IMDb Sentiment Analysis](sentiment-analysis.md) | Selenium collection, cleaning and binary classification | Historical validation on 4,910 cleaned reviews · [public source](https://github.com/mahdi-gholampour/IMDb-Sentiment-and-Ensemble-Source) |
 | [Text Classification & Ensemble Learning](text-classification.md) | Class-aware evaluation, stacking | Shared corpus and evaluator with IMDb; not a second independent dataset |
-| [Flower Detection & Counting](flower-detection-counting.md) | Streamlit, hosted YOLOv8, image annotation | Actual offline overlay on synthetic predictions |
+| [Flower Detection & Counting](flower-detection-counting.md) | Streamlit, hosted YOLOv8, image annotation | Actual offline overlay on synthetic predictions · [public source](https://github.com/mahdi-gholampour/Flower-Detection-and-Counting-Source) |
 
 [![Recorded offline flower annotation output](../assets/flower-demo.png)](flower-detection-counting.md)
 

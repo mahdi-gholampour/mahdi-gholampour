@@ -1,109 +1,80 @@
 # Mohammad Mahdi Gholampour
 
-![Industrial digital transformation — applied AI, information systems and computer vision](assets/overview-hero.svg)
+**Computer Engineer · Industrial Digital Transformation**
 
-Computer engineering graduate from **Shahrekord University** (GPA 17.48/20, top 10% of entering cohort). My background brings together applied AI research, computer vision, data processing and business information systems. I'm particularly interested in industrial digital transformation — making technical observations useful in operational workflows.
+My portfolio connects production, finance, and document evidence to operational decisions. At Shahrekord University’s AI Research Institute, I implement and test steel inspection and document methods.
 
-[**Project portfolio**](portfolio/README.md) · [Runnable projects](public-projects/README.md) · [Engineering reviewer guide](docs/reviewer-guide.md) · [LinkedIn](https://www.linkedin.com/in/mohammad-mahdi-gholampour-89443242a/)
+[Production settlement](https://github.com/mahdi-gholampour/Production-Order-Reconciliation) · [Steel FP&A](https://github.com/mahdi-gholampour/Steel-FPA-Workbench) · [Document approval](https://github.com/mahdi-gholampour/Enterprise-Document-Review)
 
-## Industrial research & document intelligence
+[Full portfolio](portfolio/README.md) · [Engineering reviewer guide](docs/reviewer-guide.md) · [LinkedIn](https://www.linkedin.com/in/mohammad-mahdi-gholampour-89443242a/)
 
-My research interests and projects address inspection, data quality and traceable information ingestion. The original research remains restricted; these public case studies explain the problem, approach and qualification boundaries.
+![Conceptual workflow on brushed steel: industrial records converge for software review, then branch into ready and exception paths.](assets/decision-path.webp)
 
-| Project | Focus | Public evidence |
-| --- | --- | --- |
-| [**Steel Surface Defect Detection**](portfolio/steel-surface-defect-detection.md) | Visual inspection, localized defects, operator review | [Separate public inspection lab](https://github.com/mahdi-gholampour/Steel-Surface-Inspection-Lab) |
-| [**Tinplate Print Quality Inspection**](portfolio/tinplate-print-inspection.md) | Reference-image comparison, color differences, alignment and acquisition effects | [Research case study](portfolio/tinplate-print-inspection.md) |
-| [**Intelligent Document Processing & RAG**](portfolio/document-intelligence-rag.md) | Persian/English PDFs, document profiling, extraction routing, traceability | [Research case study](portfolio/document-intelligence-rag.md) |
+## Industrial decision support
 
-## Applied AI & software projects
+I defined the portfolio direction and delivery constraints for these three independent products. They were developed with AI assistance and use synthetic data and roles. The linked walkthroughs and exports come from documented demo runs.
 
-| Project | What the original work explores |
-| --- | --- |
-| [Real-Time Facial Expression Recognition](portfolio/facial-expression-recognition.md) | Local video inference, face tracking and stable expression labels; undergraduate capstone |
-| [Smart Retail Inventory Intelligence](portfolio/smart-retail-inventory.md) | YOLOv8 data preparation, product observations and inventory review |
-| [Persian AI Translator Bot](portfolio/persian-ai-translator.md) | Asynchronous messaging, translation and speech transcription |
-| [Pharmacy E-Commerce System](portfolio/pharmacy-ecommerce.md) | PHP/MySQL catalog, cart, order and administrative workflows |
-| [IMDb Sentiment Analysis](portfolio/sentiment-analysis.md) & [Text Classification](portfolio/text-classification.md) | Review collection and preprocessing, TF-IDF, classifier and ensemble comparisons on a shared corpus |
-| [Flower Detection & Counting](portfolio/flower-detection-counting.md) | Image upload, hosted vision inference, bounding-box overlays and counts |
+### [Production Order Reconciliation](https://github.com/mahdi-gholampour/Production-Order-Reconciliation)
 
-[**Browse all project case studies and evidence →**](portfolio/README.md)
+Compare ERP plans with eligible MES events before settlement. In a synthetic steel run, Order A enters the versioned export and Order B stays blocked with two open variances.
 
-## Runnable public engineering work
+[Settlement walkthrough](https://github.com/mahdi-gholampour/Production-Order-Reconciliation#from-import-to-settlement) · [Versioned JSON](https://github.com/mahdi-gholampour/Production-Order-Reconciliation/blob/56cadd12e586b552c016e83e0413dd7ec66f51f2/docs/showcase/accepted_actual.v1.json)
 
-Four runnable engineering examples let a reviewer explore operational software, computer vision, data validation and industrial telemetry without restricted research assets.
+**Why Order B stays blocked.** In this synthetic run, good output is 30 kg below plan (20 kg limit) and consumption is 35 kg over plan (31.5 kg limit). [Blocked order on mobile](https://github.com/mahdi-gholampour/Production-Order-Reconciliation/blob/56cadd12e586b552c016e83e0413dd7ec66f51f2/docs/showcase/order-b-blocked-mobile.webp).
 
-### [Production Telemetry Lab](public-projects/production-telemetry-lab/README.md)
+[![Synthetic order exception queue showing two variances beyond policy limits.](https://raw.githubusercontent.com/mahdi-gholampour/Production-Order-Reconciliation/56cadd12e586b552c016e83e0413dd7ec66f51f2/docs/showcase/queue-hero.webp)](https://github.com/mahdi-gholampour/Production-Order-Reconciliation/blob/56cadd12e586b552c016e83e0413dd7ec66f51f2/docs/showcase/queue-hero.webp)
 
-**Industry 4.0 learning project · Modbus/TCP / SQLite / Python**
+### [Steel FP&A Workbench](https://github.com/mahdi-gholampour/Steel-FPA-Workbench)
 
-From simulated machine registers to a manufacturing shift report. The lab reads local input registers, validates cumulative counters and continuity, and produces OEE, a shift timeline and a loss breakdown. Missing telemetry withholds KPIs rather than inventing a value.
+Explain monthly profit movement and compare payment terms against a daily cash floor. In the synthetic USD scenario, pay on delivery clears the floor and 30-day credit falls below it.
 
-<a href="public-projects/production-telemetry-lab/evidence/complete-1280.png"><img src="public-projects/production-telemetry-lab/evidence/complete-1280.png" width="650" alt="Actual rendered simulated production shift dashboard showing OEE and loss analysis"></a>
+[Sales decision](https://github.com/mahdi-gholampour/Steel-FPA-Workbench#which-terms-clear-the-cash-floor) · [Calculation export](https://github.com/mahdi-gholampour/Steel-FPA-Workbench/blob/2d33843c3695caf9761c2af5c137b9d3cdeb81b3/docs/showcase/calculations-30-days.json)
 
-[Missing-data scenario](public-projects/production-telemetry-lab/evidence/missing-1280.png) · [Mobile dashboard](public-projects/production-telemetry-lab/evidence/complete-390.png)
+### [Enterprise Document Review](https://github.com/mahdi-gholampour/Enterprise-Document-Review)
 
-| Complete simulated shift | Observed result |
-| --- | --- |
-| Valid intervals | 30/30 |
-| OEE | 68.0% |
-| Good / total parts | 551 / 555 |
-| Missing-interval scenario | KPI withheld |
+Check a steel purchase certificate against page evidence. A human corrects the mass unit on a fictional order, and a separate quality reviewer approves the versioned JSON handoff.
 
-[Run the lab](public-projects/production-telemetry-lab/README.md) · [Register map and metric definitions](public-projects/production-telemetry-lab/docs/design.md) · [Actual CI](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/runs/47346752520)
+[Review walkthrough](https://github.com/mahdi-gholampour/Enterprise-Document-Review#from-page-evidence-to-approved-json) · [Approved JSON](https://github.com/mahdi-gholampour/Enterprise-Document-Review/blob/3980f866486bd3e796f3a4b60486945f31bf4fb9/docs/showcase/approved_document.v1.json)
 
-### [Quality Operations Hub](https://github.com/mahdi-gholampour/Quality-Operations-Hub)
+<details>
+<summary>Two more recorded product screens</summary>
 
-**Information systems · Python / Flask / SQLite**
+**Steel FP&A Workbench**
 
-A machine observation becomes an assigned incident, traceable review and a process-insights record. Explore access controls, duplicate prevention, version conflicts and a local recovery rehearsal.
+[![Synthetic sales policy screen showing the daily cash minimum under each sales policy.](https://raw.githubusercontent.com/mahdi-gholampour/Steel-FPA-Workbench/2d33843c3695caf9761c2af5c137b9d3cdeb81b3/docs/showcase/policy-30-days.webp)](https://github.com/mahdi-gholampour/Steel-FPA-Workbench/blob/2d33843c3695caf9761c2af5c137b9d3cdeb81b3/docs/showcase/policy-30-days.webp)
 
-<a href="https://github.com/mahdi-gholampour/Quality-Operations-Hub/blob/8d9bfb7f7c23987f38c126962c3af861c8041c31/evidence/dashboard.jpg"><img src="public-projects/quality-operations-hub/evidence/dashboard.jpg" width="650" alt="Actual Quality Operations Hub dashboard in Chromium, using fictional records"></a>
+**Enterprise Document Review**
 
-[Source & quick start](https://github.com/mahdi-gholampour/Quality-Operations-Hub) · [Architecture](https://github.com/mahdi-gholampour/Quality-Operations-Hub/blob/8d9bfb7f7c23987f38c126962c3af861c8041c31/docs/design.md) · [Process insights](https://github.com/mahdi-gholampour/Quality-Operations-Hub/blob/8d9bfb7f7c23987f38c126962c3af861c8041c31/evidence/process-insights.jpg) · [Verification](https://github.com/mahdi-gholampour/Quality-Operations-Hub/blob/8d9bfb7f7c23987f38c126962c3af861c8041c31/evidence/standalone-verification.json)
+[![Synthetic purchase certificate with the mass table highlighted beside the quality-approved fields.](https://raw.githubusercontent.com/mahdi-gholampour/Enterprise-Document-Review/3980f866486bd3e796f3a4b60486945f31bf4fb9/docs/showcase/approved-json-ready.webp)](https://github.com/mahdi-gholampour/Enterprise-Document-Review/blob/3980f866486bd3e796f3a4b60486945f31bf4fb9/docs/showcase/approved-json-ready.webp)
 
-### [Steel Surface Inspection Lab](https://github.com/mahdi-gholampour/Steel-Surface-Inspection-Lab)
+</details>
 
-**Computer vision · NumPy / SciPy / Pillow**
+## Industrial research and experience
 
-A reproducible comparison of three classical anomaly-localization approaches on generated steel-like textures, with separate calibration, standard and stress experiments.
+**AI Project Implementer · AI Research Institute, Shahrekord University.** I carry out R&D and implementation on contracted industrial projects. I audit data and annotations, implement and evaluate methods for steel surface and tinplate print inspection, and design and evaluate PDF structure analysis and routing. The case studies document the research. The public labs and replay have their own evidence.
 
-<a href="https://github.com/mahdi-gholampour/Steel-Surface-Inspection-Lab/blob/e38a24bf3011bbba0f1b4d5fbdef515230daf5f2/evidence/v2-gallery.png"><img src="docs/evidence/reviewer-preview.png" width="650" alt="Actual synthetic execution: no anomaly, flagged surface anomaly, and acquisition failure"></a>
+- [Steel surface research](portfolio/steel-surface-defect-detection.md) · [Public lab and Persian replay](https://github.com/mahdi-gholampour/Steel-Surface-Inspection-Lab#persian-dashboard-and-replay)
+- [Tinplate print research](portfolio/tinplate-print-inspection.md) · [Offline inspection](https://github.com/mahdi-gholampour/Tinplate-Print-Inspection-Offline)
+- [Document intelligence research](portfolio/document-intelligence-rag.md) · [PDF Router structural release](https://github.com/mahdi-gholampour/Enterprise-Document-Review/releases/tag/router-structural-v7.4.0)
 
-[Source & experiments](https://github.com/mahdi-gholampour/Steel-Surface-Inspection-Lab) · [Results and failure analysis](https://github.com/mahdi-gholampour/Steel-Surface-Inspection-Lab/blob/e38a24bf3011bbba0f1b4d5fbdef515230daf5f2/evidence/README.md) · [Detector](https://github.com/mahdi-gholampour/Steel-Surface-Inspection-Lab/blob/e38a24bf3011bbba0f1b4d5fbdef515230daf5f2/steel_inspection/detector.py)
+I contributed to data collection, method implementation, and comparative experiments for *An Engine Agnostic Pipeline for Persian Table OCR in Zero-Text-Layer Documents: Benchmarking Vision-Language Models*, accepted at **AISOFT 2026**.
 
-### [Retail Observation Analytics](https://github.com/mahdi-gholampour/Retail-Observation-Analytics)
+I designed and managed the **Plus Darou** website and handled online order operations. In my **Bank Melli Iran** internship I supported users and workstations. I earned a B.Sc. in Computer Engineering at Shahrekord University (GPA 17.48/20, top 10% of my entering cohort) and served as a teaching assistant.
 
-**Data processing · Python / JSON / CSV**
+## Technical capabilities
 
-Traceable confidence and duplicate filtering, product counts and an inventory-review queue. In the fictional fixture, six detections become four retained observations and three products requiring review.
+- **Industrial data and decision support.** Excel and Power BI for analysis and reporting. Foundational familiarity with SQL and ERP/MES. Public examples include [ERP–MES reconciliation and versioned contracts](https://github.com/mahdi-gholampour/Production-Order-Reconciliation) and [telemetry quality checks](public-projects/production-telemetry-lab/README.md).
+- **Software and information systems.** PHP and HTML/CSS for web development, with foundational familiarity with REST APIs and Git/GitHub. The AI-assisted samples use Flask in [Quality Operations Hub](https://github.com/mahdi-gholampour/Quality-Operations-Hub) and [transactional checkout](https://github.com/mahdi-gholampour/Pharmacy-Order-Desk-Demo) in PHP and SQLite.
+- **Applied AI and research evaluation.** Python, OpenCV, computer vision and OCR. My research work includes annotation audits and evaluating inspection and document methods, with public references for [controlled inspection results](https://github.com/mahdi-gholampour/Steel-Surface-Inspection-Lab) and [structural PDF research](https://github.com/mahdi-gholampour/Enterprise-Document-Review/releases/tag/router-structural-v7.4.0).
+- **IT operations and governance.** Windows and macOS support and basic Linux. At Bank Melli Iran I supported workstations, peripherals and domain login. The AI-assisted Hub demonstrates [incident handling and recovery](https://github.com/mahdi-gholampour/Quality-Operations-Hub#follow-an-incident-to-closure).
 
-[Source & quick start](https://github.com/mahdi-gholampour/Retail-Observation-Analytics) · [JSON result](https://github.com/mahdi-gholampour/Retail-Observation-Analytics/blob/0c30704c97a9beee235e1627fd932907a9c6efde/examples/expected-report.json) · [Review CSV](https://github.com/mahdi-gholampour/Retail-Observation-Analytics/blob/0c30704c97a9beee235e1627fd932907a9c6efde/examples/expected-review.csv)
+## More work and engineering evidence
 
-**Connected example:** [Inspection-to-incident case study](docs/inspection-to-incident.md) · [Reproduce the full review](docs/reviewer-guide.md) · [Verification](docs/portfolio-verification.md)
-
-[![Portfolio engineering quality](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/workflows/portfolio-quality.yml/badge.svg?branch=main)](https://github.com/mahdi-gholampour/mahdi-gholampour/actions/workflows/portfolio-quality.yml)
-
-The runnable labs are later portfolio development using generated or fictional inputs. The original academic and research projects are described separately; the labs do not establish factory deployment or prior industrial experience. [Evidence, contributions and access](portfolio/evidence-and-access.md).
-
-## Technical focus
-
-| Area | Methods and inspectable examples |
-| --- | --- |
-| Applied AI / computer vision | [YOLO research context](portfolio/smart-retail-inventory.md), [OpenCV / ViT](portfolio/facial-expression-recognition.md), [image evaluation](portfolio/tinplate-print-inspection.md) |
-| Document intelligence / data | [PDF routing](portfolio/document-intelligence-rag.md), [text preprocessing and classification](portfolio/sentiment-analysis.md), [structured data contracts](https://github.com/mahdi-gholampour/Retail-Observation-Analytics/blob/0c30704c97a9beee235e1627fd932907a9c6efde/docs/design.md) |
-| Software & information systems | [Python, Flask, SQLite, SQL](https://github.com/mahdi-gholampour/Quality-Operations-Hub/blob/8d9bfb7f7c23987f38c126962c3af861c8041c31/docs/design.md), [PHP/MySQL](portfolio/pharmacy-ecommerce.md), [async API integration](portfolio/persian-ai-translator.md) |
-| Industrial data and telemetry | [Modbus/TCP read-only simulation, data quality, SQLite historian and shift KPIs](public-projects/production-telemetry-lab/docs/design.md) |
-| Engineering practice | [Reproduction and integration](docs/portfolio-verification.md), [local service recovery](https://github.com/mahdi-gholampour/Quality-Operations-Hub/blob/8d9bfb7f7c23987f38c126962c3af861c8041c31/docs/recovery-rehearsal.md) |
-
-## Background
-
-- **Education & research:** B.Sc. Computer Engineering, Shahrekord University; applied AI research and three terms as a teaching assistant.
-- **Professional exposure:** workstation and user support at Bank Melli Iran; e-commerce operations at Plus Darou.
-- **Focus:** early-career opportunities in industrial digital transformation, applied AI, and information systems.
+- **Operations:** [Quality Operations Hub](https://github.com/mahdi-gholampour/Quality-Operations-Hub) · [Production Telemetry Lab](public-projects/production-telemetry-lab/README.md)
+- **Business systems:** [Pharmacy Order Desk](https://github.com/mahdi-gholampour/Pharmacy-Order-Desk-Demo) · [Retail Observation Analytics](https://github.com/mahdi-gholampour/Retail-Observation-Analytics)
+- **Research, software and experiments:** [Browse all 12 public project repositories](portfolio/README.md)
+- **Technical review:** [Architecture, test evidence, fixtures and limits](docs/reviewer-guide.md) · [Evidence and access](portfolio/evidence-and-access.md)
 
 ## معرفی کوتاه
 
-فارغ‌التحصیل مهندسی کامپیوتر دانشگاه شهرکردم. زمینه فعالیت‌ها و پژوهش‌هایم شامل بازرسی تصویری صنعتی، پردازش اسناد، هوش مصنوعی کاربردی و سیستم‌های اطلاعاتی است. به استفاده از فناوری برای بهبود فرایندهای عملیاتی و تصمیم‌گیری قابل پیگیری علاقه دارم.
-
-[همه پروژه‌ها و نمونه‌کارها](portfolio/README.md) · [LinkedIn](https://www.linkedin.com/in/mohammad-mahdi-gholampour-89443242a/)
+فارغ‌التحصیل مهندسی کامپیوتر و متمرکز بر تحول دیجیتال صنعتی هستم. تجربه‌ام در پژوهشکده شامل بازرسی صنعتی و پردازش اسناد است. نمونه‌کارهایم مسیر داده تا تصمیم را در گردش‌های عملیاتی نشان می‌دهند.

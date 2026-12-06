@@ -40,4 +40,6 @@ A potential use is preparing heterogeneous records for searchable knowledge syst
 
 ## 5. Provenance and access
 
-Original code, source documents, outputs, model assets and unpublished implementation details remain restricted. This page includes a permitted synthetic overlay and software-verification results.
+The [PDF Router 7.4.0 structural release](https://github.com/mahdi-gholampour/Enterprise-Document-Review/releases/tag/router-structural-v7.4.0) is a public CPU research snapshot with structural routing and page-region geometry. The original source documents, model assets and unpublished components remain restricted. This case study includes a permitted synthetic overlay and software-verification results.
+
+[Enterprise Document Review](https://github.com/mahdi-gholampour/Enterprise-Document-Review) is a separate AI-assisted application. Its fictional certificate workflow uses human field confirmation and quality approval for a versioned JSON handoff. The structural release notes and the application's acceptance records describe the interoperability evidence and its limits.
