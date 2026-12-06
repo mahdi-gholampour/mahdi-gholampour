@@ -2,9 +2,19 @@
 
 [Profile](../README.md) · [Original project case studies](../portfolio/README.md) · [Public samples](../public-projects/README.md) · [Verification](portfolio-verification.md)
 
+## Review the three independent decision products
+
+| Product | Evidence without installing | Engineering trail |
+| --- | --- | --- |
+| [Production Order Reconciliation](https://github.com/mahdi-gholampour/Production-Order-Reconciliation) | [Synthetic A/B settlement workflow](https://github.com/mahdi-gholampour/Production-Order-Reconciliation#from-import-to-settlement) | [Contracts and source lineage](https://github.com/mahdi-gholampour/Production-Order-Reconciliation/blob/56cadd12e586b552c016e83e0413dd7ec66f51f2/docs/contracts.md) |
+| [Steel FP&A Workbench](https://github.com/mahdi-gholampour/Steel-FPA-Workbench) | [Synthetic credit scenarios and cash floor](https://github.com/mahdi-gholampour/Steel-FPA-Workbench#which-terms-clear-the-cash-floor) | [Worked reconciliation and verification](https://github.com/mahdi-gholampour/Steel-FPA-Workbench/blob/2d33843c3695caf9761c2af5c137b9d3cdeb81b3/docs/verification.md) |
+| [Enterprise Document Review](https://github.com/mahdi-gholampour/Enterprise-Document-Review) | [Fictional certificate to approved JSON](https://github.com/mahdi-gholampour/Enterprise-Document-Review#from-page-evidence-to-approved-json) | [Architecture](https://github.com/mahdi-gholampour/Enterprise-Document-Review/blob/3980f866486bd3e796f3a4b60486945f31bf4fb9/docs/architecture.md) · [Acceptance](https://github.com/mahdi-gholampour/Enterprise-Document-Review/blob/3980f866486bd3e796f3a4b60486945f31bf4fb9/docs/acceptance.md) |
+
+Use each repository's own source, fixtures and verification steps. The [PDF Router structural release](https://github.com/mahdi-gholampour/Enterprise-Document-Review/releases/tag/router-structural-v7.4.0) is a separate research snapshot for routing and page geometry.
+
 ## 30-second overview
 
-For research and earlier academic/software work, start with the [complete project directory](../portfolio/README.md). This guide specifically covers the separate public runnable engineering examples.
+For research and earlier academic/software work, start with the [complete project directory](../portfolio/README.md). The remaining sections cover the connected inspection-to-incident review and separate retail and telemetry evidence.
 
 The portfolio explores a common industrial digitalization problem: turning a machine observation into a traceable, human-owned operational decision. The public steel lab and quality workflow are connected through a versioned JSON record; the retail analytics sample demonstrates the same discipline with a different business process. All three are local AI-assisted demonstrations with synthetic inputs.
 
@@ -58,4 +68,4 @@ The connected bundle also includes a fictional [service recovery rehearsal](http
 
 ## Scope
 
-No trained industrial detector, factory dataset, original research source, equipment connection, PLC/MES integration, production security or realized operational ROI is demonstrated. The examples deliberately leave decisions with a human reviewer. Independent owner proficiency and distribution rights are separate questions.
+The connected review uses synthetic inputs and demonstrates software and workflow behavior. It has no connection to plant equipment or live systems. The examples deliberately leave decisions with a human reviewer. Independent owner proficiency and distribution rights are separate questions.
