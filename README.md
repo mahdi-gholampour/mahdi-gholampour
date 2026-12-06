@@ -9,7 +9,7 @@ I implement and evaluate methods for steel inspection and document intelligence 
 **Explore the demos** · [Production reconciliation](https://github.com/mahdi-gholampour/Production-Order-Reconciliation) · [Steel FP&A](https://github.com/mahdi-gholampour/Steel-FPA-Workbench) · [Document approval](https://github.com/mahdi-gholampour/Enterprise-Document-Review)
 
 > **B.Sc. Computer Engineering**, Shahrekord University · GPA **17.48/20** · Top **10% of my entering cohort**  
-> **AISOFT 2026** · Accepted paper on Persian table OCR. [Research contributions and work experience](#research-and-practice).
+> **AISOFT 2026** · Accepted paper on Persian table OCR. [Research contributions and work experience](#user-content-research-and-practice).
 
 ## <img src="assets/overview/project-mark.webp" width="28" alt=""> Featured engineering portfolio
 
